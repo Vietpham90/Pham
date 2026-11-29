@@ -93,6 +93,9 @@ node tools/test-tim-cong-trinh.js /tmp/so-tay.html
 ```bash
 node tools/test-so-do.js /tmp/so-tay.html
 node tools/test-so-do-sau.js /tmp/so-tay.html
+node tools/test-quay-lai-tim-so-do.js /tmp/so-tay.html
+# Ngoại tuyến (PWA): chạy máy chủ tĩnh trong docs/ ở cổng 8765 rồi:
+# (cd docs && python3 -m http.server 8765 --bind 127.0.0.1) & node tools/test-ngoai-tuyen.js
 ```
 
 ```bash

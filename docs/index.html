@@ -601,7 +601,8 @@ function setHeader(title) {
 }
 const starSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 
-const APP_VER = { so: "1.39", ngay: "27/11/2026", moi: [
+const APP_VER = { so: "1.40", ngay: "29/11/2026", moi: [
+  "Sửa lỗi: đang phóng to sơ đồ mà bấm Quay lại (hoặc vuốt lùi) thì khung không đóng và trang bị khóa cuộn; bấm số điều trong khung phóng to thì kết quả bị che. Ô tìm kiếm nay ra cả sơ đồ minh họa; mở thẳng sơ đồ bằng đường dẫn #so-do/<tên>.",
   "Mỗi mục trong sổ tay có dải \"Sơ đồ\" mở nhanh các sơ đồ minh họa liên quan (dò theo số điều trong mục).",
   "Thêm 5 sơ đồ: khoảng cách phòng cháy giữa hai nhà (Bảng E.1), thang bộ (bậc, độ dốc, chiếu nghỉ), cửa lối ra thoát nạn, khoang đệm ngăn cháy (Bảng 3), thang loại 3 ngoài nhà. Thẻ sơ đồ xếp theo nhóm, số thứ tự liền mạch với mục lục.",
   "Ngọn lửa trong sơ đồ vẽ lại thật hơn: ba lớp lưỡi lửa (đỏ sẫm, cam, lõi vàng trắng) uốn lượn theo nhịp riêng, viền mềm, tàn lửa bay lên, khói đậm bốc cao.",
@@ -805,6 +806,7 @@ function renderSearch(term) {
     if (!terms.every(t => b.text.includes(t))) continue;
     const tt = norm(b.title);
     let score = terms.filter(t => tt.includes(t)).length * 10;
+    if (terms.length > 1 && terms.every(t => tt.includes(t))) score += 60; // đủ mọi từ khóa trong tiêu đề mục
     if (terms.length > 1 || phrase.length > 2) { if (tt.includes(phrase)) score += 100; const c = cnt(b.text, phrase); if (c) score += 40 + c * 4; }
     if (exact && /[^\x00-\x7f]/.test(exact)) { if (b.title.toLowerCase().includes(exact)) score += 60; else if (b.raw.toLowerCase().includes(exact)) score += 30; } // gõ có dấu: ưu tiên khớp đúng dấu
     res.push({ id, b, score });
@@ -813,7 +815,10 @@ function renderSearch(term) {
   setHeader(null);
   const ctHits = ctFind(term, 4);
   const ctOo = ctOut(term);
-  const ctBox = ctOo ? `<section class="ct-sug">${ctOutHTML(ctOo)}</section>` : ctHits.length ? `<section class="ct-sug"><p class="label">Tra yêu cầu PCCC theo công trình</p><div class="picks">${ctPickHTML(ctHits, "data-ctgo", ctQty(term))}</div></section>` : "";
+  const dgHits = Object.entries(DIAGS).map(([id, d]) => { const tt = norm(d.t), all = norm(d.t + " " + d.cap + " " + d.ref + " " + ((DIAG_CAT[id] || [])[1] || "")); return { id, d, ok: terms.every(t => all.includes(t)), sc: terms.filter(t => tt.includes(t)).length * 10 + (tt.includes(phrase) ? 50 : 0) }; }).filter(x => x.ok && x.sc > 0).sort((a, b) => b.sc - a.sc).slice(0, 4);
+  const allDg = /^(so do|minh hoa|so do minh hoa|hinh minh hoa)$/.test(phrase);
+  const dgBox = (dgHits.length || allDg) ? `<section class="dg-sug"><p class="label">Sơ đồ minh họa</p><div class="dglinks">${dgHits.map(x => `<button class="ref dg" data-diag="${x.id}">${esc(x.d.t)}</button>`).join("")}<button class="ref dg" data-go="so-do">${allDg ? "Xem tất cả " + Object.keys(DIAGS).length + " sơ đồ" : "Tất cả sơ đồ →"}</button></div></section>` : "";
+  const ctBox = allDg ? dgBox : dgBox + (ctOo ? `<section class="ct-sug">${ctOutHTML(ctOo)}</section>` : ctHits.length ? `<section class="ct-sug"><p class="label">Tra yêu cầu PCCC theo công trình</p><div class="picks">${ctPickHTML(ctHits, "data-ctgo", ctQty(term))}</div></section>` : "");
   if (!res.length && ctBox) { view.innerHTML = ctBox + `<p class="note">Bấm công trình để xem yêu cầu PCCC; quy mô gõ kèm được điền sẵn.</p>`; return; }
   if (!res.length) {
     view.innerHTML = ctBox + `<div class="empty">Không thấy kết quả cho “${esc(term)}”.<br>Thử từ khóa ngắn hơn hoặc gợi ý:<div class="chips">${["buồng thang","REI","hành lang cụt","khoang cháy","F1.3","xe chữa cháy","khoang đệm"].map(c => `<button data-chip="${c}">${c}</button>`).join("")}</div></div>`;
@@ -1811,13 +1816,23 @@ function presetSelect() {
 function openDiag(id) {
   const d = DIAGS[id]; if (!d) return;
   let ov = document.getElementById("dgov");
-  if (!ov) { ov = document.createElement("div"); ov.id = "dgov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); document.body.appendChild(ov); }
+  if (!ov) { ov = document.createElement("div"); ov.id = "dgov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.hidden = true; document.body.appendChild(ov); }
+  const fresh = ov.hidden;
+  if (fresh) { openDiag.prev = document.activeElement; try { history.pushState({ dg: id }, "", location.href); } catch (e) { } }
   ov.innerHTML = `<div class="dgov-bar"><b>${esc(d.t)}</b><span><button class="zbtn" data-zoom="-1" aria-label="Thu nhỏ">−</button><button class="zbtn" data-zoom="1" aria-label="Phóng to">+</button><button class="zbtn" id="dgclose" aria-label="Đóng">×</button></span></div>
     <div class="dgov-body"><div class="dgov-svg" style="width:${100 * (openDiag.z || 1)}%">${d.svg}</div><p class="note">${esc(d.cap)}</p><span class="refs">${refHTML(d.ref)}</span></div>`;
-  ov.hidden = false; document.body.classList.add("noscroll"); dgPills(ov);
+  ov.hidden = false; document.body.classList.add("noscroll"); dgPills(ov); ov.setAttribute("aria-label", d.t);
   openDiag.cur = id;
+  const cb = document.getElementById(fresh ? "dgclose" : "") || ov.querySelector(`[data-zoom="${openDiag.lastZoom || 1}"]`); if (cb) cb.focus({ preventScroll: true });
 }
-function closeDiag() { const ov = document.getElementById("dgov"); if (ov) ov.hidden = true; document.body.classList.remove("noscroll"); }
+/* mode: "pop" = do nút Quay lại; "nav" = đang chuyển trang; mặc định = người dùng đóng → bỏ mục lịch sử của khung phóng to */
+function closeDiag(mode) {
+  const ov = document.getElementById("dgov"); if (!ov || ov.hidden) return;
+  ov.hidden = true; document.body.classList.remove("noscroll");
+  if (!mode && history.state && history.state.dg) history.back();
+  const pv = openDiag.prev; openDiag.prev = null; if (mode !== "nav" && pv && pv.isConnected && pv.focus) pv.focus({ preventScroll: true });
+}
+window.addEventListener("popstate", () => closeDiag("pop"));
 
 /* ---- Ngưỡng gần nhất ---- */
 const H_THRESH = [
@@ -1935,6 +1950,7 @@ document.addEventListener("focusout", () => { if (sync.pending) setTimeout(() =>
 /* ---------- routing ---------- */
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
+  closeDiag("nav");
   if (q.value.trim()) return renderSearch(q.value.trim());
   if (!h || h === "home") return renderHome();
   if (h === "tra-nhanh") return renderQuick();
@@ -1942,6 +1958,7 @@ function route() {
   if (h === "hon-hop") return renderMX();
   if (h === "gian-phong") return renderGP();
   if (h === "so-do") return renderDiagrams();
+  if (h.startsWith("so-do/")) return renderDiagrams(h.slice(6));
   if (h === "da-luu") return renderSaved();
   if (SECTIONS[h]) return renderSection(h);
   renderHome();
@@ -1958,13 +1975,13 @@ document.addEventListener("click", e => {
   if (star) { e.preventDefault(); e.stopPropagation(); const id = star.dataset.star;
     saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id]; store.set("pccc-saved", saved);
     const on = saved.includes(id); star.setAttribute("aria-pressed", on); star.setAttribute("aria-label", on ? "Bỏ lưu" : "Lưu mục này"); return; }
-  const rf = e.target.closest("[data-ref]"); if (rf) { e.preventDefault(); q.value = resolveRef(rf.dataset.ref); clearQ.hidden = false; renderSearch(q.value); window.scrollTo(0, 0); return; }
+  const rf = e.target.closest("[data-ref]"); if (rf) { e.preventDefault(); if (rf.closest("#dgov")) closeDiag(); q.value = resolveRef(rf.dataset.ref); clearQ.hidden = false; renderSearch(q.value); window.scrollTo(0, 0); return; }
   const dj = e.target.closest("[data-dgjump]"); if (dj) { const el = document.getElementById("dg-" + dj.dataset.dgjump); if (el) el.scrollIntoView({ block: "start" }); return; }
   const dg = e.target.closest("[data-diag]"); if (dg) { e.preventDefault(); openDiag(dg.dataset.diag); return; }
   const dgb = e.target.closest(".dgbox svg"); if (dgb) { openDiag(dgb.closest(".dgbox").id.replace("dg-", "")); return; }
   if (e.target.id === "dgclose" || e.target.id === "dgov") { closeDiag(); return; }
-  const zb = e.target.closest("[data-zoom]"); if (zb) { openDiag.z = Math.min(3, Math.max(1, (openDiag.z || 1) + 0.5 * +zb.dataset.zoom)); openDiag(openDiag.cur); return; }
-  if (e.target.closest("#dgov .ref")) closeDiag();
+  const zb = e.target.closest("[data-zoom]"); if (zb) { openDiag.lastZoom = zb.dataset.zoom; openDiag.z = Math.min(3, Math.max(1, (openDiag.z || 1) + 0.5 * +zb.dataset.zoom)); openDiag(openDiag.cur); return; }
+  if (e.target.closest("#dgov .ref")) closeDiag("nav");
   const fa = e.target.closest("[data-foldall]"); if (fa) { const ds = [...document.querySelectorAll("details.ct-d")]; const open = ds.some(d => !d.open); ds.forEach(d => d.open = open); fa.textContent = open ? "Thu gọn" : "Mở tất cả"; return; }
   if (e.target.id === "mxadd") { mxSync(false); mxV.parts.push({ i: 25, from: 1, to: 1, a: 1000, p: "" }); store.set("pccc-mx", mxV); renderMX(); return; }
   const md_ = e.target.closest("[data-mxdel]"); if (md_) { mxSync(false); mxV.parts.splice(+md_.dataset.mxdel, 1); store.set("pccc-mx", mxV); renderMX(); return; }

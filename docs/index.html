@@ -277,7 +277,7 @@ details.tnrow[open] > summary { margin-bottom: 8px; }
 .dg .st { fill: var(--exit-bg); stroke: var(--exit); stroke-width: 1.5; } .dg .pos { stroke-dasharray: 4 2; } .dg .air { fill: var(--panel); stroke: var(--exit); stroke-dasharray: 2 2; }
 .dg .lob { fill: var(--exit-bg); stroke: var(--exit); } .dg .cor { stroke: var(--muted); stroke-width: 6; opacity: .3; }
 .dg .solid { fill: var(--fire-bg); stroke: var(--fire); } .dg .spk { fill: var(--fire); } .dg .exit { fill: var(--exit); } .dg .pt { fill: var(--fire); } .dg .ent rect { fill: var(--amber); }
-@media (max-width: 420px) { .grid4 { grid-template-columns: 1fr 1fr; } 
+@media (max-width: 420px) { .grid4 { grid-template-columns: 1fr 1fr; } }
 /* Sơ đồ kiểu bản vẽ */
 .dg .wallthick { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: miter; }
 .dg .fillroom { fill: var(--tint); }
@@ -418,6 +418,20 @@ details.sub summary { cursor: pointer; font-weight: 600; font-size: 13.5px; colo
 .dglinks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 10px; padding: 8px 10px; border-radius: 10px; background: #e7f4ec; border: 1px solid #c4e3d0; }
 .dglinks > span { font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: #05603a; margin-right: 2px; }
 .dglinks .ref.dg { font-size: 12.5px; line-height: 1.25; padding: 6px 9px; background: var(--panel); border-color: #a6d4b8; text-align: left; }
+/* ---- Chữ phóng to theo cài đặt máy, xoay ngang, in ---- */
+.tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tool { grid-template-columns: 26px minmax(0, 1fr); } .tool b, .tool span { overflow-wrap: anywhere; }
+.tabs button { height: auto; min-height: 36px; white-space: normal; line-height: 1.2; overflow: visible; text-overflow: clip; padding: 4px; }
+.toc button { grid-template-columns: 36px minmax(0, 1fr) 16px; } .toc b, .toc span.d { overflow-wrap: anywhere; }
+details.ct-d > summary { flex-wrap: wrap; } details.ct-d .cnt { white-space: normal; }
+@media (orientation: landscape) and (max-height: 520px) { .dgov-svg[data-z="1"] svg { max-height: calc(100vh - 84px); width: auto; max-width: 100%; margin: 0 auto; } .dgov-bar { padding-block: 6px; } .dgov-body { padding-block: 8px; } }
+.dgbox.off svg, .dgbox.off svg * { animation-play-state: paused !important; }
+body.noscroll #view svg, body.noscroll #view svg * { animation-play-state: paused !important; }
+@media print {
+  header.top, nav.bottom, #q, .dgov-bar, .zbtn, .star, .fold-bar, .tabs, .row-btns, .ver, .pager, .ct-form, .dglinks, #dgov { display: none !important; }
+  html, body, .doc, .dgbox, .ct-sec, details { background: #fff !important; box-shadow: none !important; }
+  details, .ct-sec, .dgbox, li { break-inside: avoid; }
+  a, .ref { color: #000 !important; }
+}
 </style>
 <style>
 html { padding-top: env(safe-area-inset-top, 0px); -webkit-tap-highlight-color: transparent; }
@@ -581,6 +595,7 @@ for (const [file, md] of Object.entries(DATA)) {
     (cur ? cur.lines : lead).push(l);
   }
   blocks.forEach((b, k) => { b.id = id + "--" + k; b.text = norm(b.title + " " + b.lines.join(" ").replace(/[|*`>#]/g, " ")); b.raw = b.lines.join(" ").replace(/[|*`>#]/g, " ").replace(/\s+/g, " "); });
+  blocks.forEach(b => { let k = id + "~" + norm(b.title.replace(/^[\d.]+\s+/, "").replace(/[⚑✱]/g, "")).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60); while (blocks.some(x => x !== b && x.key === k)) k += "-2"; b.key = k; });
   SECTIONS[id] = { id, title, lead, blocks, leadText: norm(lead.join(" ")) };
 }
 
@@ -601,7 +616,8 @@ function setHeader(title) {
 }
 const starSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 
-const APP_VER = { so: "1.40", ngay: "29/11/2026", moi: [
+const APP_VER = { so: "1.41", ngay: "29/11/2026", moi: [
+  "Hiển thị tốt khi máy đặt chữ cỡ lớn; xoay ngang thấy trọn sơ đồ phóng to; bản in gọn (bỏ thanh điều hướng, in cả mục đang gập); sơ đồ khuất màn hình tự dừng hoạt ảnh cho đỡ tốn pin; mục Đã lưu ghi theo tên mục nên không trỏ nhầm khi sổ tay thêm mục.",
   "Sửa lỗi: đang phóng to sơ đồ mà bấm Quay lại (hoặc vuốt lùi) thì khung không đóng và trang bị khóa cuộn; bấm số điều trong khung phóng to thì kết quả bị che. Ô tìm kiếm nay ra cả sơ đồ minh họa; mở thẳng sơ đồ bằng đường dẫn #so-do/<tên>.",
   "Mỗi mục trong sổ tay có dải \"Sơ đồ\" mở nhanh các sơ đồ minh họa liên quan (dò theo số điều trong mục).",
   "Thêm 5 sơ đồ: khoảng cách phòng cháy giữa hai nhà (Bảng E.1), thang bộ (bậc, độ dốc, chiếu nghỉ), cửa lối ra thoát nạn, khoang đệm ngăn cháy (Bảng 3), thang loại 3 ngoài nhà. Thẻ sơ đồ xếp theo nhóm, số thứ tự liền mạch với mục lục.",
@@ -652,8 +668,8 @@ function renderSection(id, openBlock) {
   if (id === "checklist") html += `<div class="progress"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span><button class="reset" id="resetCk">Làm lại</button></div>`;
   s.blocks.forEach((b, k) => {
     const open = openBlock ? b.id === openBlock : (s.blocks.length <= 2 || id === "checklist" || k === 0);
-    const isSaved = saved.includes(b.id);
-    html += `<details id="${b.id}"${open ? " open" : ""}><summary>${inline(b.title)}<button class="star" data-star="${b.id}" aria-pressed="${isSaved}" aria-label="${isSaved ? "Bỏ lưu" : "Lưu mục này"}">${starSvg}</button></summary><div class="body">${dgStrip(b)}${mdToHtml(b.lines, b.id)}</div></details>`;
+    const isSaved = saved.includes(b.key);
+    html += `<details id="${b.id}"${open ? " open" : ""}><summary>${inline(b.title)}<button class="star" data-star="${b.key}" aria-pressed="${isSaved}" aria-label="${isSaved ? "Bỏ lưu" : "Lưu mục này"}">${starSvg}</button></summary><div class="body">${dgStrip(b)}${mdToHtml(b.lines, b.id)}</div></details>`;
   });
   const idx = ORDER.indexOf(id), prev = ORDER[idx - 1], next = ORDER[idx + 1];
   html += `<div class="pager">${prev ? `<button data-go="${prev}"><small>← Trước</small>${META[prev].t}</button>` : ""}${next ? `<button class="next" data-go="${next}"><small>Tiếp →</small>${META[next].t}</button>` : ""}</div></article>`;
@@ -678,9 +694,11 @@ function updateProgress() {
   if (bar) { bar.style.width = (boxes.length ? done / boxes.length * 100 : 0) + "%"; t.textContent = `${done}/${boxes.length}`; }
 }
 
+/* tìm mục theo khóa ổn định; nhận cả mã cũ dạng "thoat-nan--5" */
+function blockByKey(k) { const sid = String(k).split(/~|--/)[0]; const s = SECTIONS[sid]; return s ? s.blocks.find(x => x.key === k || x.id === k) || null : null; }
 function renderSaved() {
   setHeader("Đã lưu"); setNav("da-luu");
-  const items = saved.map(bid => { const sid = bid.split("--")[0]; const s = SECTIONS[sid]; const b = s && s.blocks.find(x => x.id === bid); return b ? { s, b } : null; }).filter(Boolean);
+  const items = saved.map(k => { const b = blockByKey(k); return b ? { s: SECTIONS[k.split(/~|--/)[0]], b } : null; }).filter(Boolean);
   if (!items.length) { view.innerHTML = `<div class="empty">Chưa lưu mục nào.<br>Bấm biểu tượng dấu trang trên tiêu đề một mục để lưu lại tra cứu nhanh.</div>`; return; }
   view.innerHTML = `<ul class="results">${items.map(({ s, b }) => `<li><button data-open="${b.id}"><span class="sec">${META[s.id].t}</span><span class="ttl">${inline(b.title)}</span><span class="snip">${esc(b.raw.slice(0, 120))}…</span></button></li>`).join("")}</ul>`;
 }
@@ -1779,14 +1797,20 @@ function dgPills(root) {
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("#dg-flame animate").forEach(x => x.remove());
 function dgReveal(root) {
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.body.classList.add("dg-io");
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+  document.body.classList.add("dg-io"); if (dgReveal.io) dgReveal.io.disconnect();
+  const io = dgReveal.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
   root.querySelectorAll(".dgbox").forEach(b => io.observe(b));
+}
+function dgPause(root) {
+  if (!("IntersectionObserver" in window)) return;
+  if (dgPause.io) dgPause.io.disconnect();
+  const io = dgPause.io = new IntersectionObserver(es => es.forEach(e => { const b = e.target, off = !e.isIntersecting; b.classList.toggle("off", off); const sv = b.querySelector("svg"); try { off ? sv.pauseAnimations() : sv.unpauseAnimations(); } catch (x) { } }), { rootMargin: "120px 0px" });
+  root.querySelectorAll(".dgbox").forEach(b => { b.classList.add("off"); io.observe(b); });
 }
 function renderDiagrams(focus) {
   setHeader("Sơ đồ minh họa"); setNav("tra-nhanh");
   view.innerHTML = `<p class="intro">Sơ đồ minh họa nguyên tắc, không theo tỷ lệ. Bấm sơ đồ để phóng to; bấm số điều để mở nội dung trong sổ tay.</p><div class="dg-legend"><span><svg class="dg" viewBox="0 0 28 14"><line class="flow" x1="1" y1="7" x2="22" y2="7"/><path class="flowhead" d="M27 7 L21 3.5 L21 10.5 Z"/></svg>Hướng thoát nạn</span><span><svg class="dg" viewBox="0 0 28 14"><rect class="firewall" x="10" y="0" width="8" height="14"/></svg>Bộ phận ngăn cháy</span><span><svg class="dg" viewBox="0 0 28 14"><line class="dim" x1="2" y1="7" x2="26" y2="7"/><line class="dim" x1="2" y1="3" x2="2" y2="11"/><line class="dim" x1="26" y1="3" x2="26" y2="11"/></svg>Kích thước</span><span><svg class="dg" viewBox="0 0 28 14"><rect class="stair" x="4" y="1" width="20" height="12"/><line class="tread" x1="4" y1="5" x2="24" y2="5"/><line class="tread" x1="4" y1="9" x2="24" y2="9"/></svg>Buồng thang</span><span><svg class="dg" viewBox="0 0 28 14"><rect class="glass" x="2" y="4" width="24" height="6"/></svg>Kính, cửa sổ</span><span><svg class="dg" viewBox="0 0 28 14"><use class="flame" href="#dg-flame" x="9" y="0" width="10" height="14"/></svg>Đám cháy</span></div><div class="dg-index">${["kn", "tn", "nc", "tc"].map(c => `<div class="dg-grp"><span class="dg-cat c-${c}">${Object.values(DIAG_CAT).find(x => x[0] === c)[1]}</span>${Object.entries(DIAGS).filter(([id]) => (DIAG_CAT[id] || ["kn"])[0] === c).map(([id, d]) => `<button data-dgjump="${id}">${esc(d.t)}</button>`).join("")}</div>`).join("")}</div>` + ["kn", "tn", "nc", "tc"].flatMap(c => Object.entries(DIAGS).filter(([id]) => (DIAG_CAT[id] || ["kn"])[0] === c)).map(([id, d], k) => { const c = DIAG_CAT[id] || ["kn", "Khái niệm"]; return `<section class="quick dgbox dg-${c[0]}" id="dg-${id}"><div class="dg-head"><span class="dg-no">${k + 1}</span><div><span class="dg-cat c-${c[0]}">${c[1]}</span><h2>${d.t}</h2></div></div><div class="dg-frame">${d.svg}</div><p class="note">${esc(d.cap)}</p><span class="refs">${refHTML(d.ref)}</span></section>`; }).join("");
-  dgPills(view); dgReveal(view);
+  dgPills(view); dgReveal(view); dgPause(view);
   if (focus) { const el = document.getElementById("dg-" + focus); if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 0); } else window.scrollTo(0, 0);
 }
 
@@ -1820,7 +1844,7 @@ function openDiag(id) {
   const fresh = ov.hidden;
   if (fresh) { openDiag.prev = document.activeElement; try { history.pushState({ dg: id }, "", location.href); } catch (e) { } }
   ov.innerHTML = `<div class="dgov-bar"><b>${esc(d.t)}</b><span><button class="zbtn" data-zoom="-1" aria-label="Thu nhỏ">−</button><button class="zbtn" data-zoom="1" aria-label="Phóng to">+</button><button class="zbtn" id="dgclose" aria-label="Đóng">×</button></span></div>
-    <div class="dgov-body"><div class="dgov-svg" style="width:${100 * (openDiag.z || 1)}%">${d.svg}</div><p class="note">${esc(d.cap)}</p><span class="refs">${refHTML(d.ref)}</span></div>`;
+    <div class="dgov-body"><div class="dgov-svg" data-z="${openDiag.z || 1}" style="width:${100 * (openDiag.z || 1)}%">${d.svg}</div><p class="note">${esc(d.cap)}</p><span class="refs">${refHTML(d.ref)}</span></div>`;
   ov.hidden = false; document.body.classList.add("noscroll"); dgPills(ov); ov.setAttribute("aria-label", d.t);
   openDiag.cur = id;
   const cb = document.getElementById(fresh ? "dgclose" : "") || ov.querySelector(`[data-zoom="${openDiag.lastZoom || 1}"]`); if (cb) cb.focus({ preventScroll: true });
@@ -1833,6 +1857,8 @@ function closeDiag(mode) {
   const pv = openDiag.prev; openDiag.prev = null; if (mode !== "nav" && pv && pv.isConnected && pv.focus) pv.focus({ preventScroll: true });
 }
 window.addEventListener("popstate", () => closeDiag("pop"));
+window.addEventListener("beforeprint", () => document.querySelectorAll("details:not([open])").forEach(d => { d.open = true; d.dataset.pr = 1; }));
+window.addEventListener("afterprint", () => document.querySelectorAll("details[data-pr]").forEach(d => { d.open = false; delete d.dataset.pr; }));
 
 /* ---- Ngưỡng gần nhất ---- */
 const H_THRESH = [
@@ -1887,7 +1913,8 @@ function sanitizeStored() {
   if (!["A", "B", "C1", "C2", "C3", "C4", "D", "E", "C"].includes(gpV.f5h)) gpV.f5h = "C2";
   if (!["S0", "S1", "S2", "S3"].includes(gpV.f5s)) gpV.f5s = "S0";
   if (!["I", "II", "III", "IV", "V"].includes(gpV.bac)) gpV.bac = "I";
-  saved = (Array.isArray(saved) ? saved : []).filter(x => typeof x === "string");
+  saved = [...new Set((Array.isArray(saved) ? saved : []).filter(x => typeof x === "string").map(x => { if (/--\d+$/.test(x)) { const b = blockByKey(x); return b ? b.key : null; } return x; }).filter(Boolean))];
+  if (JSON.stringify(saved) !== JSON.stringify(store.get("pccc-saved", []))) try { localStorage.setItem("pccc-saved", JSON.stringify(saved)); } catch (e) { }
   if (typeof checks !== "object" || !checks || Array.isArray(checks)) checks = {};
 }
 sanitizeStored();

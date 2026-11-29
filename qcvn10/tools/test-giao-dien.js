@@ -163,6 +163,17 @@ const { chromium } = require("playwright");
   await p.click(".fg-play"); await p.waitForTimeout(50);
   const simOff2 = await p.$eval(".ctfig .fg-sim", el => getComputedStyle(el).display);
   check(simOff === "none" && simOn.d !== "none" && simOn.cap === "block" && /Dừng/.test(simOn.btn) && simOn.flame && simOn.exits === 7 && simOff2 === "none", "nút Mô phỏng khi có cháy: bật hiện lửa, khói, mũi tên thoát nạn từng tầng; bấm lại tắt " + JSON.stringify([simOff, simOn, simOff2]));
+  const a11y = await p.evaluate(() => {
+    const bad = [];
+    for (const h of ["home", "cong-trinh", "nhieu-khoi", "gian-phong", "tinh-nuoc", "h7"]) {
+      if (h === "home") renderHome(); else if (h === "cong-trinh") { Object.assign(ctV, DEF, { id: "chung-cu", n: 20, h: 65, a: 30000, vol: 100000, nb: 2, bas: true, pcar: 200, parea: 6000 }); renderCT(); } else if (h === "nhieu-khoi") renderMK(); else if (h === "gian-phong") renderGP(); else if (h === "tinh-nuoc") renderWater(); else renderH7();
+      document.querySelectorAll("button").forEach(b => { if (!(b.getAttribute("aria-label") || b.innerText || b.title || "").trim() && b.offsetParent) bad.push(h + ": nút không tên " + b.outerHTML.slice(0, 60)); });
+      document.querySelectorAll("#view input, #view select").forEach(i => { if (!(i.closest("label") || i.getAttribute("aria-label") || (i.id && document.querySelector(`label[for="${i.id}"]`)))) bad.push(h + ": ô nhập không nhãn " + (i.id || i.outerHTML.slice(0, 50))); });
+      document.querySelectorAll("svg[role=img]").forEach(s => { if (!s.getAttribute("aria-label")) bad.push(h + ": hình không mô tả"); });
+    }
+    return bad;
+  });
+  check(!a11y.length, "trình đọc màn hình: mọi nút, ô nhập, hình có tên/nhãn (6 trang)" + (a11y.length ? ": " + a11y.slice(0, 4).join("; ") : ""));
   check(/Báo cháy độc lập/.test(ic[1].leg), "khách sạn 3 tầng: chú giải 'Báo cháy độc lập' " + ic[1].leg);
   await p.close();
   // 8. Tràn ngang ở 320 px, sáng và tối

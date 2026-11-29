@@ -6,18 +6,18 @@ const C = [
   // ---------- CHUNG CƯ ----------
   ["Chung cư mini 6 tầng, 900 m², cao 19 m", "chung-cu", { n: 6, h: 19, a: 900, vol: 2700 }, [
     [/^\*\*Hệ thống báo cháy tự động/, "req"], [/^\*\*Hệ thống chữa cháy tự động/, "no"], [/^\*\*Hệ thống họng nước/, "req"],
-    [/^\*\*Số tia × lưu lượng\*\*: 1 × 2,5/, "val"], [/^\*\*Lưu lượng ngoài nhà 15 L\/s/, "val"], [/^\*\*Đường ống khô/, "không có"],
+    [/^\*\*Số tia × lưu lượng\*\*: 1 × 2,5/, "val"], [/^\*\*Lưu lượng ngoài nhà 15 L\/s/, "val"], [/^\*\*Đường ống khô/, "no"],
     [/^\*\*Loa thông báo và hướng dẫn/, "no"], [/Dụng cụ phá dỡ/, "req"], [/họng kép/, "không có"]]],
   ["Chung cư 4 tầng, 1 200 m² — được dùng thiết bị báo cháy độc lập", "chung-cu", { n: 4, h: 12, a: 1200 }, [
     [/^\*\*Hệ thống báo cháy tự động/, "alt"], [/^\*\*Hệ thống họng nước/, "no"]]],
   ["Chung cư 15 tầng, cao 45 m, hành lang 40 m, 2 hầm 120 xe, khối đế TM 1 200 m²", "chung-cu", { n: 15, h: 45, a: 15000, vol: 48000, nb: 2, hl: true, pcar: 120, parea: 6000, tmTr: 1200 }, [
     [/^\*\*Hệ thống chữa cháy tự động/, "req"], [/sprinkler tại cửa căn hộ/, "info"], [/^\*\*Số tia × lưu lượng\*\*: 2 × 2,5/, "val"],
-    [/họng kép/, "info"], [/^\*\*Đường ống khô/, "không có"], [/^\*\*Loa thông báo và hướng dẫn/, "req"], [/^\*\*Chữa cháy tự động\*\* cho phần để xe/, "req"],
+    [/họng kép/, "info"], [/^\*\*Đường ống khô/, "no"], [/^\*\*Loa thông báo và hướng dẫn/, "req"], [/^\*\*Chữa cháy tự động\*\* cho phần để xe/, "req"],
     [/^\*\*Báo cháy và chữa cháy tự động\*\* gian thương mại trên mặt đất/, "req"], [/điều khiển bằng tay tại phòng bơm/, "req"], [/^\*\*Lưu lượng ngoài nhà 25 L\/s/, "val"], [/≥ 02 trụ/, "req"]]],
   ["Chung cư 25 tầng, cao 78 m — báo cháy địa chỉ, ống khô", "chung-cu", { n: 25, h: 78, a: 30000, vol: 95000, hl: false }, [
     [/^\*\*Báo cháy địa chỉ/, "req"], [/^\*\*Đường ống khô/, "req"], [/^\*\*Số tia × lưu lượng\*\*: 2 × 2,5/, "val"], [/Tia nước đặc tối thiểu 8 m/, "val"],
     [/vùng theo chiều cao \*\*≤ 50 m\*\*/, "val"], [/^\*\*Lưu lượng ngoài nhà 30 L\/s/, "val"]]],
-  ["Chung cư 12 tầng, cao 40 m — chưa cần ống khô (F1.3: > 50 m)", "chung-cu", { n: 12, h: 40, a: 10000 }, [[/^\*\*Đường ống khô/, "không có"]]],
+  ["Chung cư 12 tầng, cao 40 m — chưa cần ống khô (F1.3: > 50 m)", "chung-cu", { n: 12, h: 40, a: 10000 }, [[/^\*\*Đường ống khô/, "no"]]],
   ["Chung cư 12 tầng, hầm sâu 10 m — cần ống khô", "chung-cu", { n: 12, h: 40, a: 10000, deep: true }, [[/^\*\*Đường ống khô/, "req"]]],
   ["Chung cư 8 tầng có TM tầng hầm 150 m²", "chung-cu", { n: 8, h: 25, a: 6000, tmHam: 150 }, [
     [/^\*\*Báo cháy tự động\*\* gian thương mại tầng hầm/, "req"], [/^\*\*Chữa cháy tự động\*\* gian thương mại tầng hầm/, "no"]]],
@@ -27,7 +27,7 @@ const C = [
   ["Chung cư 20 tầng, hành lang ngắn ≤ 10 m", "chung-cu", { n: 20, h: 62, a: 16000, vol: 50000, hl: false }, [[/^\*\*Số tia × lưu lượng\*\*: 2 × 2,5/, "val"], [/từ một ống đứng/, "info"]]],
   ["Chung cư 7 tầng < 28 m, sàn 3 000 m², tầng 1 gara xe máy 3 000 m²", "chung-cu", { n: 7, h: 24, a: 21000, vol: 69300, hl: true, pmoto: 3000 }, [
     [/^\*\*Hệ thống báo cháy tự động/, "req"], [/^\*\*Hệ thống chữa cháy tự động/, "no"], [/phòng lưu giữ \*\*xe máy/, "req"], [/họng lấy nước hai cửa DN65/, "req"],
-    [/^\*\*Hệ thống họng nước/, "req"], [/^\*\*Số tia × lưu lượng\*\*: 2 × 2,5/, "val"], [/^\*\*Lưu lượng ngoài nhà 20 L\/s/, "val"], [/^\*\*Đường ống khô/, "không có"],
+    [/^\*\*Hệ thống họng nước/, "req"], [/^\*\*Số tia × lưu lượng\*\*: 2 × 2,5/, "val"], [/^\*\*Lưu lượng ngoài nhà 20 L\/s/, "val"], [/^\*\*Đường ống khô/, "no"],
     [/^\*\*Loa thông báo\*\* — nhà để xe/, "no"], [/^\*\*Loa thông báo và hướng dẫn/, "no"]]],
   ["Chung cư 7 tầng, gara xe máy 900 m² — chưa bắt buộc", "chung-cu", { n: 7, h: 24, a: 21000, pmoto: 900 }, [[/phòng lưu giữ \*\*xe máy/, "no"], [/họng lấy nước hai cửa/, "không có"]]],
   ["Chung cư 7 tầng, xe máy 10 000 + ô tô 8 000 m² — loa phần để xe", "chung-cu", { n: 7, h: 24, a: 30000, pmoto: 10000, parea: 8000, pcar: 200 }, [[/^\*\*Loa thông báo\*\* — nhà để xe/, "req"]]],

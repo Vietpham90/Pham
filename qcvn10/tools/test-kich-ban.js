@@ -23,6 +23,10 @@ const C = [
   ["Rạp 800 chỗ 5 L/s/tia → H.7: lăng 19 mm, tia 12 m, 5,2 L/s, 0,199 MPa (lăng 13 không đạt)", "nha-hat", { n: 3, h: 12, a: 3000, vol: 15000, seats: 800, nb: 0 }, [[/DN 65; yêu cầu mỗi tia ≥ 5 L\/s.*lăng 19 mm → tia 12 m, 5,2 L\/s, 0,199 MPa.*lăng 13 mm: không đạt trong bảng.*Chọn \*\*lăng 19 mm\*\*: lưu lượng thiết kế lấy \*\*5,2 L\/s\/tia\*\*, áp suất họng \*\*0,199 MPa\*\*.*2 × 5,2 = \*\*10,4 L\/s/, "val"]]],
   ["Kho 1 tầng cao 12 m → thêm dòng tia ≥ 12 m", "kho", { n: 1, h: 12, a: 6000, vol: 72000, nb: 0, hang: "C1" }, [[/Nhà 1 tầng: nếu gian cao \*\*12 m\*\*.*tia đặc ≥ 12 m.*lăng 13 mm → tia 12 m, 2,6 L\/s, 0,210 MPa/, "val"]]],
   ["Nhà xưởng hạng C cao 55 m → 4 × 5 L/s, tia 16 m: lăng 16 mm tia 18 m 5,1 L/s", "san-xuat", { n: 8, h: 55, a: 40000, vol: 200000, hang: "C2", nb: 0 }, [[/yêu cầu mỗi tia ≥ 5 L\/s và tia đặc ≥ 16 m.*Chọn \*\*lăng 16 mm\*\*: lưu lượng thiết kế lấy \*\*5,1 L\/s\/tia\*\*, áp suất họng \*\*0,346 MPa\*\* \(tia đặc 18 m\)/, "val"]]],
+  ["Chung cư F1.3 12 tầng 40 m → không bắt buộc ống khô (> 50 m mới phải); nhắc 2.4.3 khi thi công", "chung-cu", { n: 12, h: 40, a: 12000, vol: 40000, nb: 0 }, [[/^\*\*Đường ống khô\*\*.*chung cư nhóm F1\.3: chỉ bắt buộc khi chiều cao PCCC \*\*> 50 m\*\*/, "no"], [/^\*\*Giai đoạn thi công\*\*/, "info"]]],
+  ["Chung cư 16 tầng 51 m → phải có ống khô", "chung-cu", { n: 16, h: 51, a: 16000, vol: 52000, nb: 0 }, [[/^\*\*Đường ống khô\*\* DN65.*> 50 m/, "req"]]],
+  ["Nhà hỗn hợp 40 m → ống khô (ngưỡng 28 m, không thuần F1.3)", "hon-hop", { n: 12, h: 40, a: 12000, vol: 40000, nb: 0 }, [[/^\*\*Đường ống khô\*\* DN65.*không thuần nhóm F1\.3/, "req"]]],
+  ["Khách sạn 5 tầng 16 m → không ống khô, không nhắc thi công", "khach-san", { n: 5, h: 16, a: 3000, vol: 10000, nb: 0 }, [[/^\*\*Đường ống khô\*\*.*16 m ≤ 28 m/, "no"], [/Giai đoạn thi công/, "không có"]]],
   ["Khách sạn 3 tầng 900 m² → TBĐL, mặt nạ, không họng nước", "khach-san", { n: 3, h: 10, a: 900, vol: 3000, nb: 0 }, [[/^\*\*Hệ thống báo cháy tự động/, "alt"], [/Mặt nạ lọc độc/, "req"], [/^\*\*Hệ thống họng nước/, "no"]]]
 ];
 (async () => {

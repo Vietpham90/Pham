@@ -214,7 +214,7 @@ const C = [
     const got = {
       alarm: lv(find(/^\*\*Hệ thống báo cháy tự động/)), spr: lv(find(/^\*\*Hệ thống chữa cháy tự động/)), hydr: lv(find(/^\*\*Hệ thống họng nước/)),
       c1: lv(find(/^\*\*Hệ thống cấp nước chữa cháy ngoài nhà riêng/)), g1: lv(find(/^\*\*Loa thông báo/)),
-      dry: !!find(/^\*\*Đường ống khô/), addr: !!find(/^\*\*Báo cháy địa chỉ/),
+      dry: (find(/^\*\*Đường ống khô/) || {}).lv === "req", addr: !!find(/^\*\*Báo cháy địa chỉ/),
       pspr: lv(find(/^\*\*Chữa cháy tự động\*\* cho phần để xe/)), pg1: lv(find(/^\*\*Loa thông báo\*\* — nhà để xe/))
     };
     const oq = find(/^\*\*Lưu lượng ngoài nhà (\d+)/); got.outQ = oq ? +oq.txt.match(/ngoài nhà (\d+)/)[1] : null;

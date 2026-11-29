@@ -599,7 +599,7 @@ function renderHome() {
     <ul class="toc">${ORDER.map(id => { const m = META[id]; return `<li><button data-go="${id}"><span class="num ${m.c}">${m.n}</span><span><b>${m.t}</b><span class="d">${m.d}</span></span>${chev}</button></li>`; }).join("")}</ul>
     <p class="disclaimer">Đối chiếu với bản QCVN 10:2025/BCA ban hành kèm Thông tư 103/2025/TT-BCA ngày 04/11/2025. Mỗi giá trị kèm số điều, số bảng để tra nguyên văn; sổ tay không thay thế văn bản quy chuẩn.</p>
     <div class="mau" role="group" aria-label="Màu nền">${[["be", "Nền be"], ["toi", "Nền tối"], ["may", "Theo máy"]].map(([k, l]) => `<button data-mau="${k}" aria-pressed="${mauGet() === k}">${l}</button>`).join("")}</div>
-    <p class="ver">Phiên bản v50 · cập nhật 29/11/2026</p>
+    <p class="ver">Phiên bản v51 · cập nhật 29/11/2026</p>
     <p class="sync" id="syncst">${syncMsg()}</p>`;
   window.scrollTo(0, 0);
 }
@@ -1134,7 +1134,12 @@ function ctEvaluate(t, v) {
     push(S2, "val", "Phương án họng nước: **PA1** lưu lượng trung bình (mọi công trình)" + (t.og !== "F5" ? "; **PA2** lưu lượng nhỏ + ống họng khô; **PA4** nhỏ + trung bình (nhà ở, công cộng)" : "") + (spr.req ? "; **PA3** lưu lượng nhỏ (có chữa cháy tự động toàn bộ)" : ""), "H.2.18");
   }
   const dry = (t.og === "F13" && t.id === "chung-cu" ? v.h > 50 : v.h > 28) || v.deep;
-  if (dry) push(S2, "req", `**Đường ống khô** DN65, họng chờ tại sảnh thang máy chữa cháy hoặc khoang đệm buồng thang N; van một chiều, van xả khí (điểm cao), van xả nước (điểm thấp) — ${v.deep ? "sàn hầm dưới cùng sâu > 9 m" : `chiều cao PCCC > ${t.id === "chung-cu" ? 50 : 28} m`}`, "2.4.4");
+  if (dry) push(S2, "req", `**Đường ống khô** DN65, họng chờ tại sảnh thang máy chữa cháy hoặc khoang đệm buồng thang N; van một chiều, van xả khí (điểm cao), van xả nước (điểm thấp) — ${v.deep ? "sàn hầm dưới cùng sâu > 9 m" : `chiều cao PCCC > ${t.id === "chung-cu" ? 50 : 28} m${t.id === "hon-hop" ? " (nhà hỗn hợp không thuần nhóm F1.3 → ngưỡng 28 m; ngưỡng 50 m chỉ cho nhà F1.3)" : ""}`}`, "2.4.4");
+  else if (t.og !== "ham" && v.h > 0) {
+    const f13 = t.og === "F13" && t.id === "chung-cu";
+    push(S2, "no", `**Đường ống khô** (cho lực lượng chữa cháy) — ${f13 ? `chung cư nhóm F1.3: chỉ bắt buộc khi chiều cao PCCC **> 50 m** (nhà khác > 28 m); hiện ${fmtN(v.h)} m` : `chiều cao PCCC ${fmtN(v.h)} m ≤ 28 m`}, sàn hầm dưới cùng không sâu > 9 m`, "2.4.4");
+  }
+  if (t.og !== "ham" && (v.n >= 10 || v.h >= 28)) push(S2, "info", "**Giai đoạn thi công** (≥ 10 tầng hoặc chiều cao PCCC ≥ 28 m): khi hoàn thiện nội thất, lắp đặt thiết bị cơ điện phải có **tối thiểu 01 hệ thống đường ống khô có họng nước đến mỗi tầng**, đầu nối tiếp nước bên ngoài cho xe, máy bơm chữa cháy; mỗi họng **≥ 02 cuộn vòi và 01 lăng phun**", "2.4.3");
   out.push(S2);
 
   const S3 = { t: "Nước chữa cháy ngoài nhà — Phụ lục C, H.1", items: [] };

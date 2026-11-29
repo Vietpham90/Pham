@@ -156,6 +156,13 @@ const { chromium } = require("playwright");
   await p.click(".fg-leg [data-sys=spr]"); await p.waitForTimeout(50);
   const hl2 = await p.evaluate(() => document.querySelector(".ctfig").dataset.hl || "");
   check(hl.hl === "spr" && hl.spr === 1 && hl.bc < .5 && hl.pressed === "true" && hl2 === "", "chạm chú giải Sprinkler → làm nổi bật sprinkler, mờ hệ khác; chạm lại bỏ " + JSON.stringify([hl, hl2]));
+  await p.evaluate(() => { Object.assign(ctV, DEF, { id: "khach-san", n: 14, h: 46, a: 16800, vol: 60000, nb: 1, bas: true }); renderCT(); });
+  const simOff = await p.$eval(".ctfig .fg-sim", el => getComputedStyle(el).display);
+  await p.click(".fg-play"); await p.waitForTimeout(100);
+  const simOn = await p.evaluate(() => ({ d: getComputedStyle(document.querySelector(".ctfig .fg-sim")).display, cap: getComputedStyle(document.querySelector(".fg-simcap")).display, btn: document.querySelector(".fg-play").textContent, flame: !!document.querySelector(".fg-flame"), exits: document.querySelectorAll(".fg-exit").length }));
+  await p.click(".fg-play"); await p.waitForTimeout(50);
+  const simOff2 = await p.$eval(".ctfig .fg-sim", el => getComputedStyle(el).display);
+  check(simOff === "none" && simOn.d !== "none" && simOn.cap === "block" && /Dừng/.test(simOn.btn) && simOn.flame && simOn.exits === 7 && simOff2 === "none", "nút Mô phỏng khi có cháy: bật hiện lửa, khói, mũi tên thoát nạn từng tầng; bấm lại tắt " + JSON.stringify([simOff, simOn, simOff2]));
   check(/Báo cháy độc lập/.test(ic[1].leg), "khách sạn 3 tầng: chú giải 'Báo cháy độc lập' " + ic[1].leg);
   await p.close();
   // 8. Tràn ngang ở 320 px, sáng và tối

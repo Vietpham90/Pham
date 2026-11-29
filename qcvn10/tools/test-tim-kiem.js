@@ -24,6 +24,8 @@ const C = [
   ["bình chữa cháy", null, null, /Bình chữa cháy/, true],
   ["mat na loc doc", null, null, /Mặt nạ/, true],
   ["hut khoi", null, null, null, true],
+  ["chung cư 0 tầng", null, "chung-cu", null, true],
+  ["chung cư 20 tầng 60,5m", /20 tầng · 60,5 m/, "chung-cu", null, true],
   ["xyzw", null, null, null, false]
 ];
 (async () => {

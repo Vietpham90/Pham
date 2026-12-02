@@ -1,0 +1,69 @@
+// Kiểm thử công cụ Thoát nạn nhà sản xuất (Bảng G.3, G.4, G.7, G.8)
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const F = 'file://' + process.argv[2]; const errs = [];
+  const res = []; const ok = (n, c, i) => res.push((c ? 'ĐẠT  ' : 'LỖI  ') + n + (c ? '' : ' → ' + String(JSON.stringify(i)).slice(0, 400)));
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
+  await p.goto(F + '#san-xuat'); await p.waitForTimeout(300);
+  const d = await p.evaluate(() => { const R = sxEvaluate(JSON.parse(JSON.stringify(SX_DEF))); return { r: R.rooms.map(r => [r.g7.r, r.L3, r.L4, r.nNeed, +r.wEach.toFixed(2)]), f: R.fl.map(x => [x.Pc, x.top, x.r8, +x.wTot.toFixed(2), x.nNeed, x.bMin]) }; });
+  ok('Xưởng C2 19 200 m³ cao 8 m, nhà 12 m: G.7 = 148 người/m (nội suy 123 + 20 %), G.3 = 136 m (113 + 20 %), 2 lối ra', JSON.stringify(d.r[0]) === JSON.stringify([148, 136, null, 2, 0.9]), d.r[0]);
+  ok('Kho C1 3 600 m³: G.7 110, G.3 100 m, G.4 giữa hai lối ra 120 m, 1 lối ra', JSON.stringify(d.r[1]) === JSON.stringify([110, 100, 120, 1, 0.9]), d.r[1]);
+  ok('Phòng sơn B 12 người: G.7 45, G.3 40 m, G.4 60 m, 2 lối ra (A, B > 5 người)', JSON.stringify(d.r[2]) === JSON.stringify([45, 40, 60, 2, 0.9]), d.r[2]);
+  ok('Xưởng D: G.7 260, G.3 không hạn chế, G.4 hành lang cụt 30 m', d.r[3][0] === 260 && d.r[3][1] === Infinity && d.r[3][2] === 30, d.r[3]);
+  ok('Tầng 2: 52 người qua hành lang, hạng cao nhất B → G.8 85 người/m, tổng 0,61 m, 2 lối ra, bản thang ≥ 0,9 m', JSON.stringify(d.f[1]) === JSON.stringify([52, 'B', 85, 0.61, 2, 0.9]), d.f[1]);
+  ok('Tầng 1: hạng cao nhất qua hành lang C1 → G.8 173 người/m; tầng 1 không tính bản thang', d.f[0][1] === 'C1' && d.f[0][2] === 173 && d.f[0][5] === null, d.f[0]);
+  // đối chiếu chéo với công cụ Gian phòng
+  const cross = await p.evaluate(() => { const bad = []; let n = 0; const H = ["A", "B", "C1", "C2", "C3", "C4", "D", "E"], SS = ["S0", "S1", "S2", "S3"], BB = ["I", "II", "III", "IV", "V"];
+    let seed = 7; const rnd = k => { seed = (seed * 16807) % 2147483647; return seed % k; };
+    for (let t = 0; t < 400; t++) { const h = H[rnd(8)], S = SS[rnd(4)], bac = BB[rnd(5)], a = 100 + rnd(30) * 150, ch = [3, 4.5, 6, 8, 10, 14, 20][rnd(7)], p = 1 + rnd(150), den = [0.5, 1, 2, 2.5, 3.5, 4.5][rnd(6)], pos = rnd(2) ? "mid" : "dead", hn = [9, 12, 15, 20, 26][rnd(5)];
+      const R = sxEvaluate({ bac, S, hn, n: 2, w: "", b: "", rooms: [{ t: "x", f: 1, h, a, ch, p, den, ex: pos }] }).rooms[0];
+      const gtxt = gpEvaluate({ g: "F5.1", k: 0, a, ch, p, bac, f5h: h, f5s: S, den, pos, hn }).out.map(s => s.items.map(i => i.txt).join(" ")).join(" ");
+      const g7 = (gtxt.match(/Định mức (\d+) người\/m/) || [])[1], g3 = (gtxt.match(/xa nhất tới lối ra thoát nạn gần nhất: \*\*≤ (\d+) m/) || [])[1], g4 = (gtxt.match(/tới lối ra gần nhất \*\*≤ (\d+) m\*\*/) || [])[1];
+      const inf = /không hạn chế/.test(gtxt);
+      const e = [];
+      if (String(R.g7.r || "") !== String(g7 || "")) e.push("G7 " + R.g7.r + "≠" + g7);
+      if (R.L3 === Infinity ? !inf : String(R.L3 === null ? "" : R.L3) !== String(g3 || "")) e.push("G3 " + R.L3 + "≠" + g3);
+      if (a <= 1000 && String(R.L4 === null ? "" : R.L4) !== String(g4 || "")) e.push("G4 " + R.L4 + "≠" + g4);
+      const g2 = /≥ 2 lối ra/.test(gtxt); if (g2 !== (R.nNeed === 2)) e.push("số lối ra " + R.nNeed + " / gian phòng " + (g2 ? 2 : 1));
+      n++; if (e.length) bad.push([h, S, bac, a, ch, p, den, pos, e.join("; ")]); }
+    return { n, bad: bad.slice(0, 5), nb: bad.length }; });
+  ok(`Đối chiếu chéo với công cụ Gian phòng (${cross.n} tổ hợp ngẫu nhiên): G.7, G.3, G.4, số lối ra trùng khớp`, cross.nb === 0, cross);
+  // giao diện
+  ok('Thanh chuyển có 4 thẻ, thẻ "Sản xuất" đang chọn', await p.evaluate(() => document.querySelectorAll('.tabs [role=tab]').length === 4 && document.querySelector('.tabs [aria-selected=true]').textContent === 'Sản xuất'));
+  await p.fill('.sxroom[data-k="2"] .sxlc input, .sxroom[data-k="2"] input.sxlc', '70'); await p.waitForTimeout(150);
+  ok('Sửa "theo hành lang" phòng sơn 70 m > 60 m → báo không đạt ngay', await p.evaluate(() => document.querySelectorAll('.sx-card.st-bad').length === 1 && /mục không đạt/.test(document.querySelector('.ct-sum').textContent)));
+  await p.fill('.sxroom[data-k="2"] input.sxlc', '30'); await p.waitForTimeout(150);
+  await p.selectOption('.sxroom[data-k="0"] .sxex', 'mid'); await p.waitForTimeout(200);
+  ok('Đổi cửa gian ra hành lang → hiện thêm ô "Theo hành lang"; xưởng > 1 000 m² ghi rõ không áp dụng G.4', await p.evaluate(() => !!document.querySelector('.sxroom[data-k="0"] input.sxlc') && /không áp dụng Bảng G.4/.test(document.getElementById('sxres').textContent)));
+  const n0 = await p.$$eval('.sxroom', x => x.length);
+  await p.click('#sxadd'); await p.waitForTimeout(150);
+  ok('Thêm gian → thêm thẻ nhập và thẻ kết quả', (await p.$$eval('.sxroom', x => x.length)) === n0 + 1 && (await p.evaluate(() => document.querySelectorAll('#sxres .sx-cards')[0].querySelectorAll('.sx-card').length)) === n0 + 1);
+  await p.click(`[data-sxdel="${n0}"]`); await p.waitForTimeout(150);
+  ok('Xóa gian → trở lại như cũ', (await p.$$eval('.sxroom', x => x.length)) === n0);
+  await p.fill('.sxroom[data-k="1"] input.sxt', 'Kho <b>thành phẩm</b>'); await p.waitForTimeout(150);
+  ok('Tên gian có ký tự HTML được hiển thị nguyên văn, không chèn mã', await p.evaluate(() => !document.querySelector('#sxres b b, #sxres .sx-ch b b') && document.getElementById('sxres').textContent.includes('Kho <b>thành phẩm</b>')));
+  await p.reload(); await p.waitForTimeout(300);
+  ok('Tải lại trang: giữ nguyên số liệu đã nhập', await p.evaluate(() => sxV.rooms[1].t === 'Kho <b>thành phẩm</b>' && sxV.rooms[0].ex === 'mid'));
+  ok('Dữ liệu được đưa vào gói đồng bộ tài khoản', await p.evaluate(() => !!syncBody().sx && Array.isArray(syncBody().sx.rooms)));
+  await p.click('#sxreset'); await p.waitForTimeout(150);
+  ok('Nạp lại ví dụ', await p.evaluate(() => sxV.rooms.length === 4 && sxV.rooms[0].t === 'Xưởng lắp ráp'));
+  for (const bad of ['{"rooms":"x"}', '{"rooms":[null,5,{"h":"Z","ex":"q","t":123,"f":"abc","a":"-5","p":"nhiều"}],"bac":"VII","S":9}', '[]', '"chuỗi"']) {
+    await p.evaluate(x => localStorage.setItem('pccc-sx', x), bad); await p.reload(); await p.waitForTimeout(250);
+    const r = await p.evaluate(() => ({ cards: document.querySelectorAll('.sxroom').length, bac: sxV.bac, h: (sxV.rooms[0] || {}).h }));
+    ok('Dữ liệu lưu bị hỏng ' + bad.slice(0, 30) + ' → vẫn mở được, làm sạch', r.cards >= 0 && ['I', 'II', 'III', 'IV', 'V'].includes(r.bac) && (!r.h || ['A', 'B', 'C1', 'C2', 'C3', 'C4', 'D', 'E'].includes(r.h)), r); }
+  await p.click('#sxreset'); await p.waitForTimeout(100);
+  // từ sổ tay
+  await p.goto(F + '#thoat-nan'); await p.waitForTimeout(300);
+  const nl = await p.evaluate(() => document.querySelectorAll('.sxlink [data-go="san-xuat"]').length);
+  ok('Mục sổ tay có Bảng G.3 – G.8 có nút mở công cụ', nl >= 2, nl);
+  await p.evaluate(() => { const x = document.querySelector('.sxlink [data-go="san-xuat"]'); x.closest('details').open = true; }); await p.click('details[open] .sxlink [data-go="san-xuat"]'); await p.waitForTimeout(250);
+  ok('Bấm nút → mở công cụ', await p.evaluate(() => location.hash === '#san-xuat' && !!document.getElementById('sxres')));
+  await p.goto(F); await p.waitForTimeout(200); await p.click('.tool[data-go="san-xuat"]'); await p.waitForTimeout(200);
+  ok('Trang chủ có nút công cụ Thoát nạn nhà sản xuất', await p.evaluate(() => location.hash === '#san-xuat'));
+  for (const w of [320, 768]) { const q = await b.newPage({ viewport: { width: w, height: 800 } }); await q.goto(F + '#san-xuat'); await q.waitForTimeout(300);
+    ok(`Rộng ${w} px: không tràn ngang, thẻ kết quả hiện, bảng ẩn (chỉ in)`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth && getComputedStyle(document.querySelector('.sx-cards')).display === 'grid' && getComputedStyle(document.querySelector('.sx-tbl')).display === 'none'));
+    await q.close(); }
+  { const q = await b.newPage({ viewport: { width: 800, height: 1000 } }); await q.goto(F + '#san-xuat'); await q.waitForTimeout(300); await q.emulateMedia({ media: 'print' });
+    ok('In: hiện bảng tính, ẩn thẻ và ô nhập', await q.evaluate(() => getComputedStyle(document.querySelector('.sx-tbl')).display === 'block' && getComputedStyle(document.querySelector('.sx-cards')).display === 'none' && getComputedStyle(document.querySelector('.sx-form')).display === 'none')); await q.close(); }
+  ok('Không số thập phân dấu chấm trong kết quả', await (async () => { await p.goto(F + '#san-xuat'); await p.waitForTimeout(200); return p.evaluate(() => { const t = [...document.querySelectorAll('#sxres .sx-cards, #sxres .sx-tbl, #sxres .tx')].map(x => x.textContent).join(' ').replace(/\b(\d+\.){1,3}\d+\b(?=[^m³]|$)/g, m => /^\d{1,3}(\.\d{3})+$/.test(m) ? '' : m); return !/\d\.\d{1,2} ?(m|%|người)/.test(t); }); })());
+  ok('Không lỗi JS', errs.length === 0, errs);
+  console.log(res.join('\n')); console.log(`${res.filter(r => r.startsWith('ĐẠT')).length}/${res.length}`); await b.close(); })();

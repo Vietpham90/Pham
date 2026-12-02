@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
   ok('CSS hợp lệ: kiểu sơ đồ áp dụng cả trên màn hình rộng (iPad, máy tính)', await p.evaluate(() => { const r = [...document.styleSheets[0].cssRules].pop(); return !(r instanceof CSSMediaRule && r.conditionText.includes('420')) && getComputedStyle(document.querySelector('.dgbox .dg-no')).borderRadius === '9px'; }));
   await p.close();
   for (const z of [1.5, 2]) { p = await b.newPage({ viewport: { width: 375, height: 700 } }); const bad = [];
-    for (const pg of ['', '#cong-trinh', '#hon-hop', '#gian-phong', '#tra-nhanh', '#so-do', '#thoat-nan', '#da-luu']) { await p.goto(F + pg); await p.evaluate(z => { document.body.style.zoom = z; }, z); await p.waitForTimeout(150);
+    for (const pg of ['', '#cong-trinh', '#hon-hop', '#gian-phong', '#san-xuat', '#tra-nhanh', '#so-do', '#thoat-nan', '#da-luu']) { await p.goto(F + pg); await p.evaluate(z => { document.body.style.zoom = z; }, z); await p.waitForTimeout(150);
       const x = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, w: innerWidth, clip: [...document.querySelectorAll('#view button, #view h2, .tabs button')].filter(e => e.scrollWidth > e.clientWidth + 2).length }));
       if (x.sw > x.w + 1 || x.clip) bad.push([pg || 'home', x]); }
     ok(`Chữ phóng to ${z * 100}%: không tràn ngang, không cắt chữ nút`, bad.length === 0, bad); await p.close(); }

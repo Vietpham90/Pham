@@ -1,7 +1,7 @@
 // Mọi trang trên nhiều cỡ màn hình: không tràn ngang, chữ không bị che, nút đủ lớn để bấm
 const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(); const f = 'file://' + process.argv[2]; const out = [];
-  const pages = ['', '#cong-trinh', '#hon-hop', '#gian-phong', '#tra-nhanh', '#so-do', '#da-luu', '#phan-loai', '#ngan-chay', '#thoat-nan', '#chay-lan', '#chua-chay', '#sua-doi', '#thuat-ngu', '#cao-tang'];
+  const pages = ['', '#cong-trinh', '#hon-hop', '#gian-phong', '#san-xuat', '#tra-nhanh', '#so-do', '#da-luu', '#phan-loai', '#ngan-chay', '#thoat-nan', '#chay-lan', '#chua-chay', '#sua-doi', '#thuat-ngu', '#cao-tang'];
   for (const [w, h, name] of [[320, 568, 'iPhone SE 320'], [390, 844, 'iPhone 390'], [768, 1024, 'iPad dọc 768'], [844, 390, 'Điện thoại ngang 844']]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h } }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.addInitScript(() => new MutationObserver(() => document.querySelectorAll('details:not([open])').forEach(d => { if (!d.dataset.t) { d.dataset.t = 1; d.open = true; } })).observe(document, { childList: true, subtree: true }));

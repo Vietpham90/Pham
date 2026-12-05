@@ -602,7 +602,7 @@ function renderHome() {
     <ul class="toc">${ORDER.map(id => { const m = META[id]; return `<li><button data-go="${id}"><span class="num ${m.c}">${m.n}</span><span><b>${m.t}</b><span class="d">${m.d}</span></span>${chev}</button></li>`; }).join("")}</ul>
     <p class="disclaimer">Đối chiếu với bản QCVN 10:2025/BCA ban hành kèm Thông tư 103/2025/TT-BCA ngày 04/11/2025. Mỗi giá trị kèm số điều, số bảng để tra nguyên văn; sổ tay không thay thế văn bản quy chuẩn.</p>
     <div class="mau" role="group" aria-label="Màu nền">${[["be", "Nền be"], ["toi", "Nền tối"], ["may", "Theo máy"]].map(([k, l]) => `<button data-mau="${k}" aria-pressed="${mauGet() === k}">${l}</button>`).join("")}</div>
-    <p class="ver">Phiên bản v51 · cập nhật 29/11/2026</p>
+    <p class="ver">Phiên bản v52 · cập nhật 05/12/2026</p>
     <p class="sync" id="syncst">${syncMsg()}</p>`;
   window.scrollTo(0, 0);
 }
@@ -1137,7 +1137,7 @@ function ctEvaluate(t, v) {
     push(S2, "val", "Phương án họng nước: **PA1** lưu lượng trung bình (mọi công trình)" + (t.og !== "F5" ? "; **PA2** lưu lượng nhỏ + ống họng khô; **PA4** nhỏ + trung bình (nhà ở, công cộng)" : "") + (spr.req ? "; **PA3** lưu lượng nhỏ (có chữa cháy tự động toàn bộ)" : ""), "H.2.18");
   }
   const dry = (t.og === "F13" && t.id === "chung-cu" ? v.h > 50 : v.h > 28) || v.deep;
-  if (dry) push(S2, "req", `**Đường ống khô** DN65, họng chờ tại sảnh thang máy chữa cháy hoặc khoang đệm buồng thang N; van một chiều, van xả khí (điểm cao), van xả nước (điểm thấp) — ${v.deep ? "sàn hầm dưới cùng sâu > 9 m" : `chiều cao PCCC > ${t.id === "chung-cu" ? 50 : 28} m${t.id === "hon-hop" ? " (nhà hỗn hợp không thuần nhóm F1.3 → ngưỡng 28 m; ngưỡng 50 m chỉ cho nhà F1.3)" : ""}`}`, "2.4.4");
+  if (dry) push(S2, "req", `**Đường ống khô** DN65, họng chờ tại sảnh thang máy chữa cháy hoặc khoang đệm buồng thang N; van một chiều, van xả khí (điểm cao), van xả nước (điểm thấp) — ${v.deep ? (v.deepEst ? `sàn hầm dưới cùng ước sâu ≈ ${fmtN(v.deepEst)} m (${v.nb} tầng hầm × ${fmtN(v.deepHb)} m) > 9 m — kiểm tra theo cao độ thực tới lối ra thoát nạn` : "sàn hầm dưới cùng sâu > 9 m") : `chiều cao PCCC > ${t.id === "chung-cu" ? 50 : 28} m${t.id === "hon-hop" ? " (nhà hỗn hợp không thuần nhóm F1.3 → ngưỡng 28 m; ngưỡng 50 m chỉ cho nhà F1.3)" : ""}`}`, "2.4.4");
   else if (t.og !== "ham" && v.h > 0) {
     const f13 = t.og === "F13" && t.id === "chung-cu";
     push(S2, "no", `**Đường ống khô** (cho lực lượng chữa cháy) — ${f13 ? `chung cư nhóm F1.3: chỉ bắt buộc khi chiều cao PCCC **> 50 m** (nhà khác > 28 m); hiện ${fmtN(v.h)} m` : `chiều cao PCCC ${fmtN(v.h)} m ≤ 28 m`}, sàn hầm dưới cùng không sâu > 9 m`, "2.4.4");
@@ -1785,7 +1785,7 @@ function renderCT() {
   if (need.includes("kara")) checks.push(chkF("kara", "Có karaoke, vũ trường từ tầng 3 (hoặc phần karaoke thuộc diện)"));
   if (t.og === "F5") { checks.push(chkF("w60", "Không có lỗ mở trên mái và nhà rộng > 60 m (Bảng H.4)")); checks.push(chkF("ceil10", "Gian cao ≤ 10 m, sprinkler liên động trung tâm báo cháy")); }
   if (f5) { checks.push(chkF("steel", "Kết cấu thép không bảo vệ / gỗ (H.2.3)")); checks.push(chkF("combust", "Vật liệu cháy bao quanh cấu trúc (bậc IV, S2, S3)")); }
-  checks.push(chkF("deep", "Sàn hầm dưới cùng sâu > 9 m"));
+  checks.push(chkF("deep", "Sàn hầm dưới cùng sâu > 9 m (tự ước khi số hầm × cao tầng > 9 m)"));
   checks.push(chkF("banHam", "Có tầng bán hầm (đã tính trong số tầng)"));
   if (MAP06[t.id]) checks.push(chkF("show06", "Kèm kiểm tra kiến trúc theo QCVN 06 (bậc chịu lửa, khoang cháy, thoát nạn, tiếp cận)"));
   if (t.og === "F13" || t.og === "F") checks.push(chkF("rural", "Khu vực nông thôn"));
@@ -1959,7 +1959,7 @@ function ctCheck(t, v) {
 }
 function ctResult() {
   const t = TI[ctV.id];
-  const v = Object.assign({}, ctV); ["n", "h", "a", "vol", "kids", "seats", "ppl", "room", "len", "cho", "nb", "kc", "pcar", "parea", "phh", "pmoto", "srv", "mba", "mbaKv", "pdien", "dt1", "ga", "tmTr", "tmHam", "hlLen"].forEach(k => { v[k] = +v[k] || 0; }); if (t.h5 === "cc") v.hl = v.hlLen > 10;
+  const v = Object.assign({}, ctV); ["n", "h", "a", "vol", "kids", "seats", "ppl", "room", "len", "cho", "nb", "kc", "pcar", "parea", "phh", "pmoto", "srv", "mba", "mbaKv", "pdien", "dt1", "ga", "tmTr", "tmHam", "hlLen"].forEach(k => { v[k] = +v[k] || 0; }); if (t.h5 === "cc") v.hl = v.hlLen > 10; if (!v.deep && v.nb > 0 && t.og !== "ham") { const hb = v.phh > 0 ? v.phh : 3.3; if (v.nb * hb > 9) { v.deep = true; v.deepEst = Math.round(v.nb * hb * 10) / 10; v.deepHb = hb; } }
   if (v.n < 1 && !["ham"].includes(t.og)) v.n = 1;
   const out = ctEvaluate(t, v);
   const chips = [t.g, `${v.n} tầng`, `${fmtN(v.h)} m`, `${fmtN(v.a)} m²`, v.vol ? `${fmtN(v.vol)} m³` : "", v.nb ? `${v.nb} hầm` : "", `bậc ${v.bac}`].filter(Boolean);
@@ -1988,7 +1988,7 @@ function q06Block(t, v) {
   return `<div class="q06head" id="q06"><h2>Kiến trúc theo QCVN 06:2022/BXD + SĐ1:2023</h2>${r.via ? `<p class="note">Nhà hỗn hợp: xét khoang cháy theo công năng chiếm diện tích lớn nhất trong bảng 70 % — <b>${esc(r.via)}</b>; các phần khác nhóm công năng ngăn cách theo QCVN 06 điều 4.5 (≥ EI 45 với bậc I – III) và kiểm tra riêng.</p>` : ""}<div class="ct-sum"><span class="chip">${esc(r.it.n)} · ${esc(r.it.g)}</span><span class="chip">${r.n06} tầng nổi</span><span class="chip">${fmtN(r.dt1)} m²/tầng</span><span class="chip">${r.sp ? "có sprinkler (từ QCVN 10)" : "không sprinkler toàn nhà"}</span>${bad ? `<span class="chip hot">${bad} mục vượt / không đạt</span>` : ""}</div>${r.alt ? `<p class="mixout ${r.alt.after < r.alt.before ? "ok" : "warn"}">${r.alt.after < r.alt.before ? `Nếu <b>lắp sprinkler toàn nhà</b> (dù QCVN 10 chưa bắt buộc): số mục vượt giảm từ ${r.alt.before} còn ${r.alt.after}${r.alt.ok2 ? " — " + md(r.alt.ok2.txt) : ""}. Cách khác: chia khoang cháy hoặc giảm diện tích tầng.` : `Lắp sprinkler toàn nhà cũng không làm hết các mục vượt${r.out.some(x => x.items.some(i => i.lv === "bad" && i.ref === "Bảng H.1")) ? " (QCVN 06 chỉ cho tăng diện tích khoang cháy khi có chữa cháy tự động với Bảng H.2 – H.4, **không áp dụng Bảng H.1** nhà chung cư)" : ""} — cần **chia khoang cháy**, đổi bậc chịu lửa hoặc giảm diện tích, chiều cao.`.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")}</p>` : ""}<p class="note">Sprinkler toàn nhà lấy theo kết quả QCVN 10 ở trên — ảnh hưởng diện tích khoang cháy (QCVN 06 cho tăng 2 lần với Bảng H.2 – H.4 và nhà sản xuất, kho; không áp dụng Bảng H.1), khoảng cách lối ra, đai ngăn cháy. Số điều “06 · …” là điều của QCVN 06; tra nguyên văn trong sổ tay QCVN 06.${["kho", "sx"].includes(t.a1) || ["nong-san", "ky-thuat-mb", "de-xe", "gara-ck", "dang-kiem", "ga-hh"].includes(t.id) ? ` Bảng khoang cháy, thoát nạn, khoảng cách cho kho, xưởng: <a href="#kx06" data-go="kx06">Kho, xưởng — kiến trúc QCVN 06</a>.` : ""}</p></div>` + items06HTML(r.out);
 }
 function ctText() {
-  const t = TI[ctV.id]; const v = Object.assign({}, ctV); ["n", "h", "a", "vol", "kids", "seats", "ppl", "room", "len", "cho", "nb", "kc", "pcar", "parea", "phh", "pmoto", "srv", "mba", "mbaKv", "pdien", "dt1", "ga", "tmTr", "tmHam", "hlLen"].forEach(k => { v[k] = +v[k] || 0; }); if (t.h5 === "cc") v.hl = v.hlLen > 10; if (v.n < 1) v.n = 1;
+  const t = TI[ctV.id]; const v = Object.assign({}, ctV); ["n", "h", "a", "vol", "kids", "seats", "ppl", "room", "len", "cho", "nb", "kc", "pcar", "parea", "phh", "pmoto", "srv", "mba", "mbaKv", "pdien", "dt1", "ga", "tmTr", "tmHam", "hlLen"].forEach(k => { v[k] = +v[k] || 0; }); if (t.h5 === "cc") v.hl = v.hlLen > 10; if (!v.deep && v.nb > 0 && t.og !== "ham") { const hb = v.phh > 0 ? v.phh : 3.3; if (v.nb * hb > 9) { v.deep = true; v.deepEst = Math.round(v.nb * hb * 10) / 10; v.deepHb = hb; } } if (v.n < 1) v.n = 1;
   const out = ctEvaluate(t, v);
   const lines = [`${t.n} — ${v.n} tầng, chiều cao PCCC ${fmtN(v.h)} m, ${fmtN(v.a)} m², ${fmtN(v.vol)} m³ (QCVN 10:2025/BCA)`];
   const chk = ctCheck(t, v); if (chk.length) lines.push("", "KIỂM TRA SỐ LIỆU NHẬP:", ...chk.map(x => "- " + x));

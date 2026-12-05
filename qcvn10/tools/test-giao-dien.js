@@ -174,6 +174,8 @@ const { chromium } = require("playwright");
     return bad;
   });
   check(!a11y.length, "trình đọc màn hình: mọi nút, ô nhập, hình có tên/nhãn (6 trang)" + (a11y.length ? ": " + a11y.slice(0, 4).join("; ") : ""));
+  const deep = await p.evaluate(() => [2, 3, 4].map(nb => { Object.assign(ctV, DEF, { id: "chung-cu", n: 12, h: 40, a: 12000, vol: 40000, nb, bas: true, deep: false, pcar: 100, parea: 6000 }); renderCT(); const li = [...document.querySelectorAll("#ctres li")].find(l => /Đường ống khô/.test(l.innerText)); return li ? li.className + " " + li.innerText.replace(/\s+/g, " ") : ""; }));
+  check(/Không bắt buộc/.test(deep[0]) && /Phải trang bị.*ước sâu ≈ 9,9 m/.test(deep[1]) && /ước sâu ≈ 13,2 m/.test(deep[2]), "chung cư 40 m: 2 hầm không ống khô; 3 hầm (≈ 9,9 m), 4 hầm (≈ 13,2 m) tự ước sâu > 9 m → phải có ống khô (2.4.4)");
   check(/Báo cháy độc lập/.test(ic[1].leg), "khách sạn 3 tầng: chú giải 'Báo cháy độc lập' " + ic[1].leg);
   await p.close();
   // 8. Tràn ngang ở 320 px, sáng và tối

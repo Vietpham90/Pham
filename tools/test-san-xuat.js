@@ -5,12 +5,35 @@ const { chromium } = require('playwright');
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
   await p.goto(F + '#san-xuat'); await p.waitForTimeout(300);
   const d = await p.evaluate(() => { const R = sxEvaluate(JSON.parse(JSON.stringify(SX_DEF))); return { r: R.rooms.map(r => [r.g7.r, r.L3, r.L4, r.nNeed, +r.wEach.toFixed(2)]), f: R.fl.map(x => [x.Pc, x.top, x.r8, +x.wTot.toFixed(2), x.nNeed, x.bMin]) }; });
-  ok('Xưởng C2 19 200 m³ cao 8 m, nhà 12 m: G.7 = 148 người/m (nội suy 123 + 20 %), G.3 = 136 m (113 + 20 %), 2 lối ra', JSON.stringify(d.r[0]) === JSON.stringify([148, 136, null, 2, 0.9]), d.r[0]);
+  ok('Xưởng C2 19 200 m³ cao 8 m, nhà 12 m: G.7 = 148 người/m (nội suy 123 + 20 %), G.3 = 136 m (113 + 20 %), 2 lối ra, mỗi lối ≥ 1,2 m (> 50 người, 3.2.9)', JSON.stringify(d.r[0]) === JSON.stringify([148, 136, null, 2, 1.2]), d.r[0]);
   ok('Kho C1 3 600 m³: G.7 110, G.3 100 m, G.4 giữa hai lối ra 120 m, 1 lối ra', JSON.stringify(d.r[1]) === JSON.stringify([110, 100, 120, 1, 0.9]), d.r[1]);
   ok('Phòng sơn B 12 người: G.7 45, G.3 40 m, G.4 60 m, 2 lối ra (A, B > 5 người)', JSON.stringify(d.r[2]) === JSON.stringify([45, 40, 60, 2, 0.9]), d.r[2]);
   ok('Xưởng D: G.7 260, G.3 không hạn chế, G.4 hành lang cụt 30 m', d.r[3][0] === 260 && d.r[3][1] === Infinity && d.r[3][2] === 30, d.r[3]);
-  ok('Tầng 2: 52 người qua hành lang, hạng cao nhất B → G.8 85 người/m, tổng 0,61 m, 2 lối ra, bản thang ≥ 0,9 m', JSON.stringify(d.f[1]) === JSON.stringify([52, 'B', 85, 0.61, 2, 0.9]), d.f[1]);
+  ok('Tầng 2: 52 người qua hành lang, hạng cao nhất B → G.8 85 người/m, tổng 0,61 m, 2 lối ra, lối ra và bản thang ≥ 1,2 m (> 50 người)', JSON.stringify(d.f[1]) === JSON.stringify([52, 'B', 85, 0.61, 2, 1.2]), d.f[1]);
   ok('Tầng 1: hạng cao nhất qua hành lang C1 → G.8 173 người/m; tầng 1 không tính bản thang', d.f[0][1] === 'C1' && d.f[0][2] === 173 && d.f[0][5] === null, d.f[0]);
+  const ex = await p.evaluate(() => { const R = (o) => Object.assign({ t: 'G', f: 1, h: 'C2', a: 500, ch: 4, p: 20, den: 1, ex: 'out' }, o);
+    const E = v => sxEvaluate(Object.assign({ bac: 'II', S: 'S0', hn: 10, n: '', w: '', b: '', hl: '' }, v));
+    const txt = x => x.items.map(i => (i.lv || '') + ':' + i.txt).join(' | ');
+    const empty = E({ rooms: [R({ a: '', ch: '', den: '', p: '' })] });
+    const t0 = E({ rooms: [R({ f: 0 })] });
+    const sep = E({ rooms: [R({ p: 60, L: 60, W: 40 })] }).rooms[0].sep, sepSp = E({ sp: true, rooms: [R({ p: 60, L: 60, W: 40 })] }).rooms[0].sep;
+    const st3 = E({ b: 1.2, rooms: [R({ f: 3, h: 'D', p: 400, a: 3000, ex: 'out' })] });
+    const e60 = E({ rooms: [R({ h: 'E', p: 60, ex: 'mid', a: 800 })] });
+    const hlw = E({ hl: 1.1, rooms: [R({ p: 60, ex: 'mid' })] }).fl[0];
+    const small = E({ rooms: [R({ a: 300, ch: 3, h: 'C1' })] }).rooms[0];
+    const comma = E({ hn: '12,5', rooms: [R({ a: '1.200', ch: '6,5', p: '40', den: '2,5' })] }).rooms[0];
+    return { emptyFl: empty.fl[0].st, emptyWarn: (txt(empty.rooms[0]).match(/warn:Chưa nhập/g) || []).length, t0: /warn:Không có tầng 0/.test(txt(t0.rooms[0])),
+      sep: +sep.toFixed(1), sepSp: +sepSp.toFixed(1), st3b: st3.fl[0].bMin, st3w: +st3.rooms[0].wEach.toFixed(2), st3st: st3.fl[0].st,
+      e60: e60.rooms[0].wEach, e60f: e60.fl[0].wEach, hl: hlw.hl, hlSt: hlw.st, interpTxt: /nội suy/.test(txt(small)), comma: [comma.A, comma.ch, comma.den, comma.P] }; });
+  ok('Ô thiết kế của tầng để trống → không báo "0 lối ra"', ex.emptyFl !== 'bad', ex);
+  ok('Thiếu diện tích, chiều cao, mật độ, số người → nhắc rõ từng ô (4 lưu ý)', ex.emptyWarn === 4, ex);
+  ok('Nhập tầng 0 → nhắc "không có tầng 0", tính như tầng 1', ex.t0);
+  ok('3.2.8: gian 60 × 40 m, 2 lối ra → cách nhau ≥ 36,1 m; có chữa cháy tự động ≥ 24,0 m', ex.sep === 36.1 && ex.sepSp === 24, ex);
+  ok('Gian 400 người tầng 3 cửa mở thẳng vào buồng thang: bản thang ≥ cửa (1,54 m) và báo bản thang 1,2 m không đạt', ex.st3w === 1.54 && Math.abs(ex.st3b - 1.5385) < 0.001 && ex.st3st === 'bad', ex);
+  ok('Hạng E 60 người: lối ra từ gian và từ hành lang ≥ 1,2 m (3.2.9)', ex.e60 === 1.2 && ex.e60f === 1.2, ex);
+  ok('Hành lang chung 60 người ≥ 1,2 m (3.3.6); thiết kế 1,1 m báo không đạt', ex.hl === 1.2 && ex.hlSt === 'bad', ex);
+  ok('Khối tích ≤ 15 000 m³ không ghi "nội suy"', !ex.interpTxt);
+  ok('Số dạng Việt Nam: "1.200" m², "6,5" m, mật độ "2,5" đọc đúng', JSON.stringify(ex.comma) === JSON.stringify([1200, 6.5, 2.5, 40]), ex.comma);
   // đối chiếu chéo với công cụ Gian phòng
   const cross = await p.evaluate(() => { const bad = []; let n = 0; const H = ["A", "B", "C1", "C2", "C3", "C4", "D", "E"], SS = ["S0", "S1", "S2", "S3"], BB = ["I", "II", "III", "IV", "V"];
     let seed = 7; const rnd = k => { seed = (seed * 16807) % 2147483647; return seed % k; };

@@ -27,6 +27,7 @@ const C = [
   ["Chung cư 16 tầng 51 m → phải có ống khô", "chung-cu", { n: 16, h: 51, a: 16000, vol: 52000, nb: 0 }, [[/^\*\*Đường ống khô\*\* DN65.*> 50 m/, "req"]]],
   ["Nhà hỗn hợp 40 m → ống khô (ngưỡng 28 m, không thuần F1.3)", "hon-hop", { n: 12, h: 40, a: 12000, vol: 40000, nb: 0 }, [[/^\*\*Đường ống khô\*\* DN65.*không thuần nhóm F1\.3/, "req"]]],
   ["Khách sạn 5 tầng 16 m → không ống khô, không nhắc thi công", "khach-san", { n: 5, h: 16, a: 3000, vol: 10000, nb: 0 }, [[/^\*\*Đường ống khô\*\*.*16 m ≤ 28 m/, "no"], [/Giai đoạn thi công/, "không có"]]],
+  ["Khách sạn 6 tầng 19,5 m → bơm tự động (2.4.2 nêu khách sạn; nhà nghỉ < 25 m ghi chú)", "khach-san", { n: 6, h: 19.5, a: 6000, vol: 20000, nb: 0 }, [[/^Bơm chữa cháy: \*\*điều khiển bằng tay tại phòng bơm và tự động\*\* \(2\.4\.2 nêu \*\*khách sạn\*\*/, "req"]]],
   ["Khách sạn 3 tầng 900 m² → TBĐL, mặt nạ, không họng nước", "khach-san", { n: 3, h: 10, a: 900, vol: 3000, nb: 0 }, [[/^\*\*Hệ thống báo cháy tự động/, "alt"], [/Mặt nạ lọc độc/, "req"], [/^\*\*Hệ thống họng nước/, "no"]]]
 ];
 (async () => {

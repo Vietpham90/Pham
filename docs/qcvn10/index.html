@@ -602,7 +602,7 @@ function renderHome() {
     <ul class="toc">${ORDER.map(id => { const m = META[id]; return `<li><button data-go="${id}"><span class="num ${m.c}">${m.n}</span><span><b>${m.t}</b><span class="d">${m.d}</span></span>${chev}</button></li>`; }).join("")}</ul>
     <p class="disclaimer">Đối chiếu với bản QCVN 10:2025/BCA ban hành kèm Thông tư 103/2025/TT-BCA ngày 04/11/2025. Mỗi giá trị kèm số điều, số bảng để tra nguyên văn; sổ tay không thay thế văn bản quy chuẩn.</p>
     <div class="mau" role="group" aria-label="Màu nền">${[["be", "Nền be"], ["toi", "Nền tối"], ["may", "Theo máy"]].map(([k, l]) => `<button data-mau="${k}" aria-pressed="${mauGet() === k}">${l}</button>`).join("")}</div>
-    <p class="ver">Phiên bản v52 · cập nhật 05/12/2026</p>
+    <p class="ver">Phiên bản v53 · cập nhật 07/12/2026</p>
     <p class="sync" id="syncst">${syncMsg()}</p>`;
   window.scrollTo(0, 0);
 }
@@ -1133,7 +1133,7 @@ function ctEvaluate(t, v) {
     push(S2, "val", v.n >= 17 ? "**Họng chờ tiếp nước** ≥ DN65 ngoài nhà; nhà **≥ 17 tầng** → chia vùng theo chiều cao **≤ 50 m**, có van một chiều" : "**Họng chờ tiếp nước** ngoài nhà, đầu nối ≥ **DN65**, có van một chiều", "H.2.13");
     if (hydr.req && spr.req) push(S2, "req", "Có cả họng nước và sprinkler → ống nối từ trạm bơm đến **≥ 01 họng lấy nước hai cửa DN65** ở mặt ngoài tường, phía đường giao thông", "H.2.19");
     const pumpReq = t.pump === 1 || (t.pump === "abc1" && ["A", "B", "C1"].includes(v.hang)) || v.h >= 25;
-    if (pumpReq) push(S2, "req", "Bơm chữa cháy: **điều khiển bằng tay tại phòng bơm và tự động**" + (v.h >= 25 && !t.pump ? " (chiều cao PCCC ≥ 25 m)" : ""), "2.4.2");
+    if (pumpReq) push(S2, "req", "Bơm chữa cháy: **điều khiển bằng tay tại phòng bơm và tự động**" + (v.h >= 25 && !t.pump ? " (chiều cao PCCC ≥ 25 m)" : t.id === "khach-san" && v.h < 25 ? " (2.4.2 nêu **khách sạn**; nhà nghỉ, nhà khách, lưu trú khác cao < 25 m: bơm được điều khiển bằng tay, tự động hoặc từ xa)" : ""), "2.4.2");
     push(S2, "val", "Phương án họng nước: **PA1** lưu lượng trung bình (mọi công trình)" + (t.og !== "F5" ? "; **PA2** lưu lượng nhỏ + ống họng khô; **PA4** nhỏ + trung bình (nhà ở, công cộng)" : "") + (spr.req ? "; **PA3** lưu lượng nhỏ (có chữa cháy tự động toàn bộ)" : ""), "H.2.18");
   }
   const dry = (t.og === "F13" && t.id === "chung-cu" ? v.h > 50 : v.h > 28) || v.deep;

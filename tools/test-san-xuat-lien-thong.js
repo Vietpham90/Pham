@@ -1,0 +1,27 @@
+// Liên thông Toàn nhà / Hỗn hợp (F5) → công cụ Thoát nạn nhà sản xuất
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 } }); const errs = []; p.on('pageerror', x => errs.push(x.message));
+  const res = []; const ok = (n, c, i) => res.push((c ? 'ĐẠT  ' : 'LỖI  ') + n + (c ? '' : ' → ' + JSON.stringify(i)));
+  const F = 'file://' + process.argv[2];
+  await p.goto(F + '#cong-trinh'); await p.waitForTimeout(300);
+  const i5 = await p.evaluate(() => CT.findIndex(c => c.g.startsWith('F5')));
+  await p.evaluate(i => { ctV.i = i; ctV.h = 18; ctV.sp = true; route(); }, i5); await p.waitForTimeout(200);
+  ok('Toàn nhà F5: có nút "Tính thoát nạn nhà sản xuất"', !!(await p.$('[data-sxfrom="ct"]')));
+  await p.click('[data-sxfrom="ct"]'); await p.waitForTimeout(250);
+  const r = await p.evaluate(() => ({ h: location.hash, hn: sxV.hn, sp: sxV.sp, form: document.getElementById('sxhn').value, spf: document.getElementById('sxsp').checked, note: (document.querySelector('.sx-from') || {}).textContent || '' }));
+  ok('Bấm nút → mở công cụ, mang theo chiều cao 18 m và chữa cháy tự động, có ghi chú nguồn', r.h === '#san-xuat' && r.hn === 18 && r.sp === true && r.form === '18' && r.spf && /18 m/.test(r.note) && /Toàn nhà/.test(r.note), r);
+  await p.fill('.sxroom[data-k="0"] input.sxp', '90'); await p.waitForTimeout(100); await p.evaluate(() => route()); await p.waitForTimeout(100);
+  ok('Sửa số liệu → ghi chú nguồn tự ẩn', !(await p.$('.sx-from')));
+  await p.goto(F + '#cong-trinh'); await p.waitForTimeout(200);
+  await p.evaluate(() => { ctV.i = CT.findIndex(c => !c.g.startsWith('F5')); route(); }); await p.waitForTimeout(150);
+  ok('Nhà không phải F5: không có nút', !(await p.$('[data-sxfrom]')));
+  await p.goto(F + '#hon-hop'); await p.waitForTimeout(200);
+  await p.evaluate(i => { mxV.h = 24; mxV.sp = false; mxV.parts = [{ i, from: 1, to: 3, a: 2000, p: '', hang: 'C' }]; route(); }, i5); await p.waitForTimeout(200);
+  ok('Hỗn hợp có phần F5: có nút "Tính thoát nạn phần sản xuất"', !!(await p.$('[data-sxfrom="mx"]')));
+  await p.click('[data-sxfrom="mx"]'); await p.waitForTimeout(250);
+  const m = await p.evaluate(() => ({ h: location.hash, hn: sxV.hn, sp: sxV.sp, note: (document.querySelector('.sx-from') || {}).textContent || '' }));
+  ok('…mang theo chiều cao 24 m, không chữa cháy tự động, ghi nguồn Nhà hỗn hợp', m.h === '#san-xuat' && m.hn === 24 && m.sp === false && /Nhà hỗn hợp/.test(m.note), m);
+  await p.goBack(); await p.waitForTimeout(250);
+  ok('Quay lại → về đúng kết quả Hỗn hợp', await p.evaluate(() => location.hash === '#hon-hop' && !!document.getElementById('mxres')));
+  ok('Không lỗi JS', errs.length === 0, errs);
+  console.log(res.join('\n')); console.log(`${res.filter(x => x.startsWith('ĐẠT')).length}/${res.length}`); await b.close(); })();

@@ -607,7 +607,8 @@ function setHeader(title) {
 }
 const starSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 
-const APP_VER = { so: "1.43", ngay: "05/12/2026", moi: [
+const APP_VER = { so: "1.44", ngay: "07/12/2026", moi: [
+  "Sửa lỗi đồng bộ: dữ liệu từ máy khác tới khi đang gõ không còn bị ghi đè mất (cả 4 công cụ), ô đang gõ giữ nguyên. Kết quả Toàn nhà, Hỗn hợp của nhà sản xuất có nút sang công cụ Thoát nạn nhà sản xuất, mang theo chiều cao PCCC và chữa cháy tự động.",
   "Thoát nạn nhà sản xuất — sửa lỗi: gian hoặc hành lang > 50 người lối ra phải ≥ 1,2 m (3.2.9); thêm chiều rộng hành lang (3.3.6), khoảng cách giữa hai lối ra theo đường chéo gian (3.2.8, giảm còn 1/3 khi có chữa cháy tự động); bản thang không nhỏ hơn cửa gian mở thẳng vào thang; ô thiết kế để trống không còn bị báo không đạt; nhắc khi thiếu diện tích, chiều cao, mật độ, tầng 0. Sửa lỗi dấu tiếng Việt trên các chip tóm tắt.",
   "Thêm công cụ Thoát nạn nhà sản xuất: nhập nhiều gian, nhiều tầng; tính số lối ra (3.2.5, 3.2.6), chiều rộng lối ra từ gian (Bảng G.7, nội suy khối tích, tăng theo chiều cao), khoảng cách từ chỗ làm việc xa nhất (Bảng G.3), từ cửa gian theo hành lang (Bảng G.4), lối ra từ hành lang (Bảng G.8), bản thang; đối chiếu số liệu thiết kế, ra bảng tính tổng hợp. Gian F5 hạng C4 áp dụng ngưỡng 2 lối ra như hạng C.",
   "Hiển thị tốt khi máy đặt chữ cỡ lớn; xoay ngang thấy trọn sơ đồ phóng to; bản in gọn (bỏ thanh điều hướng, in cả mục đang gập); sơ đồ khuất màn hình tự dừng hoạt ảnh cho đỡ tốn pin; mục Đã lưu ghi theo tên mục nên không trỏ nhầm khi sổ tay thêm mục.",
@@ -1321,7 +1322,7 @@ function ctResult() {
   const { it, out } = ctEvaluate(ctV);
   const lab = { ok: "Đạt", warn: "Lưu ý", bad: "Vượt / không đạt" };
   return `<div class="ct-sum"><span class="chip">${it.g}</span><span class="chip">${fmtIn(ctV.h || 0)} m</span><span class="chip">${ctV.n || 1} tầng nổi</span><span class="chip">${ctV.nb || 0} tầng hầm</span>${+ctV.a || +ctV.at ? `<span class="chip">${(+ctV.a || Math.round(+ctV.at / (+ctV.n || 1))).toLocaleString("vi-VN")} m²/tầng${+ctV.a ? "" : " (ước tính)"}</span>` : ""}${+ctV.v ? `<span class="chip">${(+ctV.v).toLocaleString("vi-VN")} m³</span>` : ""}${ctV.sp ? '<span class="chip">Có sprinkler</span>' : ""}</div>` +
-    `<div class="row-btns"><button class="btn2" data-go="so-do">Sơ đồ minh họa</button></div>` + ctSummary(out) + `<div class="fold-bar"><p class="label" style="margin:0">Chi tiết theo mục</p><button class="link-btn" data-foldall>Mở tất cả</button></div>` + itemsHTML(out, true) + itemsHTML([{ t: "Ngưỡng gần nhất — thay đổi khi điều chỉnh phương án", items: thresholdsCT(ctV) }], true) +
+    `<div class="row-btns"><button class="btn2" data-go="so-do">Sơ đồ minh họa</button>${it.g.startsWith("F5") ? `<button class="btn2" data-sxfrom="ct">Tính thoát nạn nhà sản xuất</button>` : ""}</div>` + ctSummary(out) + `<div class="fold-bar"><p class="label" style="margin:0">Chi tiết theo mục</p><button class="link-btn" data-foldall>Mở tất cả</button></div>` + itemsHTML(out, true) + itemsHTML([{ t: "Ngưỡng gần nhất — thay đổi khi điều chỉnh phương án", items: thresholdsCT(ctV) }], true) +
     `<p class="disclaimer">Kết quả là danh sách nội dung cần lưu ý, suy ra từ các điều đã dẫn của QCVN 06:2022/BXD (SĐ1:2023). Kiểm tra lại nguyên văn và các chú thích trước khi dùng trong hồ sơ.</p>`;
 }
 function renderCT() {
@@ -1522,7 +1523,7 @@ function renderMX() {
 }
 function mxResult() {
   const r = mxEvaluate(mxV);
-  return `<div class="ct-sum"><span class="chip">Hỗn hợp</span><span class="chip">${fmtIn(mxV.h)} m</span><span class="chip">${mxV.n} tầng nổi</span><span class="chip">${mxV.nb} tầng hầm</span>${mxV.sp ? '<span class="chip">Có sprinkler</span>' : ""}</div>` +
+  return (mxV.parts.some(p => CT[p.i] && CT[p.i].g.startsWith("F5")) ? `<div class="row-btns"><button class="btn2" data-sxfrom="mx">Tính thoát nạn phần sản xuất</button></div>` : "") + `<div class="ct-sum"><span class="chip">Hỗn hợp</span><span class="chip">${fmtIn(mxV.h)} m</span><span class="chip">${mxV.n} tầng nổi</span><span class="chip">${mxV.nb} tầng hầm</span>${mxV.sp ? '<span class="chip">Có sprinkler</span>' : ""}</div>` +
     `<div class="fold-bar"><p class="label" style="margin:0">Chi tiết theo mục</p><button class="link-btn" data-foldall>Mở tất cả</button></div>` + itemsHTML(r.out, true) +
     r.partSecs.map(({ p, it, secs }) => `<h3 class="part-h">Phần: ${esc(it.n)} <span>${it.g} · tầng ${p.from} → ${p.to}${p.a ? ` · ${(+p.a).toLocaleString("vi-VN")} m²` : ""}</span></h3>` + itemsHTML(secs, true)).join("") +
     (r.common.length ? itemsHTML(r.common.map(s => ({ t: "Ngăn cháy lan (toàn nhà)", items: s.items })), true) : "") +
@@ -1757,6 +1758,7 @@ const SX_DEF = { bac: "II", S: "S0", hn: 12, n: 2, w: 1.2, b: 1.2, hl: 1.5, sp: 
   { t: "Phòng sơn", f: 2, h: "B", a: 300, ch: 4.5, p: 12, den: 1, ex: "mid", nx: 2, wx: 0.9, lx: 20, lc: 35 },
   { t: "Xưởng cơ khí", f: 2, h: "D", a: 900, ch: 4.5, p: 40, den: 1, ex: "dead", nx: 1, wx: 1.2, lx: 50, lc: 12 }
 ] };
+let sxFrom = "";
 let sxV = Object.assign(JSON.parse(JSON.stringify(SX_DEF)), store.get("pccc-sx", {}));
 const nf = (x, d) => (+x).toFixed(d === undefined ? 2 : d).replace(".", ",");
 const nv = x => (+x).toLocaleString("vi-VN");
@@ -1897,7 +1899,7 @@ function renderSX() {
   const sel = (id, label, opts, cur) => `<label class="fld"><span>${label}</span><select id="${id}">${opts.map(x => `<option${cur === x ? " selected" : ""}>${x}</option>`).join("")}</select></label>`;
   view.innerHTML = ctTabs("san-xuat") + `
   <section class="quick ct-form sx-form">
-    <p class="note" style="margin:0">Tính chiều rộng lối ra, số lối ra và khoảng cách thoát nạn cho từng gian, từng tầng nhà sản xuất (F5) theo Bảng G.3, G.4, G.7, G.8. Ô <i>thiết kế</i> để trống nếu chỉ cần giá trị yêu cầu.</p>
+    ${sxFrom ? `<p class="note sx-from">Đã lấy chiều cao PCCC ${fmtIn(+sxV.hn || 0)} m và tùy chọn chữa cháy tự động từ ${sxFrom}.</p>` : ""}<p class="note" style="margin:0">Tính chiều rộng lối ra, số lối ra và khoảng cách thoát nạn cho từng gian, từng tầng nhà sản xuất (F5) theo Bảng G.3, G.4, G.7, G.8. Ô <i>thiết kế</i> để trống nếu chỉ cần giá trị yêu cầu.</p>
     <div class="grid2">
       ${sel("sxbac", "Bậc chịu lửa", ["I", "II", "III", "IV", "V"], sxV.bac)}
       ${sel("sxS", "Cấp nguy hiểm cháy kết cấu", ["S0", "S1", "S2", "S3"], sxV.S)}
@@ -1954,6 +1956,7 @@ function sxResult() {
     `<p class="disclaimer">Bảng G.3, G.4, G.7, G.8 áp dụng cho nhà sản xuất, kho. Khối tích trung gian nội suy tuyến tính; gian cao > 6 m tăng định mức theo G.1.3.3, G.2.2.1. Mật độ dòng người = số người thoát theo lối đi ÷ diện tích lối đi đó. Tính một lối ra bị chặn khi có ≥ 2 lối ra (3.2.8). Kiểm tra thêm khoảng cách giữa các lối ra (3.2.8), lối ra qua gian liền kề, buồng thang không nhiễm khói theo chiều cao. Đối chiếu nguyên văn QCVN trước khi dùng trong hồ sơ.</p>`;
 }
 function sxSync(full) {
+  sxFrom = "";
   const g = id => document.getElementById(id); if (!g("sxbac")) return;
   sxV.bac = g("sxbac").value; sxV.S = g("sxS").value; sxV.hn = numv(g("sxhn")); sxV.n = numv(g("sxn")); sxV.w = numv(g("sxw")); sxV.b = numv(g("sxb")); sxV.hl = numv(g("sxhl")); sxV.sp = g("sxsp").checked;
   let exChanged = false;
@@ -2173,7 +2176,18 @@ function syncApply(d) {
   sync.last = JSON.stringify({ ...syncBody(), at: 0, dev: "" });
   // vẽ lại khi người dùng không đang gõ, để không mất chữ đang nhập
   const typing = document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) && document.getElementById("view").contains(document.activeElement);
-  if (typing) sync.pending = true; else route();
+  if (typing) rerenderKeepFocus(); else route();
+}
+/* Dữ liệu từ máy khác tới khi đang gõ: vẽ lại theo dữ liệu mới nhưng giữ nguyên ô đang gõ (giá trị, con trỏ) để không mất bên nào */
+function rerenderKeepFocus() {
+  const a = document.activeElement, box = a && a.closest("[data-k]");
+  const key = { id: a.id, cls: (a.className || "").split(" ")[0], k: box ? box.dataset.k : null, bcls: box ? box.className.split(" ")[0] : "" };
+  const typed = a.tagName === "INPUT" && !["checkbox", "radio"].includes(a.type), val = a.value; let s0 = null, s1 = null; try { s0 = a.selectionStart; s1 = a.selectionEnd; } catch (e) { }
+  const y = window.scrollY; route();
+  let el = key.id ? document.getElementById(key.id) : null;
+  if (!el && key.k !== null && key.cls) { const bx = document.querySelector(`.${key.bcls}[data-k="${key.k}"]`); el = bx && bx.querySelector("." + key.cls); }
+  if (el) { if (typed && el.value !== val) { el.value = val; el.dispatchEvent(new Event("input", { bubbles: true })); } el.focus({ preventScroll: true }); try { if (s0 !== null) el.setSelectionRange(s0, s1); } catch (e) { } }
+  window.scrollTo(0, y);
 }
 document.addEventListener("focusout", () => { if (sync.pending) setTimeout(() => { const a = document.activeElement; if (sync.pending && !(a && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) { sync.pending = false; route(); } }, 50); });
 (async () => {
@@ -2228,6 +2242,7 @@ document.addEventListener("click", e => {
   const zb = e.target.closest("[data-zoom]"); if (zb) { openDiag.lastZoom = zb.dataset.zoom; openDiag.z = Math.min(3, Math.max(1, (openDiag.z || 1) + 0.5 * +zb.dataset.zoom)); openDiag(openDiag.cur); return; }
   if (e.target.closest("#dgov .ref")) closeDiag("nav");
   const fa = e.target.closest("[data-foldall]"); if (fa) { const ds = [...document.querySelectorAll("details.ct-d")]; const open = ds.some(d => !d.open); ds.forEach(d => d.open = open); fa.textContent = open ? "Thu gọn" : "Mở tất cả"; return; }
+  const sf = e.target.closest("[data-sxfrom]"); if (sf) { const src = sf.dataset.sxfrom === "mx" ? mxV : ctV; if (+src.h > 0) sxV.hn = +src.h; sxV.sp = !!src.sp; store.set("pccc-sx", sxV); sxFrom = sf.dataset.sxfrom === "mx" ? "Nhà hỗn hợp" : "Toàn nhà"; go("san-xuat"); return; }
   if (e.target.id === "sxadd") { sxSync(false); const last = sxV.rooms[sxV.rooms.length - 1] || {}; sxV.rooms.push({ t: "Gian " + (sxV.rooms.length + 1), f: last.f || 1, h: "C2", a: 500, ch: 4.5, p: 20, den: 1, ex: "mid" }); store.set("pccc-sx", sxV); renderSX(); return; }
   if (e.target.id === "sxreset") { sxV = JSON.parse(JSON.stringify(SX_DEF)); store.set("pccc-sx", sxV); renderSX(); return; }
   const sd = e.target.closest("[data-sxdel]"); if (sd) { sxSync(false); sxV.rooms.splice(+sd.dataset.sxdel, 1); store.set("pccc-sx", sxV); renderSX(); return; }

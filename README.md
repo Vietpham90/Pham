@@ -98,6 +98,8 @@ node tools/test-hien-thi-in-luu.js /tmp/so-tay.html
 node tools/test-san-xuat.js /tmp/so-tay.html
 node tools/test-san-xuat-tinh-chat.js /tmp/so-tay.html
 node tools/test-san-xuat-giao-dien.js /tmp/so-tay.html
+node tools/test-san-xuat-lien-thong.js /tmp/so-tay.html
+node tools/test-dong-bo-khi-go.js /tmp/so-tay.html
 # Ngoại tuyến (PWA): chạy máy chủ tĩnh trong docs/ ở cổng 8765 rồi:
 # (cd docs && python3 -m http.server 8765 --bind 127.0.0.1) & node tools/test-ngoai-tuyen.js
 ```

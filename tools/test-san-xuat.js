@@ -34,6 +34,23 @@ const { chromium } = require('playwright');
   ok('Hành lang chung 60 người ≥ 1,2 m (3.3.6); thiết kế 1,1 m báo không đạt', ex.hl === 1.2 && ex.hlSt === 'bad', ex);
   ok('Khối tích ≤ 15 000 m³ không ghi "nội suy"', !ex.interpTxt);
   ok('Số dạng Việt Nam: "1.200" m², "6,5" m, mật độ "2,5" đọc đúng', JSON.stringify(ex.comma) === JSON.stringify([1200, 6.5, 2.5, 40]), ex.comma);
+  const gap = await p.evaluate(() => { const E = (bac, S, h) => { const R = sxEvaluate({ bac, S, hn: 10, rooms: [{ t: 'x', f: 2, h, a: 500, ch: 4, p: 20, den: 1, ex: 'mid' }] }); return [R.rooms[0].st, R.rooms[0].items.filter(i => i.lv === 'warn').map(i => i.ref).join(','), R.fl[0].items.filter(i => i.lv === 'warn').map(i => i.ref).join(',')]; };
+    const G = (bac, S, h) => gpEvaluate({ g: 'F5.1', k: 0, a: 500, ch: 4, p: 20, bac, f5h: h, f5s: S, den: 1, pos: 'mid', hn: 10 }).out.flatMap(s => s.items).filter(i => i.lv === 'warn' && /dòng gần nhất/.test(i.txt)).map(i => i.ref).join(',');
+    return { iiS1: E('II', 'S1', 'C2'), iS2D: E('I', 'S2', 'D'), iiiS1: E('III', 'S1', 'C2'), ivS1: E('IV', 'S1', 'C2'), iiS0: E('II', 'S0', 'C2'), vS0: E('V', 'S0', 'D'), gpII: G('II', 'S1', 'C2'), gpIV: G('IV', 'S1', 'C2') }; });
+  ok('Bậc II – S1: báo Lưu ý lấy dòng gần nhất ở G.7, G.3 và G.8', gap.iiS1[0] === 'warn' && /G\.7/.test(gap.iiS1[1]) && /G\.3/.test(gap.iiS1[1]) && /G\.8/.test(gap.iiS1[2]), gap.iiS1);
+  ok('Bậc I – S2 hạng D: báo Lưu ý G.3 (lấy như bậc V)', /G\.3/.test(gap.iS2D[1]), gap.iS2D);
+  ok('Bậc III – S1: G.7, G.3 có dòng; G.8 (chỉ bậc IV) báo Lưu ý', !gap.iiiS1[1] && /G\.8/.test(gap.iiiS1[2]), gap.iiiS1);
+  ok('Bậc IV – S1 và bậc II – S0: đúng dòng, không báo', !gap.ivS1[1] && !gap.ivS1[2] && !gap.iiS0[1] && !gap.iiS0[2] && gap.iiS0[0] === 'ok', [gap.ivS1, gap.iiS0]);
+  ok('Bậc V – S0: G.7, G.8 chỉ có bậc I – IV → báo Lưu ý', /G\.7/.test(gap.vS0[1]) && /G\.8/.test(gap.vS0[2]), gap.vS0);
+  ok('Công cụ Gian phòng báo cùng lưu ý (bậc II – S1), không báo khi bậc IV – S1', /G\.7/.test(gap.gpII) && /G\.8/.test(gap.gpII) && !gap.gpIV, [gap.gpII, gap.gpIV]);
+  for (const [t, want] of [['thoát nạn nhà sản xuất', 'san-xuat'], ['bảng G.7', 'san-xuat'], ['nhà kho', 'san-xuat'], ['số lối ra gian phòng', 'gian-phong'], ['nhà hỗn hợp', 'hon-hop']]) {
+    await p.fill('#q', t); await p.waitForTimeout(220);
+    ok(`Tìm "${t}" → gợi ý công cụ ${want}`, await p.evaluate(w => !!document.querySelector(`#view .dg-sug [data-go="${w}"]`), want)); }
+  for (const t of ['thoát nạn xuống tầng hầm', 'buồng thang N1']) { await p.fill('#q', t); await p.waitForTimeout(220);
+    ok(`Tìm "${t}" → không gợi ý nhầm công cụ nhà sản xuất`, await p.evaluate(() => !document.querySelector('#view .dg-sug [data-go="san-xuat"]'))); }
+  await p.fill('#q', 'nhà xưởng'); await p.waitForTimeout(220); await p.click('.dg-sug [data-go="san-xuat"]'); await p.waitForTimeout(250);
+  ok('Bấm gợi ý → mở công cụ, ô tìm được xóa', await p.evaluate(() => location.hash === '#san-xuat' && !document.getElementById('q').value));
+  ok('Nút xóa gian có nhãn đọc màn hình ghi rõ gian', await p.evaluate(() => /Xóa gian 1: /.test(document.querySelector('[data-sxdel="0"]').getAttribute('aria-label'))));
   // đối chiếu chéo với công cụ Gian phòng
   const cross = await p.evaluate(() => { const bad = []; let n = 0; const H = ["A", "B", "C1", "C2", "C3", "C4", "D", "E"], SS = ["S0", "S1", "S2", "S3"], BB = ["I", "II", "III", "IV", "V"];
     let seed = 7; const rnd = k => { seed = (seed * 16807) % 2147483647; return seed % k; };

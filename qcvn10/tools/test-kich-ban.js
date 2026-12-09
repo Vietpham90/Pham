@@ -28,6 +28,9 @@ const C = [
   ["Nhà hỗn hợp 40 m → ống khô (ngưỡng 28 m, không thuần F1.3)", "hon-hop", { n: 12, h: 40, a: 12000, vol: 40000, nb: 0 }, [[/^\*\*Đường ống khô\*\* DN65.*không thuần nhóm F1\.3/, "req"]]],
   ["Khách sạn 5 tầng 16 m → không ống khô, không nhắc thi công", "khach-san", { n: 5, h: 16, a: 3000, vol: 10000, nb: 0 }, [[/^\*\*Đường ống khô\*\*.*16 m ≤ 28 m/, "no"], [/Giai đoạn thi công/, "không có"]]],
   ["Khách sạn 6 tầng 19,5 m → bơm tự động (2.4.2 nêu khách sạn; nhà nghỉ < 25 m ghi chú)", "khach-san", { n: 6, h: 19.5, a: 6000, vol: 20000, nb: 0 }, [[/^Bơm chữa cháy: \*\*điều khiển bằng tay tại phòng bơm và tự động\*\* \(2\.4\.2 nêu \*\*khách sạn\*\*/, "req"]]],
+  ["Họng nước: áp suất H.2.6 đủ 2 ý (hệ chung ≤ 0,45 MPa; hệ riêng ≤ 0,6 MPa)", "chung-cu", { n: 9, h: 30, a: 9000, vol: 30000, nb: 0 }, [[/hệ \*\*chung sinh hoạt – chữa cháy\*\* ≤ \*\*0,45 MPa\*\*.*hệ riêng: áp suất tĩnh tại họng thấp nhất \*\*≤ 0,6 MPa\*\*/, "val"]]],
+  ["Kho gỗ hở → thời gian chữa cháy ngoài nhà 5 h (H.1.3.3)", "kho", { n: 1, h: 8, a: 3000, vol: 20000, nb: 0, hang: "C2", go: true, open: true }, [[/Thời gian chữa cháy\*\* 5 h|Thời gian chữa cháy 5 h|\*\*5 h\*\*/, "val"]]],
+  ["Nhà SX bậc II hạng D, 25 L/s → thời gian 2 h (H.1.3.3)", "san-xuat", { n: 2, h: 12, a: 60000, vol: 500000, nb: 0, hang: "D", bac: "II" }, [[/Thời gian chữa cháy 2 h\*\* \(bậc I, II, hạng D, E\)/, "val"]]],
   ["Khách sạn 3 tầng 900 m² → TBĐL, mặt nạ, không họng nước", "khach-san", { n: 3, h: 10, a: 900, vol: 3000, nb: 0 }, [[/^\*\*Hệ thống báo cháy tự động/, "alt"], [/Mặt nạ lọc độc/, "req"], [/^\*\*Hệ thống họng nước/, "no"]]]
 ];
 (async () => {

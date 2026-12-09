@@ -690,7 +690,7 @@ function ctEvaluate(t, v) {
     const mj = minJet(t, v);
     push(S2, "val", `**Tia nước đặc tối thiểu ${mj} m** (không nhỏ hơn chiều cao khu vực tới xà, trần). Tia ≤ 4 L/s → họng **DN 50**; > 4 L/s → **DN 65**`, "H.2.7");
     if (jMain && jMain.n) h7Lines(v, jMain, mj).forEach(x => push(S2, x[0], x[1], x[2]));
-    push(S2, "val", "Miệng họng cao **1,20 m ± 0,15 m**, trong tủ có niêm phong; áp suất tĩnh tại họng thấp nhất **≤ 0,6 MPa** (hệ riêng), giảm áp dư khi **> 0,45 MPa**", "H.2.12; H.2.6");
+    push(S2, "val", "Miệng họng cao **1,20 m ± 0,15 m**, trong tủ có niêm phong. Áp suất: hệ **chung sinh hoạt – chữa cháy** ≤ **0,45 MPa** tại thiết bị vệ sinh thấp nhất (vượt → tách **hệ chữa cháy riêng**); hệ riêng: áp suất tĩnh tại họng thấp nhất **≤ 0,6 MPa**; giữa van và đầu nối họng **> 0,45 MPa** → giảm áp dư", "H.2.12; H.2.6");
     push(S2, "val", v.n >= 17 ? "**Họng chờ tiếp nước** ≥ DN65 ngoài nhà; nhà **≥ 17 tầng** → chia vùng theo chiều cao **≤ 50 m**, có van một chiều" : "**Họng chờ tiếp nước** ngoài nhà, đầu nối ≥ **DN65**, có van một chiều", "H.2.13");
     if (hydr.req && spr.req) push(S2, "req", "Có cả họng nước và sprinkler → ống nối từ trạm bơm đến **≥ 01 họng lấy nước hai cửa DN65** ở mặt ngoài tường, phía đường giao thông", "H.2.19");
     const pumpReq = t.pump === 1 || (t.pump === "abc1" && ["A", "B", "C1"].includes(v.hang)) || v.h >= 25;

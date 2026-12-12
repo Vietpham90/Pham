@@ -1,6 +1,6 @@
 // Offline cache cho Thư viện sổ tay PCCC (trang chọn + mọi sổ tay). Tăng VERSION mỗi khi một trang thay đổi.
-const VERSION = "sotay-pccc-v46";
-const PAGES = ["./", "qcvn06/", "qcvn10/"];
+const VERSION = "sotay-pccc-v47";
+const PAGES = ["./", "qcvn06/", "qcvn10/", "tcvn7568-14/"];
 const CORE = [...PAGES, "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {

@@ -5,16 +5,18 @@ Khi mở, trang đầu cho chọn sổ tay; trong mỗi sổ tay có nút "Sổ 
 Cách dùng (từ thư mục gốc repo, sau khi đã dựng hai bản artifact):
     python3 tools/build.py noi-dung tools/template.html /tmp/q06.html
     python3 qcvn10/tools/build.py qcvn10/noi-dung /tmp/q10.html
-    python3 tools/thu-vien.py /tmp/q06.html /tmp/q10.html
+    python3 tcvn7568-14/tools/build.py tcvn7568-14/noi-dung/so-tay.md /tmp/tc14.html
+    python3 tools/thu-vien.py /tmp/q06.html /tmp/q10.html /tmp/tc14.html
 
 Tạo ra:
     docs/index.html            trang chọn sổ tay (PWA, GitHub Pages)
     docs/qcvn06/index.html     sổ tay QCVN 06 trong PWA
     docs/qcvn10/index.html     sổ tay QCVN 10 trong PWA
+    docs/tcvn7568-14/index.html  sổ tay TCVN 7568-14 trong PWA
     so-tay-pccc.html           MỘT tệp HTML chứa cả hai sổ tay (mở trực tiếp trên điện thoại)
     ios/SoTayPCCC/Web/index.html  bản một tệp cho ứng dụng iOS
 
-Thêm sổ tay mới: thêm một dòng vào SO_TAY bên dưới.
+Thêm sổ tay mới: thêm một dòng vào SO_TAY bên dưới; đối số dòng lệnh theo đúng thứ tự SO_TAY.
 """
 import sys, json, html, pathlib
 
@@ -30,6 +32,10 @@ SO_TAY = [
      "can_cu": "QCVN 10:2025/BCA · kèm QCVN 13:2018/BXD (gara)",
      "mo_ta": "Báo cháy, chữa cháy tự động, họng nước trong nhà, cấp nước ngoài nhà, xe – bơm, phá dỡ, mặt nạ, loa. Tra theo công trình, dự án nhiều khối, gara ô tô, cơ sở – khu.",
      "nhan": "10"},
+    {"id": "tcvn7568-14", "ten": "Sổ tay báo cháy — Thiết kế, lắp đặt",
+     "can_cu": "TCVN 7568-14:2025",
+     "mo_ta": "Vùng phát hiện cháy, chọn và bố trí đầu báo, khoảng cách đầu báo, nút ấn, còi, đèn, trung tâm báo cháy, cáp. Tính ắc quy dự phòng (Phụ lục C), checklist hồ sơ thiết kế.",
+     "nhan": "7568", "loai": "TCVN"},
 ]
 
 LIB_KEY = "sotay-thu-vien-gan-nhat"
@@ -105,7 +111,7 @@ def trang_chon(pwa, nhung=None):
     for s in SO_TAY:
         href = f'href="{s["id"]}/"' if pwa else f'href="#{s["id"]}"'
         the.append(f"""<li><a class="card" {href} data-id="{s['id']}">
-  <span class="ico" aria-hidden="true"><b>QCVN</b>{s['nhan']}</span>
+  <span class="ico{' sm' if len(s['nhan']) > 2 else ''}" aria-hidden="true"><b>{s.get('loai', 'QCVN')}</b>{s['nhan']}</span>
   <span class="txt"><b>{html.escape(s['ten'])}</b><span class="cc">{html.escape(s['can_cu'])}</span><span class="d">{html.escape(s['mo_ta'])}</span><span class="last">Mở gần nhất</span></span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
 </a></li>""")
@@ -171,6 +177,7 @@ ul {{ list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }}
 .card.is-last {{ border-color: var(--fire); box-shadow: 0 0 0 1px var(--fire) inset; }}
 .ico {{ width: 56px; height: 56px; border-radius: 12px; background: var(--fire); color: #fff; display: grid; place-content: center; text-align: center;
   font-family: var(--mono); font-size: 20px; font-weight: 700; line-height: 1; }}
+.ico.sm {{ font-size: 15px; }}
 .ico b {{ display: block; font-size: 9.5px; letter-spacing: .08em; font-weight: 700; margin-bottom: 4px; opacity: .9; }}
 .txt {{ min-width: 0; }}
 .txt > b {{ display: block; font-size: 16px; line-height: 1.3; }}
@@ -210,9 +217,9 @@ ul {{ list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }}
 
 
 def main():
-    q06 = pathlib.Path(sys.argv[1]).read_text()
-    q10 = pathlib.Path(sys.argv[2]).read_text()
-    src = {"qcvn06": q06, "qcvn10": q10}
+    if len(sys.argv) - 1 != len(SO_TAY):
+        sys.exit("Cần %d tệp, theo thứ tự: %s" % (len(SO_TAY), ", ".join(s["id"] for s in SO_TAY)))
+    src = {s["id"]: pathlib.Path(a).read_text() for s, a in zip(SO_TAY, sys.argv[1:])}
     docs = ROOT / "docs"
     for sid, s in src.items():
         (docs / sid).mkdir(exist_ok=True)
@@ -221,7 +228,7 @@ def main():
     mot = trang_chon(False, {sid: trang_so_tay(s, sid, "reload", False) for sid, s in src.items()})
     (ROOT / "so-tay-pccc.html").write_text(mot)
     (ROOT / "ios/SoTayPCCC/Web/index.html").write_text(mot)
-    for p in ["docs/index.html", "docs/qcvn06/index.html", "docs/qcvn10/index.html", "so-tay-pccc.html", "ios/SoTayPCCC/Web/index.html"]:
+    for p in ["docs/index.html"] + [f"docs/{s}/index.html" for s in src] + ["so-tay-pccc.html", "ios/SoTayPCCC/Web/index.html"]:
         print(p, (ROOT / p).stat().st_size)
     print("Nhớ tăng VERSION trong docs/sw.js")
 

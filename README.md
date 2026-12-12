@@ -1,16 +1,17 @@
-# Sổ tay PCCC — QCVN 06:2022/BXD, QCVN 10:2025/BCA, QCVN 13:2018/BXD
+# Sổ tay PCCC — QCVN 06:2022/BXD, QCVN 10:2025/BCA, TCVN 7568-14:2025
 
-Repo gồm hai sổ tay, **gộp chung trong một ứng dụng**: khi mở, trang đầu cho chọn sổ tay; trong mỗi sổ tay, nút **Sổ tay** ở góc phải thanh đầu đưa về trang chọn để đổi sang sổ tay khác. Sổ tay mở gần nhất được đánh dấu.
+Repo gồm ba sổ tay, **gộp chung trong một ứng dụng**: khi mở, trang đầu cho chọn sổ tay; trong mỗi sổ tay, nút **Sổ tay** ở góc phải thanh đầu đưa về trang chọn để đổi sang sổ tay khác. Sổ tay mở gần nhất được đánh dấu.
 
 - **QCVN 06:2022/BXD + SĐ1:2023** — yêu cầu kiến trúc – kết cấu về an toàn cháy.
 - **QCVN 10:2025/BCA** — trang bị, bố trí phương tiện PCCC và CNCH (Thông tư 103/2025/TT-BCA, hiệu lực 30/12/2025), kèm gara ô tô theo QCVN 13:2018/BXD. Xem mục [Sổ tay QCVN 10:2025/BCA](#sổ-tay-qcvn-102025bca) ở cuối.
+- **TCVN 7568-14:2025** — hệ thống báo cháy, thiết kế và lắp đặt: vùng phát hiện cháy, chọn và bố trí đầu báo, nút ấn, còi, đèn, trung tâm báo cháy, nguồn, cáp; công cụ tính ắc quy dự phòng (Phụ lục C) và checklist hồ sơ thiết kế. Nội dung ở `tcvn7568-14/noi-dung/so-tay.md` (một tệp Markdown, mỗi mục `##` là một trang), dựng bằng `tcvn7568-14/tools/build.py`.
 
 ## Ứng dụng chung
 
 | Tệp / thư mục | Nội dung |
 | --- | --- |
-| `docs/index.html` | Trang chọn sổ tay (PWA, GitHub Pages). Sổ tay nằm ở `docs/qcvn06/` và `docs/qcvn10/`, dùng chung `docs/sw.js` và `docs/manifest.webmanifest` |
-| `so-tay-pccc.html` | **Một tệp HTML chứa cả hai sổ tay**, mở trực tiếp bằng trình duyệt điện thoại |
+| `docs/index.html` | Trang chọn sổ tay (PWA, GitHub Pages). Sổ tay nằm ở `docs/qcvn06/`, `docs/qcvn10/` và `docs/tcvn7568-14/`, dùng chung `docs/sw.js` và `docs/manifest.webmanifest` |
+| `so-tay-pccc.html` | **Một tệp HTML chứa cả ba sổ tay**, mở trực tiếp bằng trình duyệt điện thoại |
 | `ios/` | Ứng dụng iOS chung (đóng gói `so-tay-pccc.html`) — xem `ios/README.md` |
 | `tools/thu-vien.py` | Script gộp; muốn thêm sổ tay mới thì thêm một dòng vào danh sách `SO_TAY` |
 
@@ -25,7 +26,11 @@ python3 qcvn10/tools/build.py qcvn10/noi-dung /tmp/q10.html
 ```
 
 ```bash
-python3 tools/thu-vien.py /tmp/q06.html /tmp/q10.html
+python3 tcvn7568-14/tools/build.py tcvn7568-14/noi-dung/so-tay.md /tmp/tc14.html
+```
+
+```bash
+python3 tools/thu-vien.py /tmp/q06.html /tmp/q10.html /tmp/tc14.html
 ```
 
 Sau đó tăng `VERSION` trong `docs/sw.js` để máy đã cài nhận bản mới.
@@ -45,7 +50,7 @@ Sổ tay tra cứu các yêu cầu **kiến trúc – kết cấu** về an toà
 
 1. Trên GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, chọn nhánh chứa sổ tay và thư mục **`/docs`**, bấm **Save**. (Tài khoản GitHub miễn phí yêu cầu repository công khai.)
 2. Sau 1–2 phút, mở địa chỉ Pages bằng **Safari** trên iPhone.
-3. Bấm **Chia sẻ → Thêm vào MH chính**. Ứng dụng có biểu tượng riêng, mở toàn màn hình và dùng được khi không có mạng (cả hai sổ tay được lưu sẵn).
+3. Bấm **Chia sẻ → Thêm vào MH chính**. Ứng dụng có biểu tượng riêng, mở toàn màn hình và dùng được khi không có mạng (cả ba sổ tay được lưu sẵn).
 
 > Sổ tay là tài liệu tóm tắt để tra cứu, không thay thế văn bản quy chuẩn. Mỗi giá trị kèm số điều, số bảng để đối chiếu nguyên văn.
 

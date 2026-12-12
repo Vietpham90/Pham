@@ -1,6 +1,6 @@
-# Ứng dụng iOS — Sổ tay PCCC QCVN 06:2022
+# Ứng dụng iOS — Sổ tay PCCC (QCVN 06 và QCVN 10)
 
-Ứng dụng SwiftUI hiển thị sổ tay (đóng gói sẵn trong `SoTayPCCC/Web/index.html`). Chạy **hoàn toàn offline**; mục đã lưu và checklist được giữ lại giữa các lần mở.
+Ứng dụng SwiftUI hiển thị thư viện sổ tay (đóng gói sẵn trong `SoTayPCCC/Web/index.html`, cùng nội dung `so-tay-pccc.html`). Mở ứng dụng là chọn sổ tay QCVN 06 hoặc QCVN 10; nút **Sổ tay** trên thanh đầu để đổi sổ tay. Chạy **hoàn toàn offline**; mục đã lưu và checklist được giữ lại giữa các lần mở.
 
 ## Cần có
 

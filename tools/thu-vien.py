@@ -1,0 +1,230 @@
+"""Gộp các sổ tay thành một ứng dụng chung "Thư viện sổ tay PCCC".
+
+Khi mở, trang đầu cho chọn sổ tay; trong mỗi sổ tay có nút "Sổ tay" trên thanh đầu để quay về chọn sổ tay khác.
+
+Cách dùng (từ thư mục gốc repo, sau khi đã dựng hai bản artifact):
+    python3 tools/build.py noi-dung tools/template.html /tmp/q06.html
+    python3 qcvn10/tools/build.py qcvn10/noi-dung /tmp/q10.html
+    python3 tools/thu-vien.py /tmp/q06.html /tmp/q10.html
+
+Tạo ra:
+    docs/index.html            trang chọn sổ tay (PWA, GitHub Pages)
+    docs/qcvn06/index.html     sổ tay QCVN 06 trong PWA
+    docs/qcvn10/index.html     sổ tay QCVN 10 trong PWA
+    so-tay-pccc.html           MỘT tệp HTML chứa cả hai sổ tay (mở trực tiếp trên điện thoại)
+    ios/SoTayPCCC/Web/index.html  bản một tệp cho ứng dụng iOS
+
+Thêm sổ tay mới: thêm một dòng vào SO_TAY bên dưới.
+"""
+import sys, json, html, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+# id (thư mục con trong docs/), tiêu đề, căn cứ, mô tả, nhãn chữ trên biểu tượng
+SO_TAY = [
+    {"id": "qcvn06", "ten": "Sổ tay PCCC — Kiến trúc, kết cấu",
+     "can_cu": "QCVN 06:2022/BXD · Sửa đổi 1:2023",
+     "mo_ta": "Phân loại, bậc chịu lửa, khoang cháy, ngăn cháy, thoát nạn, chống cháy lan, tiếp cận chữa cháy, nhà cao tầng. Tra theo công trình, nhà hỗn hợp, gian phòng, thoát nạn nhà sản xuất, sơ đồ.",
+     "nhan": "06"},
+    {"id": "qcvn10", "ten": "Sổ tay trang bị PCCC và CNCH",
+     "can_cu": "QCVN 10:2025/BCA · kèm QCVN 13:2018/BXD (gara)",
+     "mo_ta": "Báo cháy, chữa cháy tự động, họng nước trong nhà, cấp nước ngoài nhà, xe – bơm, phá dỡ, mặt nạ, loa. Tra theo công trình, dự án nhiều khối, gara ô tô, cơ sở – khu.",
+     "nhan": "10"},
+]
+
+LIB_KEY = "sotay-thu-vien-gan-nhat"
+
+# Nút "Sổ tay" chèn vào thanh đầu của từng sổ tay. MODE: "link" (PWA: về ../) hoặc "reload" (bản một tệp).
+NUT = """<style>
+.lib-btn { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.12); color: inherit; font: inherit; font-size: 13px; font-weight: 700;
+  text-decoration: none; cursor: pointer; white-space: nowrap; }
+.lib-btn svg { width: 16px; height: 16px; }
+@media print { .lib-btn { display: none !important; } }
+</style>
+<script>
+(function () {
+  var MODE = "%MODE%", ID = "%ID%";
+  try { localStorage.setItem("%KEY%", ID); } catch (e) {}
+  function add() {
+    var brand = document.querySelector("header.top .brand");
+    if (!brand || brand.querySelector(".lib-btn")) return;
+    var a = document.createElement(MODE === "link" ? "a" : "button");
+    a.className = "lib-btn";
+    a.setAttribute("aria-label", "Chọn sổ tay khác");
+    a.title = "Chọn sổ tay khác";
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h4v18H6a2 2 0 0 1-2-2z"/><path d="M14 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4z"/></svg>Sổ tay';
+    if (MODE === "link") a.href = "../";
+    else { a.type = "button"; a.addEventListener("click", function () { try { sessionStorage.removeItem("%KEY%-mo"); } catch (e) {} location.hash = ""; location.reload(); }); }
+    brand.appendChild(a);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add); else add();
+})();
+</script>"""
+
+PWA_HEAD = """<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icon-192.png">"""
+
+SW_REG = """<script>
+if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("%SW%").catch(function () {}); });
+}
+</script>"""
+
+BASE_META = """<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sổ tay PCCC">
+<meta name="format-detection" content="telephone=no">"""
+
+EXTRA_CSS = """<style>
+html { padding-top: env(safe-area-inset-top, 0px); -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+body { margin: 0; overscroll-behavior-y: none; }
+img { max-width: 100%; }
+</style>"""
+
+
+def trang_so_tay(src, sid, mode, pwa):
+    """Bọc trang artifact của một sổ tay thành tài liệu HTML đầy đủ, có nút về thư viện."""
+    head_end = src.index("</style>") + len("</style>")
+    head, body = src[:head_end], src[head_end:]
+    nut = NUT.replace("%MODE%", mode).replace("%ID%", sid).replace("%KEY%", LIB_KEY)
+    extra = (PWA_HEAD + "\n") if pwa else ""
+    sw = SW_REG.replace("%SW%", "../sw.js") if pwa else ""
+    return ("<!doctype html>\n<html lang=\"vi\">\n<head>\n" + BASE_META + "\n" + extra + head + "\n" + EXTRA_CSS +
+            "\n</head>\n<body>\n" + body + "\n" + nut + "\n" + sw + "\n</body>\n</html>\n")
+
+
+def trang_chon(pwa, nhung=None):
+    """Trang chọn sổ tay. pwa: liên kết tới thư mục con. nhung: {id: html} để chạy trong một tệp."""
+    the = []
+    for s in SO_TAY:
+        href = f'href="{s["id"]}/"' if pwa else f'href="#{s["id"]}"'
+        the.append(f"""<li><a class="card" {href} data-id="{s['id']}">
+  <span class="ico" aria-hidden="true"><b>QCVN</b>{s['nhan']}</span>
+  <span class="txt"><b>{html.escape(s['ten'])}</b><span class="cc">{html.escape(s['can_cu'])}</span><span class="d">{html.escape(s['mo_ta'])}</span><span class="last">Mở gần nhất</span></span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a></li>""")
+    pwa_head = """<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">""" if pwa else ""
+    data = ""
+    run = ""
+    if nhung is not None:
+        # Mỗi sổ tay được lưu dạng chuỗi JSON (an toàn trong <script> nhờ thay "</" và "<!--").
+        parts = []
+        for sid, doc in nhung.items():
+            j = json.dumps(doc, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\!--")
+            parts.append(f'<script type="application/json" id="st-{sid}">{j}</script>')
+        data = "\n".join(parts)
+        run = """
+  function mo(id) {
+    var el = document.getElementById("st-" + id);
+    if (!el) return false;
+    var doc = JSON.parse(el.textContent);
+    try { localStorage.setItem(KEY, id); sessionStorage.setItem(KEY + "-mo", id); } catch (e) {}
+    document.open(); document.write(doc); document.close();
+    return true;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.card");
+    if (!a) return;
+    e.preventDefault();
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    mo(a.getAttribute("data-id"));
+  });
+  // Tải lại trang khi đang ở trong một sổ tay (kéo để làm mới) thì vẫn ở sổ tay đó.
+  var dang = ""; try { dang = sessionStorage.getItem(KEY + "-mo") || ""; } catch (e) {}
+  if (dang && mo(dang)) return;"""
+    sw = SW_REG.replace("%SW%", "sw.js") if pwa else ""
+    return f"""<!doctype html>
+<html lang="vi">
+<head>
+{BASE_META}
+<title>Sổ tay PCCC</title>
+<meta name="theme-color" content="#b42318">
+{pwa_head}
+<style>
+:root {{ --bg: #efe5d0; --panel: #fbf7ee; --tint: #e5d8bd; --line: #d3c3a3; --ink: #1f1a17; --muted: #5e554d; --fire: #b42318; --amber: #f2a516;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace; color-scheme: light; }}
+* {{ box-sizing: border-box; }}
+html, body {{ margin: 0; background: var(--bg); color: var(--ink); }}
+html {{ -webkit-tap-highlight-color: transparent; }}
+body {{ font-family: var(--sans); font-size: 15px; line-height: 1.55; -webkit-text-size-adjust: 100%; min-height: 100vh; }}
+:focus-visible {{ outline: 3px solid var(--amber); outline-offset: 2px; }}
+.gutter {{ padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }}
+.wrap {{ max-width: 760px; margin: 0 auto; }}
+header {{ background: var(--fire); color: #fff; padding-top: calc(env(safe-area-inset-top, 0px) + 18px); padding-bottom: 20px; }}
+header h1 {{ margin: 0; font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }}
+header p {{ margin: 6px 0 0; font-size: 13.5px; opacity: .9; }}
+main {{ padding-top: 18px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }}
+.label {{ font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }}
+ul {{ list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }}
+.card {{ display: grid; grid-template-columns: 56px 1fr 18px; gap: 14px; align-items: center; padding: 14px; border-radius: 14px;
+  background: var(--panel); border: 1px solid var(--line); color: inherit; text-decoration: none; }}
+.card:active {{ background: var(--tint); }}
+.card.is-last {{ border-color: var(--fire); box-shadow: 0 0 0 1px var(--fire) inset; }}
+.ico {{ width: 56px; height: 56px; border-radius: 12px; background: var(--fire); color: #fff; display: grid; place-content: center; text-align: center;
+  font-family: var(--mono); font-size: 20px; font-weight: 700; line-height: 1; }}
+.ico b {{ display: block; font-size: 9.5px; letter-spacing: .08em; font-weight: 700; margin-bottom: 4px; opacity: .9; }}
+.txt {{ min-width: 0; }}
+.txt > b {{ display: block; font-size: 16px; line-height: 1.3; }}
+.cc {{ display: block; font-size: 12.5px; font-weight: 600; color: var(--fire); margin-top: 2px; }}
+.d {{ display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }}
+.last {{ display: none; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--fire); }}
+.card.is-last .last {{ display: inline-block; }}
+.chev {{ width: 18px; height: 18px; color: var(--muted); }}
+.note {{ font-size: 12.5px; color: var(--muted); margin: 18px 0 0; }}
+</style>
+</head>
+<body>
+<header class="gutter"><div class="wrap">
+  <h1>Sổ tay PCCC</h1>
+  <p>Chọn sổ tay để tra cứu. Trong mỗi sổ tay, bấm nút <b>Sổ tay</b> trên thanh đầu để đổi sang sổ tay khác.</p>
+</div></header>
+<main class="gutter"><div class="wrap">
+  <p class="label">Thư viện sổ tay</p>
+  <ul>
+{chr(10).join(the)}
+  </ul>
+  <p class="note">Sổ tay là tài liệu tóm tắt để tra cứu, không thay thế văn bản quy chuẩn. Mỗi giá trị kèm số điều, số bảng để đối chiếu nguyên văn.</p>
+</div></main>
+{data}
+<script>
+(function () {{
+  var KEY = "{LIB_KEY}";{run}
+  var last = ""; try {{ last = localStorage.getItem(KEY) || ""; }} catch (e) {{}}
+  var cards = document.querySelectorAll("a.card");
+  for (var i = 0; i < cards.length; i++) if (cards[i].getAttribute("data-id") === last) cards[i].classList.add("is-last");
+}})();
+</script>
+{sw}
+</body>
+</html>
+"""
+
+
+def main():
+    q06 = pathlib.Path(sys.argv[1]).read_text()
+    q10 = pathlib.Path(sys.argv[2]).read_text()
+    src = {"qcvn06": q06, "qcvn10": q10}
+    docs = ROOT / "docs"
+    for sid, s in src.items():
+        (docs / sid).mkdir(exist_ok=True)
+        (docs / sid / "index.html").write_text(trang_so_tay(s, sid, "link", True))
+    (docs / "index.html").write_text(trang_chon(True))
+    mot = trang_chon(False, {sid: trang_so_tay(s, sid, "reload", False) for sid, s in src.items()})
+    (ROOT / "so-tay-pccc.html").write_text(mot)
+    (ROOT / "ios/SoTayPCCC/Web/index.html").write_text(mot)
+    for p in ["docs/index.html", "docs/qcvn06/index.html", "docs/qcvn10/index.html", "so-tay-pccc.html", "ios/SoTayPCCC/Web/index.html"]:
+        print(p, (ROOT / p).stat().st_size)
+    print("Nhớ tăng VERSION trong docs/sw.js")
+
+
+if __name__ == "__main__":
+    main()

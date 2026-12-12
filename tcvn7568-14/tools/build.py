@@ -134,6 +134,8 @@ button, input { font: inherit; color: inherit; }
 header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--fire); color: var(--on-fire); padding-block: 10px 12px; }
 .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; min-height: 32px; }
 .brand h1 { font-size: 17px; line-height: 1.2; font-weight: 800; margin: 0; flex: 1; min-width: 0; letter-spacing: -0.01em; }
+/* Tiêu đề trang con dài: tối đa 2 dòng trên thanh đầu (tên đầy đủ có ở đầu trang) */
+.brand h1 .tt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .brand small { display: block; font-weight: 500; font-size: 12px; opacity: .85; }
 .back { border: 0; background: transparent; color: inherit; width: 36px; height: 36px; margin-left: -8px; border-radius: 8px; display: grid; place-items: center; cursor: pointer; }
 .back svg { width: 22px; height: 22px; }
@@ -240,7 +242,7 @@ const store = {
 const BY_SUB = {}; SECS.forEach(s => s.subs.forEach(x => { BY_SUB[x.id] = s; }));
 
 function setHeader(title) {
-  if (title) { hdr.innerHTML = esc(title) + "<small>TCVN 7568-14:2025</small>"; backBtn.hidden = false; }
+  if (title) { hdr.innerHTML = '<span class="tt">' + esc(title) + "</span><small>TCVN 7568-14:2025</small>"; backBtn.hidden = false; }
   else { hdr.innerHTML = HDR_HOME; backBtn.hidden = true; }
 }
 function setNav(id) { document.querySelectorAll("nav.bottom button").forEach(b => b.setAttribute("aria-current", b.dataset.nav === id ? "page" : "false")); }
@@ -377,6 +379,8 @@ function go(id) {
 document.addEventListener("click", e => { const t = e.target.closest("[data-go],[data-nav]"); if (t) { e.preventDefault(); go(t.dataset.go || t.dataset.nav); } });
 backBtn.addEventListener("click", () => go("home"));
 window.addEventListener("hashchange", route);
+// In: mở mọi khối đang gập để bản in đủ nội dung
+window.addEventListener("beforeprint", () => document.querySelectorAll("details.blk").forEach(d => { d.open = true; }));
 window.addEventListener("popstate", route);
 qEl.addEventListener("input", () => {
   const q = qEl.value.trim(); clearQ.hidden = !qEl.value;

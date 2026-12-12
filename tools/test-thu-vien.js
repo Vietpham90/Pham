@@ -113,6 +113,15 @@ function serve() {
     const w = await t.evaluate(() => document.documentElement.scrollWidth);
     check(w <= 320, "320 px không tràn ngang " + (h || "trang đầu") + " (" + w + ")");
   }
+  // thanh đầu trang con không bị nút Sổ tay ép quá 2 dòng tiêu đề
+  for (const u of ["qcvn06/#gian-phong", "qcvn06/#cong-trinh", "tcvn7568-14/#m4", "tcvn7568-14/#m6-2", "qcvn10/"]) {
+    await t.goto(BASE + u); await t.waitForTimeout(200);
+    const h = await t.evaluate(() => Math.round(document.querySelector("#hdr").getBoundingClientRect().height));
+    check(h <= 64, "320 px: tiêu đề thanh đầu " + u + " cao " + h + " px (≤ 64)");
+  }
+  // in: mở mọi khối đang gập
+  await t.goto(BASE + "tcvn7568-14/#m3-1"); await t.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  check(await t.evaluate(() => [...document.querySelectorAll("details.blk")].every(d => d.open)), "in: mọi khối mục 3 được mở");
   for (const u of ["", ...IDS.map(i => i + "/")]) {
     await t.goto(BASE + u);
     const r = await t.evaluate(() => { const x = document.querySelector(".lib-btn, a.card"); const b = x.getBoundingClientRect(); return { w: document.documentElement.scrollWidth, right: b.right }; });

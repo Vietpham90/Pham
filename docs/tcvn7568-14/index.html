@@ -37,6 +37,8 @@ button, input { font: inherit; color: inherit; }
 header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--fire); color: var(--on-fire); padding-block: 10px 12px; }
 .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; min-height: 32px; }
 .brand h1 { font-size: 17px; line-height: 1.2; font-weight: 800; margin: 0; flex: 1; min-width: 0; letter-spacing: -0.01em; }
+/* Tiêu đề trang con dài: tối đa 2 dòng trên thanh đầu (tên đầy đủ có ở đầu trang) */
+.brand h1 .tt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .brand small { display: block; font-weight: 500; font-size: 12px; opacity: .85; }
 .back { border: 0; background: transparent; color: inherit; width: 36px; height: 36px; margin-left: -8px; border-radius: 8px; display: grid; place-items: center; cursor: pointer; }
 .back svg { width: 22px; height: 22px; }
@@ -152,7 +154,7 @@ const store = {
 const BY_SUB = {}; SECS.forEach(s => s.subs.forEach(x => { BY_SUB[x.id] = s; }));
 
 function setHeader(title) {
-  if (title) { hdr.innerHTML = esc(title) + "<small>TCVN 7568-14:2025</small>"; backBtn.hidden = false; }
+  if (title) { hdr.innerHTML = '<span class="tt">' + esc(title) + "</span><small>TCVN 7568-14:2025</small>"; backBtn.hidden = false; }
   else { hdr.innerHTML = HDR_HOME; backBtn.hidden = true; }
 }
 function setNav(id) { document.querySelectorAll("nav.bottom button").forEach(b => b.setAttribute("aria-current", b.dataset.nav === id ? "page" : "false")); }
@@ -289,6 +291,8 @@ function go(id) {
 document.addEventListener("click", e => { const t = e.target.closest("[data-go],[data-nav]"); if (t) { e.preventDefault(); go(t.dataset.go || t.dataset.nav); } });
 backBtn.addEventListener("click", () => go("home"));
 window.addEventListener("hashchange", route);
+// In: mở mọi khối đang gập để bản in đủ nội dung
+window.addEventListener("beforeprint", () => document.querySelectorAll("details.blk").forEach(d => { d.open = true; }));
 window.addEventListener("popstate", route);
 qEl.addEventListener("input", () => {
   const q = qEl.value.trim(); clearQ.hidden = !qEl.value;
@@ -303,7 +307,9 @@ route();
 .lib-btn { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px; border-radius: 8px;
   border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.12); color: inherit; font: inherit; font-size: 13px; font-weight: 700;
   text-decoration: none; cursor: pointer; white-space: nowrap; }
-.lib-btn svg { width: 16px; height: 16px; }
+.lib-btn svg { width: 16px; height: 16px; flex: none; }
+/* Màn hình hẹp: chỉ còn biểu tượng để tiêu đề không bị ép xuống nhiều dòng */
+@media (max-width: 400px) { .lib-btn { width: 40px; height: 40px; padding: 0; justify-content: center; } .lib-btn svg { width: 20px; height: 20px; } .lib-btn .lb-t { display: none; } }
 @media print { .lib-btn { display: none !important; } }
 </style>
 <script>
@@ -317,7 +323,7 @@ route();
     a.className = "lib-btn";
     a.setAttribute("aria-label", "Sổ tay: chọn sổ tay khác");
     a.title = "Sổ tay: chọn sổ tay khác";
-    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h4v18H6a2 2 0 0 1-2-2z"/><path d="M14 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4z"/></svg>Sổ tay';
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h4v18H6a2 2 0 0 1-2-2z"/><path d="M14 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4z"/></svg><span class="lb-t">Sổ tay</span>';
     if (MODE === "link") a.href = "../";
     else { a.type = "button"; a.addEventListener("click", function () { try { sessionStorage.removeItem("sotay-thu-vien-gan-nhat-mo"); } catch (e) {} location.hash = ""; location.reload(); }); }
     brand.appendChild(a);

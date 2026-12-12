@@ -45,7 +45,9 @@ NUT = """<style>
 .lib-btn { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px; border-radius: 8px;
   border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.12); color: inherit; font: inherit; font-size: 13px; font-weight: 700;
   text-decoration: none; cursor: pointer; white-space: nowrap; }
-.lib-btn svg { width: 16px; height: 16px; }
+.lib-btn svg { width: 16px; height: 16px; flex: none; }
+/* Màn hình hẹp: chỉ còn biểu tượng để tiêu đề không bị ép xuống nhiều dòng */
+@media (max-width: 400px) { .lib-btn { width: 40px; height: 40px; padding: 0; justify-content: center; } .lib-btn svg { width: 20px; height: 20px; } .lib-btn .lb-t { display: none; } }
 @media print { .lib-btn { display: none !important; } }
 </style>
 <script>
@@ -59,7 +61,7 @@ NUT = """<style>
     a.className = "lib-btn";
     a.setAttribute("aria-label", "Sổ tay: chọn sổ tay khác");
     a.title = "Sổ tay: chọn sổ tay khác";
-    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h4v18H6a2 2 0 0 1-2-2z"/><path d="M14 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4z"/></svg>Sổ tay';
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h4v18H6a2 2 0 0 1-2-2z"/><path d="M14 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4z"/></svg><span class="lb-t">Sổ tay</span>';
     if (MODE === "link") a.href = "../";
     else { a.type = "button"; a.addEventListener("click", function () { try { sessionStorage.removeItem("%KEY%-mo"); } catch (e) {} location.hash = ""; location.reload(); }); }
     brand.appendChild(a);
@@ -192,7 +194,7 @@ ul {{ list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }}
 <body>
 <header class="gutter"><div class="wrap">
   <h1>Sổ tay PCCC</h1>
-  <p>Chọn sổ tay để tra cứu. Trong mỗi sổ tay, bấm nút <b>Sổ tay</b> trên thanh đầu để đổi sang sổ tay khác.</p>
+  <p>Chọn sổ tay để tra cứu. Trong mỗi sổ tay, bấm nút <b>Sổ tay</b> (biểu tượng hai cuốn sách) ở góc phải thanh đầu để đổi sang sổ tay khác.</p>
 </div></header>
 <main class="gutter"><div class="wrap">
   <p class="label">Thư viện sổ tay</p>

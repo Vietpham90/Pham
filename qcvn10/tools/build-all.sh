@@ -3,7 +3,7 @@
 set -e
 TMP=${TMPDIR:-/tmp}/q10.html
 python3 qcvn10/tools/build.py qcvn10/noi-dung "$TMP"
-python3 qcvn10/tools/standalone.py "$TMP" pwa docs/qcvn10/index.html
+# Trang docs/qcvn10/ thuộc ứng dụng chung: tạo bằng tools/thu-vien.py (xem README), không dùng standalone.py pwa.
 python3 qcvn10/tools/standalone.py "$TMP" ios so-tay-qcvn10-mobile.html
 # Bản offline nhúng phông: cần FONTS trỏ tới thư mục đã giải nén
 #   npm pack @fontsource/be-vietnam-pro@5.0.8 @fontsource/jetbrains-mono@5.0.18 (rồi tar xzf từng gói, đổi tên package → tên gói)
@@ -13,4 +13,4 @@ if [ -n "$FONTS" ]; then
   node qcvn10/tools/static.js so-tay-qcvn10-offline.html so-tay-qcvn10-iphone.html
 fi
 [ -n "$ARTIFACT" ] && cp "$TMP" "$ARTIFACT"   # bản đăng lên link Claude.ai
-echo "Nhớ tăng VERSION trong docs/qcvn10/sw.js"
+echo "Nhớ tăng qcvn10/tools/VERSION, rồi chạy tools/thu-vien.py và tăng VERSION trong docs/sw.js"

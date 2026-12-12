@@ -35,6 +35,12 @@ python3 tools/thu-vien.py /tmp/q06.html /tmp/q10.html /tmp/tc14.html
 
 Sau đó tăng `VERSION` trong `docs/sw.js` để máy đã cài nhận bản mới.
 
+Kiểm thử ứng dụng chung (trang chọn, ba sổ tay, nút Sổ tay, chạy offline, bản một tệp, công cụ TCVN 7568-14; 76 kiểm tra):
+
+```bash
+node tools/test-thu-vien.js
+```
+
 ## Sổ tay QCVN 06:2022/BXD
 
 Sổ tay tra cứu các yêu cầu **kiến trúc – kết cấu** về an toàn cháy, đối chiếu với bản hợp nhất `QCVN-06_2022-SUA-DOI-1_2023_BXD.pdf`.
@@ -172,7 +178,7 @@ Công cụ trong sổ tay:
 - **iPhone, chỉ đọc**: tải `so-tay-qcvn10-iphone.html` → mở trong ứng dụng Tệp. Đọc được toàn bộ nội dung, không cần mạng; không có công cụ tra.
 - **iPhone, đầy đủ công cụ**: trình xem trước của ứng dụng Tệp không chạy JavaScript. Dùng ứng dụng iOS (`qcvn10/ios/`, cần Mac) hoặc bản web: bật GitHub Pages (như hướng dẫn ở đầu tài liệu), mở địa chỉ Pages bằng Safari khi có mạng một lần → **Chia sẻ → Thêm vào MH chính**. Từ đó mở offline được.
 
-Tạo lại các bản riêng của QCVN 10 sau khi sửa nội dung (chạy từ thư mục gốc repo); sau đó chạy lại bước **Tạo lại ứng dụng chung** ở đầu tài liệu. Đặt biến `FONTS` tới thư mục phông fontsource để tạo cả bản offline:
+Tạo lại các bản riêng của QCVN 10 sau khi sửa nội dung (chạy từ thư mục gốc repo); số phiên bản hiện ở cuối sổ tay ghi trong `qcvn10/tools/VERSION`; sau đó chạy lại bước **Tạo lại ứng dụng chung** ở đầu tài liệu. Đặt biến `FONTS` tới thư mục phông fontsource để tạo cả bản offline:
 
 ```bash
 sh qcvn10/tools/build-all.sh

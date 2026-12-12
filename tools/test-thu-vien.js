@@ -1,0 +1,143 @@
+// Kiểm thử ứng dụng chung "Sổ tay PCCC": trang chọn, ba sổ tay, nút "Sổ tay", offline, bản một tệp, công cụ TCVN 7568-14.
+// Chạy từ thư mục gốc repo sau khi đã chạy tools/thu-vien.py:  node tools/test-thu-vien.js
+const { chromium } = require("playwright");
+const http = require("http"), fs = require("fs"), path = require("path");
+
+const ROOT = path.resolve(__dirname, ".."), DOCS = path.join(ROOT, "docs");
+const IDS = ["qcvn06", "qcvn10", "tcvn7568-14"];
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png" };
+
+let ok = 0, fail = 0;
+const check = (cond, msg) => { if (cond) ok++; else { fail++; console.log("✗ " + msg); } };
+
+function serve() {
+  // Giống GitHub Pages: trang nằm dưới /Pham/, thư mục trả về index.html
+  const srv = http.createServer((req, res) => {
+    let p = decodeURIComponent(req.url.split("?")[0]);
+    if (!p.startsWith("/Pham/")) { res.writeHead(404); return res.end(); }
+    p = path.join(DOCS, p.slice(6));
+    if (!p.startsWith(DOCS)) { res.writeHead(403); return res.end(); }
+    if (fs.existsSync(p) && fs.statSync(p).isDirectory()) p = path.join(p, "index.html");
+    if (!fs.existsSync(p)) { res.writeHead(404); return res.end("404"); }
+    res.writeHead(200, { "Content-Type": TYPES[path.extname(p)] || "application/octet-stream" });
+    fs.createReadStream(p).pipe(res);
+  });
+  return new Promise(r => srv.listen(0, () => r(srv)));
+}
+
+(async () => {
+  const srv = await serve();
+  const BASE = `http://localhost:${srv.address().port}/Pham/`;
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+  const errs = [];
+  const watch = (p, tag) => {
+    p.on("pageerror", e => errs.push(tag + ": " + e.message));
+    p.on("console", m => { if (m.type() === "error" && !/fonts\.(googleapis|gstatic)/.test(m.text()) && !/ERR_(NAME|TUNNEL|PROXY|INTERNET)/.test(m.text())) errs.push(tag + " console: " + m.text()); });
+  };
+
+  // 1. PWA: trang chọn → từng sổ tay → nút Sổ tay về trang chọn
+  const p = await ctx.newPage(); watch(p, "pwa");
+  await p.goto(BASE);
+  check((await p.locator("a.card").count()) === IDS.length, "trang chọn phải có " + IDS.length + " thẻ");
+  for (const id of IDS) {
+    await p.click(`a.card[data-id="${id}"]`);
+    await p.waitForSelector(".lib-btn", { timeout: 10000 });
+    check(new URL(p.url()).pathname === `/Pham/${id}/`, id + ": địa chỉ sổ tay");
+    check((await p.locator("header.top .brand .lib-btn").count()) === 1, id + ": đúng một nút Sổ tay trong thanh đầu");
+    check(((await p.textContent("#view")) || "").trim().length > 200, id + ": trang đầu sổ tay có nội dung");
+    await p.click(".lib-btn"); await p.waitForSelector("a.card");
+    check(await p.getAttribute("a.card.is-last", "data-id") === id, id + ": đánh dấu Mở gần nhất");
+  }
+  // manifest và biểu tượng tải được từ mọi trang
+  for (const u of ["manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "sw.js"]) {
+    const r = await p.request.get(BASE + u); check(r.ok(), "tải được " + u);
+  }
+  const man = await (await p.request.get(BASE + "manifest.webmanifest")).json();
+  check(man.start_url === "./" && man.scope === "./", "manifest start_url, scope là thư mục gốc");
+  for (const id of IDS) {
+    await p.goto(BASE + id + "/");
+    const links = await p.evaluate(() => [...document.querySelectorAll('link[rel=manifest],link[rel=apple-touch-icon]')].map(l => l.href));
+    check(links.length === 2 && links.every(h => !h.includes("/" + id + "/")), id + ": dùng manifest, biểu tượng chung ở thư mục gốc");
+  }
+
+  // 2. Offline: service worker chung lưu sẵn cả ba sổ tay
+  await p.goto(BASE);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.waitForTimeout(800);
+  await ctx.setOffline(true);
+  for (const u of ["", ...IDS.map(i => i + "/"), "tcvn7568-14/index.html"]) {
+    try {
+      await p.goto(BASE + u);
+      const ready = u === "" ? "a.card" : ".lib-btn";
+      check(await p.locator(ready).count() > 0, "offline mở được /" + u);
+    } catch (e) { check(false, "offline mở được /" + u + " (" + e.message.split("\n")[0] + ")"); }
+  }
+  await ctx.setOffline(false);
+
+  // 3. TCVN 7568-14: tính ắc quy, checklist, tìm kiếm, liên kết mục
+  const t = await ctx.newPage(); watch(t, "tcvn");
+  await t.goto(BASE + "tcvn7568-14/#ac-quy");
+  await t.fill("input[data-k=iqws]", "0,35"); await t.fill("input[data-k=ia]", "2,1");
+  const aq = (await t.textContent("#aqRes")).replace(/\s+/g, " ");
+  // C20 = 1,25 × (0,35 × 24 + 2 × 2,1 × 0,5) = 13,125 → làm tròn lên 13,13; IC = 1,25 × (1,75 + 1,05) / 24 = 0,146
+  check(aq.includes("13,13 Ah") && aq.includes("0,146 A") && aq.includes("0,496 A"), "ắc quy: " + aq);
+  await t.fill("input[data-k=tq]", "12");
+  check((await t.textContent("#aqRes")).includes("thấp hơn yêu cầu"), "ắc quy: cảnh báo T_Q < 24 h");
+  await t.fill("input[data-k=ia]", "-1");
+  check(await t.locator("#aqRes .res.bad").count() === 1, "ắc quy: số âm báo lỗi");
+  await t.fill("input[data-k=ia]", "abc");
+  check(await t.locator("#aqRes .res.bad").count() === 1, "ắc quy: chữ báo lỗi");
+  await t.goto(BASE + "tcvn7568-14/#m6-2");
+  const n = await t.locator("input[data-ck]").count();
+  check(n === 17, "checklist có 17 mục (" + n + ")");
+  await t.check('input[data-ck="m6-2-2"]'); await t.reload(); await t.waitForSelector(".progress");
+  check((await t.textContent(".progress .pt")) === "1/17", "checklist nhớ sau khi tải lại");
+  await t.click(".ck-reset");
+  check((await t.textContent(".progress .pt")) === "0/17", "checklist Làm lại");
+  for (const [q, want] of [["nut an", "Hộp nút ấn"], ["ac quy", "Tính ắc quy"], ["ASD", "kiểu hút"], ["dau bao khoi tren tran co dam", "Khoảng cách đầu báo"]]) {
+    await t.goto(BASE + "tcvn7568-14/"); await t.fill("#q", q); await t.waitForTimeout(150);
+    const first = await t.locator(".hit b").first().textContent().catch(() => "");
+    const all = (await t.locator(".hit b").allTextContents()).join(" | ");
+    check(all.includes(want), `tìm “${q}” phải có “${want}” (được: ${first})`);
+  }
+  await t.fill("#q", "zzzzqqq"); check(await t.locator(".empty").count() === 1, "tìm không thấy hiện thông báo");
+  for (let i = 1; i <= 6; i++) {
+    await t.goto(BASE + "tcvn7568-14/#m" + i);
+    check((await t.locator("h2.sec").count()) === 1, "mục " + i + " mở được");
+  }
+  // không tràn ngang ở 320 px, mọi trang
+  await t.setViewportSize({ width: 320, height: 640 });
+  for (const h of ["", "#m1", "#m2", "#m3", "#m4", "#m5", "#m6", "#ac-quy"]) {
+    await t.goto(BASE + "tcvn7568-14/" + h);
+    const w = await t.evaluate(() => document.documentElement.scrollWidth);
+    check(w <= 320, "320 px không tràn ngang " + (h || "trang đầu") + " (" + w + ")");
+  }
+  for (const u of ["", ...IDS.map(i => i + "/")]) {
+    await t.goto(BASE + u);
+    const r = await t.evaluate(() => { const x = document.querySelector(".lib-btn, a.card"); const b = x.getBoundingClientRect(); return { w: document.documentElement.scrollWidth, right: b.right }; });
+    check(r.w <= 320 && r.right <= 320, "320 px: /" + u + " không tràn, nút trong màn hình");
+  }
+
+  // 4. Bản một tệp (so-tay-pccc.html và bản iOS)
+  for (const f of ["so-tay-pccc.html", "ios/SoTayPCCC/Web/index.html"]) {
+    check(fs.readFileSync(path.join(ROOT, f), "utf8") === fs.readFileSync(path.join(ROOT, "so-tay-pccc.html"), "utf8"), f + " giống so-tay-pccc.html");
+    const q = await ctx.newPage(); watch(q, f);
+    await q.goto("file://" + path.join(ROOT, f));
+    check((await q.locator("a.card").count()) === IDS.length, f + ": " + IDS.length + " thẻ");
+    for (const id of IDS) {
+      await q.click(`a.card[data-id="${id}"]`); await q.waitForSelector(".lib-btn");
+      check(((await q.textContent("#view")) || "").trim().length > 200, f + " " + id + ": có nội dung");
+      await q.fill("#q", id === "tcvn7568-14" ? "cáp" : "thang"); await q.waitForTimeout(300);
+      check(((await q.textContent("#view")) || "").length > 100, f + " " + id + ": tìm kiếm chạy");
+      if (id === IDS[0]) { await q.reload(); await q.waitForSelector(".lib-btn"); check(true, ""); }
+      await q.click(".lib-btn"); await q.waitForSelector("a.card");
+    }
+    await q.close();
+  }
+
+  check(errs.length === 0, "lỗi JavaScript: " + errs.join(" | "));
+  console.log(`${ok}/${ok + fail} kiểm tra ứng dụng chung đạt`);
+  await b.close(); srv.close();
+  process.exit(fail ? 1 : 0);
+})();

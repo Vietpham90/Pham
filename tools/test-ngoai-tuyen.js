@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
   const res = []; const ok = (n, c, i) => res.push((c ? 'ĐẠT  ' : 'LỖI  ') + n + (c ? '' : ' → ' + String(JSON.stringify(i)).slice(0, 300)));
-  const U = 'http://127.0.0.1:8765/';
+  const U = process.env.U || 'http://127.0.0.1:8765/qcvn06/'; // docs/ phục vụ ở cổng 8765
   await p.goto(U); await p.waitForTimeout(500);
   const sw = await p.evaluate(async () => { const r = await navigator.serviceWorker.ready; return !!r.active; });
   ok('Service worker cài đặt, hoạt động', sw);
@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
   await p.goto(U + '#cong-trinh'); await p.waitForTimeout(400);
   ok('Mất mạng: tra công trình hoạt động', await p.evaluate(() => typeof ctEvaluate === 'function' && document.querySelectorAll('#view input, #view select').length > 2));
   await p.goto(U + '#home'); await p.waitForTimeout(300); const ver = await p.evaluate(() => (document.querySelector('.ver') || {}).textContent || '');
-  ok('Cuối trang ghi phiên bản 1.40', /1\.40/.test(ver), ver.slice(0, 80));
+  ok('Cuối trang ghi phiên bản', /Phiên bản \d+\.\d+/.test(ver), ver.slice(0, 80));
   const ext = await p.evaluate(() => [...document.querySelectorAll('script[src], link[rel=stylesheet]')].map(x => x.src || x.href).filter(u => !u.startsWith(location.origin)));
   ok('Không tải tài nguyên ngoài (chạy hoàn toàn ngoại tuyến)', ext.length === 0, ext);
   ok('Không lỗi JS', errs.length === 0, errs);

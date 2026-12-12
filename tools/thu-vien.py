@@ -57,8 +57,8 @@ NUT = """<style>
     if (!brand || brand.querySelector(".lib-btn")) return;
     var a = document.createElement(MODE === "link" ? "a" : "button");
     a.className = "lib-btn";
-    a.setAttribute("aria-label", "Chọn sổ tay khác");
-    a.title = "Chọn sổ tay khác";
+    a.setAttribute("aria-label", "Sổ tay: chọn sổ tay khác");
+    a.title = "Sổ tay: chọn sổ tay khác";
     a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h4v18H6a2 2 0 0 1-2-2z"/><path d="M14 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4z"/></svg>Sổ tay';
     if (MODE === "link") a.href = "../";
     else { a.type = "button"; a.addEventListener("click", function () { try { sessionStorage.removeItem("%KEY%-mo"); } catch (e) {} location.hash = ""; location.reload(); }); }

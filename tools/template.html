@@ -607,7 +607,8 @@ function setHeader(title) {
 }
 const starSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 
-const APP_VER = { so: "1.45", ngay: "09/12/2026", moi: [
+const APP_VER = { so: "1.46", ngay: "13/12/2026", moi: [
+  "Sổ tay: mục 3.4 và bước 8 trình tự tính thoát nạn nhà sản xuất ghi rõ lối ra ≥ 1,2 m khi gian, hành lang > 50 người (3.2.9). Công cụ nhà sản xuất: câu chữ gọn hơn (số chẵn không ghi ,0; gian 1 lối ra không dẫn 3.2.8; khoảng cách khi G.3 không hạn chế).",
   "Thoát nạn nhà sản xuất: báo Lưu ý khi tổ hợp bậc chịu lửa – cấp S không có đúng dòng trong Bảng G.3, G.7, G.8 (đang lấy dòng gần nhất, cần luận chứng). Ô tìm kiếm gợi ý công cụ tính (nhà sản xuất, gian phòng, hỗn hợp) khi gõ từ khóa liên quan.",
   "Sửa lỗi đồng bộ: dữ liệu từ máy khác tới khi đang gõ không còn bị ghi đè mất (cả 4 công cụ), ô đang gõ giữ nguyên. Kết quả Toàn nhà, Hỗn hợp của nhà sản xuất có nút sang công cụ Thoát nạn nhà sản xuất, mang theo chiều cao PCCC và chữa cháy tự động.",
   "Thoát nạn nhà sản xuất — sửa lỗi: gian hoặc hành lang > 50 người lối ra phải ≥ 1,2 m (3.2.9); thêm chiều rộng hành lang (3.3.6), khoảng cách giữa hai lối ra theo đường chéo gian (3.2.8, giảm còn 1/3 khi có chữa cháy tự động); bản thang không nhỏ hơn cửa gian mở thẳng vào thang; ô thiết kế để trống không còn bị báo không đạt; nhắc khi thiếu diện tích, chiều cao, mật độ, tầng 0. Sửa lỗi dấu tiếng Việt trên các chip tóm tắt.",
@@ -1770,6 +1771,7 @@ let sxFrom = "";
 let sxV = Object.assign(JSON.parse(JSON.stringify(SX_DEF)), store.get("pccc-sx", {}));
 const nf = (x, d) => (+x).toFixed(d === undefined ? 2 : d).replace(".", ",");
 const nv = x => (+x).toLocaleString("vi-VN");
+const nx = x => { const r = Math.round(+x * 10) / 10; return Number.isInteger(r) ? String(r) : nf(r, 1); }; /* 8 m, 12,5 m */
 const hangRank = h => { const i = SX_HANG.indexOf(h); return i < 0 ? 3 : i; };
 /* Bảng G.7: người / 1 m chiều rộng lối ra từ gian */
 function sxG7(h, S, V, ch, hn) {
@@ -1833,13 +1835,13 @@ function sxEvaluate(v) {
     const A = a0 > 0 ? a0 : 0, ch = ch0 > 0 ? ch0 : 4, P = p0 > 0 ? Math.round(p0) : 0, den = den0 > 0 ? den0 : 1, V = A * ch, f = Number.isFinite(f0) && f0 !== 0 ? f0 : 1;
     const items = [], add = (txt, ref, lv) => items.push({ txt, ref, lv: lv || "" }); let st = "ok";
     const flag = lv => { if (lv === "bad") st = "bad"; else if (lv === "warn" && st !== "bad") st = "warn"; return lv; };
-    add(`${nv(A)} m² × cao ${nf(ch, 1)} m = khối tích **${nv(Math.round(V))} m³**; **${P} người** (ca đông nhất); mật độ dòng người trên lối đi chung ${nf(den, 1)} người/m².`, "G.1.3, G.3", "");
+    add(`${nv(A)} m² × cao ${nx(ch)} m = khối tích **${nv(Math.round(V))} m³**; **${P} người** (ca đông nhất); mật độ dòng người trên lối đi chung ${nx(den)} người/m².`, "G.1.3, G.3", "");
     if (!(a0 > 0)) add("Chưa nhập diện tích gian — khối tích đang tính bằng 0.", "G.1.3.2", flag("warn"));
     if (!(ch0 > 0)) add("Chưa nhập chiều cao gian — đang tạm lấy 4 m.", "G.1.3.3", flag("warn"));
     if (!(den0 > 0)) add("Chưa nhập mật độ dòng người — đang lấy ≤ 1 người/m² (mật độ = số người thoát theo lối đi ÷ diện tích lối đi đó).", "Bảng G.3", flag("warn"));
     if (!P) add("Chưa nhập số người của gian — số người lấy theo thiết kế công nghệ (ca đông nhất).", "G.3", flag("warn"));
     if (f0 === 0) add("Không có tầng 0 (tầng trệt là tầng 1; tầng hầm ghi −1, −2…) — đang tính như tầng 1.", "1.4", flag("warn"));
-    if (ch > 40) add(`Gian cao ${nf(ch, 1)} m — kiểm tra lại số liệu (bảng chỉ tăng định mức tới 24 m).`, "G.1.3.3", flag("warn"));
+    if (ch > 40) add(`Gian cao ${nx(ch)} m — kiểm tra lại số liệu (bảng chỉ tăng định mức tới 24 m).`, "G.1.3.3", flag("warn"));
     if (f <= 0 && hangCls(r.h) === "AB") add("Gian hạng A, B **không được đặt** trong tầng hầm, nửa hầm.", "3.1.6, 4.8", flag("bad"));
     // số lối ra
     const rs = sxNeed2({ ...r, p: P, a: A, f }); const nNeed = rs.length ? 2 : 1, nAct = sxN(r.nx) > 0 ? Math.round(sxN(r.nx)) : 0;
@@ -1849,7 +1851,7 @@ function sxEvaluate(v) {
     // khoảng cách giữa hai lối ra (3.2.8)
     let sep = null; const Lg = sxN(r.L), Wg = sxN(r.W);
     if (n >= 2 && Lg > 0 && Wg > 0) { const D = Math.hypot(Lg, Wg); sep = D / (v.sp ? 3 : 2);
-      add(`Đường chéo ${nf(Lg, 1)} × ${nf(Wg, 1)} m = ${nf(D, 1)} m → hai lối ra cách nhau **≥ ${nf(sep, 1)} m** (${v.sp ? "1/3 — nhà có chữa cháy tự động toàn bộ" : "1/2 đường chéo"}), đo giữa hai cạnh xa nhất của hai lối ra (≥ 7 m).`, "3.2.8", ""); }
+      add(`Đường chéo ${nx(Lg)} × ${nx(Wg)} m = ${nf(D, 1)} m → hai lối ra cách nhau **≥ ${nf(sep, 1)} m** (${v.sp ? "1/3 — nhà có chữa cháy tự động toàn bộ" : "1/2 đường chéo"}), đo giữa hai cạnh xa nhất của hai lối ra (≥ 7 m).`, "3.2.8", ""); }
     else if (n >= 2) add("Hai lối ra bố trí phân tán, cách nhau ≥ 1/2 đường chéo lớn nhất của gian (1/3 nếu có chữa cháy tự động toàn bộ) — nhập dài × rộng gian để tính.", "3.2.8", "");
     // chiều rộng
     const wMin = P > 50 ? 1.2 : 0.9, wMinTxt = P > 50 ? "tối thiểu 1,2 m: gian > 50 người" : "tối thiểu 0,9 m";
@@ -1857,7 +1859,7 @@ function sxEvaluate(v) {
     const gap7 = g7.r ? sxRowGap("Bảng G.7", hangCls(r.h), bac, S) : "";
     if (gap7) add(`${gap7}; bậc ${bac} – ${S} không có trong bảng, đang lấy dòng gần nhất — cần đối chiếu tài liệu chuẩn hoặc luận chứng kỹ thuật.`, "Bảng G.7", flag("warn"));
     if (g7.r) { wTot = P / g7.r; wEach = Math.max(wMin, n >= 2 ? wTot / (n - 1) : wTot);
-      add(`Bảng G.7: **${g7.r} người/m**${g7.interp ? " (nội suy theo khối tích)" : ""}${g7.inc ? `, đã tăng ${nf(g7.inc, Number.isInteger(g7.inc) ? 0 : 1)} % do gian cao ${nf(ch, 1)} m > 6 m (theo chiều cao PCCC nhà ${nf(hn || ch, 1)} m${hn ? "" : " — chưa nhập chiều cao nhà, đang lấy chiều cao gian"})` : ""} → tổng chiều rộng cần ${P} ÷ ${g7.r} = **${nf(wTot)} m**. ${n >= 2 ? `Với ${n} lối ra, giả thiết một lối bị đám cháy chặn: mỗi lối **≥ ${nf(wEach)} m**` : `Lối ra **≥ ${nf(wEach)} m**`} (${wMinTxt}).`, (g7.inc ? "Bảng G.7, G.2.2.1" : "Bảng G.7, G.2.2") + ", 3.2.8, 3.2.9", "");
+      add(`Bảng G.7: **${g7.r} người/m**${g7.interp ? " (nội suy theo khối tích)" : ""}${g7.inc ? `, đã tăng ${nf(g7.inc, Number.isInteger(g7.inc) ? 0 : 1)} % do gian cao ${nx(ch)} m > 6 m (theo chiều cao PCCC nhà ${nx(hn || ch)} m${hn ? "" : " — chưa nhập chiều cao nhà, đang lấy chiều cao gian"})` : ""} → tổng chiều rộng cần ${P} ÷ ${g7.r} = **${nf(wTot)} m**. ${n >= 2 ? `Với ${n} lối ra, giả thiết một lối bị đám cháy chặn: mỗi lối **≥ ${nf(wEach)} m**` : `Lối ra **≥ ${nf(wEach)} m**`} (${wMinTxt}).`, (g7.inc ? "Bảng G.7, G.2.2.1" : "Bảng G.7, G.2.2") + (n >= 2 ? ", 3.2.8" : "") + ", 3.2.9", "");
     } else if (g7.free) add(g7.txt + `; mỗi lối ra **≥ ${nf(wMin)} m** (${wMinTxt}).`, "Bảng G.7, G.2.2, 3.2.9", "");
     else add(g7.bad + ` — xác định theo tài liệu chuẩn hoặc luận chứng kỹ thuật; mỗi lối ra ≥ ${nf(wMin)} m.`, "Bảng G.7, 3.2.9", flag("bad"));
     const wx = sxN(r.wx);
@@ -1866,15 +1868,15 @@ function sxEvaluate(v) {
     const g3 = sxG3(r.h, bac, S, V, ch, den); let L3 = null;
     if (g3.bad) add(g3.bad + ".", "Bảng G.3", flag("bad"));
     else if (g3.inf) { L3 = Infinity; add(`Bảng G.3: từ chỗ làm việc xa nhất tới lối ra **không hạn chế** (dòng ${g3.label}).`, "Bảng G.3", ""); }
-    else { L3 = g3.d; if (/gần nhất|lấy như/.test(g3.label)) add(`Bảng G.3 không có dòng đúng tổ hợp hạng ${r.h}, bậc ${bac}, cấp ${S} — đang lấy dòng gần nhất (${g3.label}); cần đối chiếu tài liệu chuẩn hoặc luận chứng kỹ thuật.`, "Bảng G.3", flag("warn")); add(`Bảng G.3 (dòng ${g3.label}; mật độ ${g3.den} người/m²): **≤ ${g3.d} m**${g3.inc ? ` — ${g3.base} m tăng ${g3.inc} % do gian cao ${nf(ch, 1)} m${g3.capped ? `, giới hạn ${g3.d} m` : ""}` : ""}${A > 1000 ? "; gian > 1 000 m²: tính cả đường đi theo hành lang tới lối ra" : ""}.`, g3.inc ? "Bảng G.3, G.1.3.3" : "Bảng G.3, G.1.3.1", ""); }
+    else { L3 = g3.d; if (/gần nhất|lấy như/.test(g3.label)) add(`Bảng G.3 không có dòng đúng tổ hợp hạng ${r.h}, bậc ${bac}, cấp ${S} — đang lấy dòng gần nhất (${g3.label}); cần đối chiếu tài liệu chuẩn hoặc luận chứng kỹ thuật.`, "Bảng G.3", flag("warn")); add(`Bảng G.3 (dòng ${g3.label}; mật độ ${g3.den} người/m²): **≤ ${g3.d} m**${g3.inc ? ` — ${g3.base} m tăng ${g3.inc} % do gian cao ${nx(ch)} m${g3.capped ? `, giới hạn ${g3.d} m` : ""}` : ""}${A > 1000 ? "; gian > 1 000 m²: tính cả đường đi theo hành lang tới lối ra" : ""}.`, g3.inc ? "Bảng G.3, G.1.3.3" : "Bảng G.3, G.1.3.1", ""); }
     const lx = sxN(r.lx);
-    if (lx > 0 && L3 !== null) add(`Đường đi thực tế xa nhất ${nf(lx, 1)} m ${lx <= L3 ? "≤" : ">"} ${L3 === Infinity ? "không hạn chế" : L3 + " m"}.`, "Bảng G.3", flag(lx <= L3 ? "ok" : "bad"));
+    if (lx > 0 && L3 !== null) add(L3 === Infinity ? `Đường đi thực tế xa nhất ${nx(lx)} m — Bảng G.3 không hạn chế khoảng cách.` : `Đường đi thực tế xa nhất ${nx(lx)} m ${lx <= L3 ? "≤" : ">"} ${L3} m.`, "Bảng G.3", flag(lx <= L3 ? "ok" : "bad"));
     // khoảng cách G.4
     let L4 = null; const lc = sxN(r.lc);
     if (r.ex !== "out" && A <= 1000) { const g4 = sxG4(r.h, S, den, r.ex);
       if (g4.bad) add(g4.bad + ".", "Bảng G.4", flag("bad"));
       else { L4 = g4.d; add(`Bảng G.4 (cửa gian ${r.ex === "dead" ? "vào **hành lang cụt**" : "ở giữa hai lối ra"}; mật độ ${g4.den} người/m²): từ cửa gian theo hành lang tới lối ra gần nhất **≤ ${g4.d} m**.`, "Bảng G.4", "");
-        if (lc > 0) add(`Đường hành lang thực tế ${nf(lc, 1)} m ${lc <= L4 ? "≤" : ">"} ${L4} m.`, "Bảng G.4", flag(lc <= L4 ? "ok" : "bad")); } }
+        if (lc > 0) add(`Đường hành lang thực tế ${nx(lc)} m ${lc <= L4 ? "≤" : ">"} ${L4} m.`, "Bảng G.4", flag(lc <= L4 ? "ok" : "bad")); } }
     else if (r.ex !== "out") add("Gian > 1 000 m²: không áp dụng Bảng G.4; đường đi theo hành lang đã tính trong Bảng G.3.", "G.1.3.1", "");
     if (P > 15 || hangCls(r.h) === "AB") add("Cửa mở theo chiều thoát ra; mở tự do từ bên trong không cần chìa.", "3.2.10, 3.2.11", "");
     return { k, t: String(r.t == null || r.t === "" ? "Gian " + (k + 1) : r.t).slice(0, 60), f, h: r.h, A, ch, V, P, den, ex: r.ex, nNeed, nAct, rs, g7, wTot, wEach, wMin, sep, L3, L4, st, items };

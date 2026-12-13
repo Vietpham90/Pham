@@ -599,7 +599,7 @@ function renderHome() {
     <ul class="toc">${ORDER.map(id => { const m = META[id]; return `<li><button data-go="${id}"><span class="num ${m.c}">${m.n}</span><span><b>${m.t}</b><span class="d">${m.d}</span></span>${chev}</button></li>`; }).join("")}</ul>
     <p class="disclaimer">Đối chiếu với bản QCVN 10:2025/BCA ban hành kèm Thông tư 103/2025/TT-BCA ngày 04/11/2025. Mỗi giá trị kèm số điều, số bảng để tra nguyên văn; sổ tay không thay thế văn bản quy chuẩn.</p>
     <div class="mau" role="group" aria-label="Màu nền">${[["be", "Nền be"], ["toi", "Nền tối"], ["may", "Theo máy"]].map(([k, l]) => `<button data-mau="${k}" aria-pressed="${mauGet() === k}">${l}</button>`).join("")}</div>
-    <p class="ver">Phiên bản v54 · cập nhật 09/12/2026</p>
+    <p class="ver">Phiên bản v55 · cập nhật 13/12/2026</p>
     <p class="sync" id="syncst">${syncMsg()}</p>`;
   window.scrollTo(0, 0);
 }
@@ -1104,7 +1104,7 @@ function ctEvaluate(t, v) {
   if (t.og === "F5" && spr.req && v.ceil10) push(S1, "info", "Gian F5 cao ≤ 10 m có chữa cháy tự động liên động trung tâm báo cháy → được **không** lắp đầu báo cháy tự động", "1.5.6");
   if (["nha-hang", "khach-san", "truong-hoc", "benh-vien", "mam-non", "duong-lao", "van-hoa", "vui-choi", "hon-hop", "ktx", "van-phong", "cho-tttm"].includes(t.id)) push(S1, "info", "**Bếp** nhà hàng, phòng nồi hơi, giặt là **≤ 100 m²**: được dùng bình bột tự kích hoạt loại treo (cảm biến cách trần ≤ 40 cm); lớn hơn → ngăn khu ≤ 100 m² bằng tường REI 45 / vách EI 45", "2.5.4");
   if (alarm.req && !["F5", "ham"].includes(t.og)) push(S1, "info", "**Trần giả, sàn nâng cao ≥ 0,35 m** tại hành lang thoát nạn, hội trường, tiền sảnh, gian **≥ 50 người** có ống bọc vật liệu Ch2 – Ch4 hoặc máng cáp ≥ 220 V → đặt **đầu báo cháy** trong khoảng trần (tại vị trí ống, máng)", "Bảng A.2 mục 7");
-  push(S1, "info", "Xét tiếp **hạng mục** (Bảng A.2: hầm cáp, trần giả ≥ 0,35 m…), **gian phòng** (Bảng A.3: kho, phòng máy chủ ≥ 24 m², gian thương mại…), **thiết bị** (Bảng A.4: máy biến áp dầu…). Loại trừ: khu ướt, vệ sinh, buồng thang, khoang đệm, gian hạng E (1.5.11)", "1.5.9; 1.5.11");
+  push(S1, "info", `Xét tiếp **hạng mục** (Bảng A.2: hầm cáp, trần giả ≥ 0,35 m…), **gian phòng** (Bảng A.3: kho, phòng máy chủ ≥ 24 m², gian thương mại…), **thiết bị** (Bảng A.4: máy biến áp dầu…). Loại trừ (1.5.11)${["F1.1", "F1.2", "F2.1", "F4.1", "F4.2"].includes(t.g) ? ` — nhà ${t.g}: gian hạng C4 **vẫn phải trang bị**` : ""}: khu vực quy trình ướt, hồ bơi, phòng tắm, phòng rửa, vệ sinh; gian hạng **E**; ${["F1.1", "F1.2", "F2.1", "F4.1", "F4.2"].includes(t.g) ? "" : "gian hạng **C4**; "}hành lang bên; cầu thang, buồng thang bộ; khoang đệm ngăn cháy; khu vực không có nguy hiểm cháy (trục ống nước, bể nước…)`, "1.5.9; 1.5.11");
   out.push(S1);
 
   const S2 = { t: "Nước chữa cháy trong nhà — Phụ lục B, H.2", items: [] }; let jMain = null;

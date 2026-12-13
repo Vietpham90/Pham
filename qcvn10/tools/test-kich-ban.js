@@ -31,6 +31,8 @@ const C = [
   ["Họng nước: áp suất H.2.6 đủ 2 ý (hệ chung ≤ 0,45 MPa; hệ riêng ≤ 0,6 MPa)", "chung-cu", { n: 9, h: 30, a: 9000, vol: 30000, nb: 0 }, [[/hệ \*\*chung sinh hoạt – chữa cháy\*\* ≤ \*\*0,45 MPa\*\*.*hệ riêng: áp suất tĩnh tại họng thấp nhất \*\*≤ 0,6 MPa\*\*/, "val"]]],
   ["Kho gỗ hở → thời gian chữa cháy ngoài nhà 5 h (H.1.3.3)", "kho", { n: 1, h: 8, a: 3000, vol: 20000, nb: 0, hang: "C2", go: true, open: true }, [[/Thời gian chữa cháy\*\* 5 h|Thời gian chữa cháy 5 h|\*\*5 h\*\*/, "val"]]],
   ["Nhà SX bậc II hạng D, 25 L/s → thời gian 2 h (H.1.3.3)", "san-xuat", { n: 2, h: 12, a: 60000, vol: 500000, nb: 0, hang: "D", bac: "II" }, [[/Thời gian chữa cháy 2 h\*\* \(bậc I, II, hạng D, E\)/, "val"]]],
+  ["Loại trừ 1.5.11 đủ: hồ bơi, hành lang bên, khu không nguy hiểm cháy; bệnh viện (F1.1) gian C4 vẫn trang bị", "benh-vien", { n: 5, h: 16, a: 5000, vol: 18000, nb: 0 }, [[/Loại trừ \(1\.5\.11\) — nhà F1\.1: gian hạng C4 \*\*vẫn phải trang bị\*\*.*hồ bơi.*hành lang bên.*không có nguy hiểm cháy/, "info"]]],
+  ["Văn phòng: gian C4 được loại trừ", "van-phong", { n: 5, h: 16, a: 5000, vol: 18000, nb: 0 }, [[/Loại trừ \(1\.5\.11\): .*gian hạng \*\*C4\*\*; hành lang bên/, "info"]]],
   ["Khách sạn 3 tầng 900 m² → TBĐL, mặt nạ, không họng nước", "khach-san", { n: 3, h: 10, a: 900, vol: 3000, nb: 0 }, [[/^\*\*Hệ thống báo cháy tự động/, "alt"], [/Mặt nạ lọc độc/, "req"], [/^\*\*Hệ thống họng nước/, "no"]]]
 ];
 (async () => {

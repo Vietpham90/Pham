@@ -98,7 +98,7 @@ Phụ lục A (quy định): đối tượng phải trang bị **hệ thống b�
 
 **⁽⁶⁾** Nhà **dạng hở** chế biến, lưu trữ nông sản dạng hạt → **không** yêu cầu báo cháy, chữa cháy tự động.
 
-**Chú thích 1 — bậc chịu lửa IV, V**: nhà mục **6, 10, 12, 16, 20, 21** bậc **IV – V** → báo cháy tự động khi **≥ 200 m²**; chữa cháy tự động khi **≥ 1 200 m²**.
+**Chú thích 1 — bậc chịu lửa IV, V**: nhà mục **6, 10, 12, 16, 20, 21** bậc **IV – V** → **hệ thống** báo cháy tự động khi **≥ 200 m²** (không thay bằng TBĐL); chữa cháy tự động khi **≥ 1 200 m²**.
 
 **Chú thích 2 — báo cháy địa chỉ** (khi xây dựng mới):
 

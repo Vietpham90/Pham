@@ -36,6 +36,8 @@ const C = [
   ["Loa chung cư > 10 tầng: thêm phòng ngủ ≥ 70 dBA, loa tường ≥ 2,3 m (H.4)", "chung-cu", { n: 12, h: 40, a: 12000, vol: 40000, nb: 0 }, [[/^\*\*Loa thông báo và hướng dẫn thoát nạn\*\*.*\*\*phòng ngủ\*\*: tổng thể \*\*≥ 70 dBA\*\*.*2,3 m/, "req"]]],
   ["Nhà ở KD 4 tầng: không họng nước nhưng nhắc B.1 CT1 (phần công năng đạt ngưỡng)", "nha-o-kd", { n: 4, h: 13, a: 1000, vol: 3500, nb: 0 }, [[/trang bị họng nước cho phần nhà đó/, "info"], [/đóng gói/, "không có"]]],
   ["Chung cư 9 tầng có họng nước → nhắc họng nước đóng gói (B.1 CT2)", "chung-cu", { n: 9, h: 30, a: 9000, vol: 30000, nb: 0 }, [[/họng nước đóng gói \(Package\)/, "info"]]],
+  ["Văn phòng bậc IV 1 300 m² → hệ thống báo cháy, không thay TBĐL (A.1 CT1)", "van-phong", { n: 2, h: 6, a: 1300, vol: 4500, nb: 0, bac: "IV" }, [[/^\*\*Hệ thống báo cháy tự động\*\*.*không thay bằng TBĐL/, "req"]]],
+  ["Văn phòng bậc I 1 300 m² → vẫn được dùng TBĐL", "van-phong", { n: 2, h: 6, a: 1300, vol: 4500, nb: 0, bac: "I" }, [[/^\*\*Hệ thống báo cháy tự động\*\*/, "alt"]]],
   ["Khách sạn 3 tầng 900 m² → TBĐL, mặt nạ, không họng nước", "khach-san", { n: 3, h: 10, a: 900, vol: 3000, nb: 0 }, [[/^\*\*Hệ thống báo cháy tự động/, "alt"], [/Mặt nạ lọc độc/, "req"], [/^\*\*Hệ thống họng nước/, "no"]]]
 ];
 (async () => {

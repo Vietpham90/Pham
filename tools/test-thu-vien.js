@@ -88,6 +88,14 @@ function serve() {
   check(await t.locator("#aqRes .res.bad").count() === 1, "ắc quy: số âm báo lỗi");
   await t.fill("input[data-k=ia]", "abc");
   check(await t.locator("#aqRes .res.bad").count() === 1, "ắc quy: chữ báo lỗi");
+  // nhập sai, nhập cực đoan: báo đúng ô, không ra ∞, NaN, -0
+  for (const [o, want] of [[{ iqws: "1e999" }, "không hợp lệ ở IQWS"], [{ iqws: "Infinity" }, "không hợp lệ"], [{ iqws: "0x10" }, "không hợp lệ"],
+    [{ iqws: "0,35", tq: "abc" }, "không hợp lệ ở TQ"], [{ tq: "", ia: "1", fc: "2,5,1" }, "không hợp lệ ở Fc."], [{ fc: "", iqws: "", ia: "" }, "Nhập IQWS và IA"],
+    [{ iqws: "0.35", iqanc: "", ta: "", ia: "2.1" }, "13,13 Ah"], [{ iqws: "0", ia: "0" }, "C200,00 Ah"]]) {
+    for (const [k, v] of Object.entries(o)) await t.fill(`input[data-k=${k}]`, v);
+    const s = (await t.textContent("#aqRes")).replace(/\s+/g, " ");
+    check(s.includes(want) && !/∞|NaN|-0,00/.test(s), "ắc quy " + JSON.stringify(o) + " → " + s.slice(0, 80));
+  }
   await t.goto(BASE + "tcvn7568-14/#m6-2");
   const n = await t.locator("input[data-ck]").count();
   check(n === 17, "checklist có 17 mục (" + n + ")");

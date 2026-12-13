@@ -35,7 +35,7 @@ python3 tools/thu-vien.py /tmp/q06.html /tmp/q10.html /tmp/tc14.html
 
 Sau đó tăng `VERSION` trong `docs/sw.js` để máy đã cài nhận bản mới.
 
-Kiểm thử ứng dụng chung (trang chọn, ba sổ tay, nút Sổ tay, chạy offline, bản một tệp, công cụ TCVN 7568-14, thanh đầu ở 320 px, bản in; 82 kiểm tra):
+Kiểm thử ứng dụng chung (trang chọn, ba sổ tay, nút Sổ tay, chạy offline, bản một tệp, công cụ TCVN 7568-14, thanh đầu ở 320 px, bản in, nhập sai vào máy tính ắc quy; 90 kiểm tra):
 
 ```bash
 node tools/test-thu-vien.js

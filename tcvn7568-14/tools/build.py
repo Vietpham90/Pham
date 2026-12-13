@@ -36,7 +36,7 @@ def md_html(lines, checklist_id=None):
                 body.append(lines[i]); i += 1
             i += 1
             if kind == "cong-thuc":
-                out.append('<div class="ct">' + "<br>".join(cong_thuc(b) for b in body) + "</div>")
+                out.append('<div class="ct" tabindex="0" role="group" aria-label="Công thức">' + "<br>".join(cong_thuc(b) for b in body) + "</div>")
             else:
                 out.append("<pre>" + html.escape("\n".join(body)) + "</pre>")
             continue
@@ -46,7 +46,7 @@ def md_html(lines, checklist_id=None):
                 rows.append(lines[i]); i += 1
             cells = [[c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", r.strip())[1:-1]] for r in rows]
             head, body = cells[0], [c for c in cells[1:] if not all(re.fullmatch(r"-+", x) for x in c)]
-            t = '<div class="tbl"><table><thead><tr>' + "".join(f"<th>{inline(h)}</th>" for h in head) + "</tr></thead><tbody>"
+            t = '<div class="tbl" tabindex="0" role="group" aria-label="Bảng">' + '<table><thead><tr>' + "".join(f"<th>{inline(h)}</th>" for h in head) + "</tr></thead><tbody>"
             for r in body:
                 t += "<tr>" + "".join(f'<td data-h="{html.escape(head[k] if k < len(head) else "")}">{inline(c)}</td>' for k, c in enumerate(r)) + "</tr>"
             out.append(t + "</tbody></table></div>")
@@ -198,6 +198,7 @@ mark { background: var(--amber-bg); color: inherit; border-radius: 3px; box-shad
 .fld { display: grid; grid-template-columns: 1fr 120px; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
 .fld:first-child { border-top: 0; }
 .fld span { font-size: 14px; line-height: 1.35; } .fld span small { display: block; color: var(--muted); font-size: 12px; }
+.fld input[aria-invalid=true] { border-color: var(--fire); box-shadow: 0 0 0 1px var(--fire) inset; }
 .fld input { width: 100%; height: 40px; border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; background: #fff; font-size: 16px; text-align: right; }
 .res { margin-top: 12px; background: var(--exit-bg); border: 1px solid #a6dcbd; border-radius: 12px; padding: 12px 14px; }
 .res.bad { background: var(--fire-bg); border-color: #f5b3ab; }
@@ -290,7 +291,15 @@ const AQ_F = [
   ["ta", "Thời gian toàn tải báo cháy", "T<sub>A</sub>, h — thường 0,5", "0,5"],
   ["fc", "Hệ số giảm dung lượng ở I<sub>A</sub>", "F<sub>c</sub> — điển hình 2", "2"]
 ];
-const num = s => { s = String(s || "").trim().replace(/\s/g, ""); if (!s) return NaN; if (/,/.test(s)) s = s.replace(/\./g, "").replace(",", "."); return Number(s); };
+// Số kiểu Việt Nam: "0,35", "1.234,5"; cũng nhận "0.35". Không nhận 1e5, 0x10, Infinity, phân số. Ô trống → null.
+const num = s => {
+  s = String(s == null ? "" : s).replace(/\s/g, "");
+  if (!s) return null;
+  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+  else if (/^\d+([.,]\d+)?$/.test(s)) s = s.replace(",", ".");
+  else return NaN;
+  const x = Number(s); return isFinite(x) ? x : NaN;
+};
 const fmt = (x, d) => x.toLocaleString("vi-VN", { minimumFractionDigits: d, maximumFractionDigits: d });
 function renderAQ() {
   setHeader("Tính ắc quy dự phòng"); setNav("ac-quy");
@@ -299,23 +308,30 @@ function renderAQ() {
     <div class="lead"><p>Ắc quy phải đủ <b>24 h thường trực + 30 min báo cháy</b>. Dung lượng tính ở chế độ phóng 20 h, nhiệt độ 15–30 °C.</p></div>
     <div class="form">${AQ_F.map(([k, t, u, d]) => `<label class="fld"><span>${t}<small>${u}</small></span><input inputmode="decimal" data-k="${k}" value="${esc(v[k] != null ? v[k] : d)}" autocomplete="off"></label>`).join("")}</div>
     <div id="aqRes"></div>
-    <div class="ct">C<sub>20</sub> = 1,25 × [(I<sub>Q</sub> × T<sub>Q</sub>) + F<sub>c</sub> × (I<sub>A</sub> × T<sub>A</sub>)]<br>I<sub>C</sub> = 1,25 × [(I<sub>Q</sub> × 5) + (I<sub>A</sub> × 0,5)] / 24<br>I<sub>Q</sub> = I<sub>QWS</sub> + I<sub>QANC</sub> · I<sub>PSE</sub> = I<sub>Q</sub> + I<sub>C</sub></div>
+    <div class="ct" tabindex="0" role="group" aria-label="Công thức">C<sub>20</sub> = 1,25 × [(I<sub>Q</sub> × T<sub>Q</sub>) + F<sub>c</sub> × (I<sub>A</sub> × T<sub>A</sub>)]<br>I<sub>C</sub> = 1,25 × [(I<sub>Q</sub> × 5) + (I<sub>A</sub> × 0,5)] / 24<br>I<sub>Q</sub> = I<sub>QWS</sub> + I<sub>QANC</sub> · I<sub>PSE</sub> = I<sub>Q</sub> + I<sub>C</sub></div>
     <p class="disclaimer">Nhiệt độ ắc quy ngoài 15–30 °C: áp thêm hệ số giảm dung lượng theo dữ liệu nhà sản xuất. Chọn ắc quy có dung lượng định mức (C20) không nhỏ hơn kết quả.</p>`;
   const calc = () => {
     const o = {}; view.querySelectorAll("input[data-k]").forEach(i => { o[i.dataset.k] = i.value; });
     store.set("aq", o);
-    const x = {}; for (const k in o) x[k] = num(o[k]);
     const box = document.getElementById("aqRes");
-    if (!(x.iqws >= 0) || !(x.ia >= 0) || isNaN(x.iqws) || isNaN(x.ia)) { box.innerHTML = `<div class="res bad"><p>Nhập I<sub>QWS</sub> và I<sub>A</sub> (ampe, số không âm; dùng dấu phẩy cho phần thập phân).</p></div>`; return; }
-    const iqanc = isNaN(x.iqanc) ? 0 : x.iqanc, tq = isNaN(x.tq) ? 24 : x.tq, ta = isNaN(x.ta) ? 0.5 : x.ta, fc = isNaN(x.fc) ? 2 : x.fc;
-    if (iqanc < 0 || tq < 0 || ta < 0 || fc < 0) { box.innerHTML = `<div class="res bad"><p>Các giá trị không được âm.</p></div>`; return; }
+    // Ô bắt buộc: I_QWS, I_A. Ô có giá trị thường dùng: để trống thì lấy giá trị đó. Nhập sai thì báo đúng ô.
+    const DEF = { iqanc: 0, tq: 24, ta: 0.5, fc: 2 }, x = {}, bad = [], miss = [];
+    view.querySelectorAll("input[data-k]").forEach(i => {
+      const k = i.dataset.k, v = num(i.value), name = AQ_F.find(f => f[0] === k)[2].split(/,| —/)[0];
+      if (v === null) { if (k in DEF) x[k] = DEF[k]; else miss.push(name); i.removeAttribute("aria-invalid"); }
+      else if (isNaN(v)) { bad.push(name); i.setAttribute("aria-invalid", "true"); }
+      else { x[k] = v; i.removeAttribute("aria-invalid"); }
+    });
+    if (bad.length) { box.innerHTML = `<div class="res bad" role="status"><p>Số không hợp lệ ở ${bad.join(", ")}. Nhập số không âm, dùng dấu phẩy cho phần thập phân, ví dụ 0,35.</p></div>`; return; }
+    if (miss.length) { box.innerHTML = `<div class="res bad" role="status"><p>Nhập ${miss.join(" và ")} (ampe) để tính.</p></div>`; return; }
+    const iqanc = x.iqanc, tq = x.tq, ta = x.ta, fc = x.fc;
     const iq = x.iqws + iqanc;
     const c20 = 1.25 * (iq * tq + fc * (x.ia * ta));
     const ic = 1.25 * (iq * 5 + x.ia * 0.5) / 24;
     const warn = (tq < 24 || ta < 0.5) ? `<p>⚠ T<sub>Q</sub> &lt; 24 h hoặc T<sub>A</sub> &lt; 0,5 h: thấp hơn yêu cầu 24 h + 30 min của 5.13.</p>` : "";
-    box.innerHTML = `<div class="res"><dl>
+    box.innerHTML = `<div class="res" role="status"><dl>
       <dt>Dòng tĩnh tổng I<sub>Q</sub></dt><dd>${fmt(iq, 3)} A</dd>
-      <dt>Dung lượng ắc quy C<sub>20</sub></dt><dd class="big">${fmt(Math.ceil(c20 * 100 - 1e-9) / 100, 2)} Ah</dd>
+      <dt>Dung lượng ắc quy C<sub>20</sub></dt><dd class="big">${fmt(Math.max(0, Math.ceil(c20 * 100 - 1e-9)) / 100, 2)} Ah</dd>
       <dt>Dòng nạp nhỏ nhất I<sub>C</sub></dt><dd>${fmt(ic, 3)} A</dd>
       <dt>Dòng nguồn cấp I<sub>PSE</sub></dt><dd>${fmt(iq + ic, 3)} A</dd></dl>${warn}</div>`;
   };

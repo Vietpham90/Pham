@@ -626,7 +626,8 @@ function setHeader(title) {
 }
 const starSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 
-const APP_VER = { so: "1.47", ngay: "13/12/2026", moi: [
+const APP_VER = { so: "1.48", ngay: "13/12/2026", moi: [
+  "Sửa lỗi tra công trình: khoảng cách PCCC tới nhà lân cận (Bảng E.1) lấy đúng dòng theo bậc, cấp S tối thiểu của nhà (trước đây luôn ghi 6 m / 10 m của bậc I – III, S0) và ghi đủ khoảng cách tới từng loại nhà lân cận.",
   "Sửa lỗi tra công trình: Bảng G.2a lấy đúng dòng bậc IV, V (trước đây luôn ghi giá trị bậc I – III, lớn hơn cho phép); Bảng G.1 ghi đủ dòng theo cấp S (bậc II – S1, bậc IV – S1, S2) và bậc V đúng 20 / 10 m.",
   "Sổ tay: mục 3.4 và bước 8 trình tự tính thoát nạn nhà sản xuất ghi rõ lối ra ≥ 1,2 m khi gian, hành lang > 50 người (3.2.9). Công cụ nhà sản xuất: câu chữ gọn hơn (số chẵn không ghi ,0; gian 1 lối ra không dẫn 3.2.8; khoảng cách khi G.3 không hạn chế).",
   "Thoát nạn nhà sản xuất: báo Lưu ý khi tổ hợp bậc chịu lửa – cấp S không có đúng dòng trong Bảng G.3, G.7, G.8 (đang lấy dòng gần nhất, cần luận chứng). Ô tìm kiếm gợi ý công cụ tính (nhà sản xuất, gian phòng, hỗn hợp) khi gõ từ khóa liên quan.",
@@ -1017,7 +1018,7 @@ function ctEvaluate(v) {
 
   // 2. Bậc chịu lửa, khoang cháy
   const s2 = sec("Bậc chịu lửa và khoang cháy");
-  let minBac = null;
+  let minBac = null, minS = "";
   const highA = h > 50 && !isF5 && (!!v.hh || (!(isF13 && h <= 75) && !(it.t === "H1" && h <= 75)));
   if (highA) {
     const lim2 = v.de ? 3000 : isF13 ? 2000 : g === "F1.2" ? 1500 : 2500;
@@ -1060,13 +1061,13 @@ function ctEvaluate(v) {
       if (ok.length) {
         const rk = r => { const t = r.b.split(",").map(x => x.trim()); const m = { "I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "Không quy định": 6 }; return m[t[t.length - 1]] || 0; };
         const best = ok.slice().sort((x, y) => rk(y) - rk(x))[0];
-        minBac = best.b.split(",").pop().trim();
+        minBac = best.b.split(",").pop().trim(); minS = best.s || "";
         let forced = null;
         if ((it.tag === "benh-vien" || it.tag === "phong-kham") && (h > 28 || n > 9)) forced = ["I", "S0", it.tag === "benh-vien" ? (/dưỡng lão/i.test(it.n) ? "H.2.9.1, H.2.9.5" : "H.2.9.1") : "H.2.10.1"];
         else if (it.tag === "phong-kham" && n >= 2 && ["III", "IV", "V"].includes(minBac)) forced = ["II", "S0", "H.2.10.1"];
         else if (it.tag === "benh-vien" && n <= 1 && ["IV", "V"].includes(minBac)) forced = ["III", "S1", "H.2.9.2"];
         add(s2, `Theo ${name}, với chiều cao ${fmtIn(h)} m${n ? `, ${n} tầng` : ""}${A ? `, ${A.toLocaleString("vi-VN")} m²/tầng` : ""}: các phương án đạt — ` + ok.map(r => `**${r.b} – ${r.s}**${r.area === INF ? " (không hạn chế diện tích)" : r.area ? ` (≤ ${fmtA(r.area)})` : r.c ? ` (${r.c})` : ""}`).join("; ") + ".", name, "ok");
-        if (forced) { minBac = forced[0]; add(s2, `Phương án theo bảng là bậc ${best.b}, ${best.s}, nhưng loại công trình này yêu cầu tối thiểu **bậc ${forced[0]}, ${forced[1]}**.`, forced[2], "warn"); }
+        if (forced) { minBac = forced[0]; minS = forced[1]; add(s2, `Phương án theo bảng là bậc ${best.b}, ${best.s}, nhưng loại công trình này yêu cầu tối thiểu **bậc ${forced[0]}, ${forced[1]}**.`, forced[2], "warn"); }
         else add(s2, `Phương án bậc thấp nhất đạt: **bậc ${best.b}, ${best.s}**.` + (tb && tb.cap ? " Diện tích khoang cháy lấy theo Bảng H.2." : ""), name, "");
         if (tb && tb.cap && !forced) {
           const bb = best.b === "Không quy định" ? "V" : best.b.split(",").pop().trim(), ss = (best.s.match(/S\d/) || ["S0"])[0];
@@ -1163,7 +1164,12 @@ function ctEvaluate(v) {
   else if (!/^Gara để xe/.test(it.n)) add(s4, "**Đai ngăn cháy giữa các tầng** ở mặt ngoài: tường đặc không cháy cao ≥ 1,0 m, hoặc ô văng ≥ 0,6 m, hoặc kính cường lực ≥ 6 mm + sprinkler cách ≤ 2 m. Góc tường < 135°: lỗ mở cách < 4 m dùng cửa E 30.", "4.33.1, 4.33.3", "warn");
   if (!sp) add(s4, "Tường ngăn cháy loại 1 chia cắt tường ngoài K1 – K3 và vươn ra ≥ 30 cm (hoặc dải đứng 1,2 m – E 60). Vách, tường ngăn cháy khác: dải đặc ≥ 1 m.", "4.32.1", "");
   else add(s4, "Có chữa cháy tự động: không bắt buộc 4.32.1 (chia cắt mặt ngoài tại tường ngăn cháy).", "4.32.2", "ok");
-  const e1 = isF5 ? "nhà sản xuất, kho bậc I – III, S0 → nhà ở, công cộng bậc I – III, S0: 10 m (Bảng E.1 mục 2); giữa các nhà F5: Bảng E.2 (9 m với hạng A, B, C)" : "nhà bậc I – III, S0 ↔ nhà bậc I – III, S0: **6 m**";
+  /* Bảng E.1: chọn dòng "nhà thứ nhất" theo bậc, cấp S tối thiểu của nhà này */
+  const bE = minBac === "Không quy định" ? "V" : (minBac || "I"), sW = /S3|S2|—|S1–S3|S0–S3/.test(minS) || bE === "V" ? "S23" : /S1/.test(minS) ? "S1" : "S0";
+  const eRow = bE === "V" || sW === "S23" ? 3 : bE === "IV" ? 2 : sW === "S1" ? 1 : 0;
+  const eLab = ["bậc I – III, S0", "bậc II, III – S1", "bậc IV – S0, S1", "bậc IV, V – S2, S3"][eRow];
+  const eVal = (isF5 ? [[10, 12, 12, 12], [12, 12, 12, 12], [12, 12, 12, 15], [15, 15, 15, 18]] : [[6, 8, 8, 10], [8, 10, 10, 12], [8, 10, 10, 12], [10, 12, 12, 15]])[eRow];
+  const e1 = `${isF5 ? "từ nhà sản xuất, kho" : "từ nhà này"} (${eLab}${minBac ? "" : ", tạm lấy khi chưa xác định bậc"}) tới nhà ở, công cộng bậc I – III, S0: **${eVal[0]} m**; bậc II, III – S1: ${eVal[1]} m; bậc IV – S0, S1: ${eVal[2]} m; bậc IV, V – S2, S3: ${eVal[3]} m${isF5 ? ". Giữa các nhà F5: Bảng E.2 (9 m với hạng A, B, C)" : ""}`;
   add(s4, `Khoảng cách PCCC tới nhà lân cận: ${e1}.` + (sp && !isF5 ? " Nhà bậc I, II, S0, mỗi nhà có chữa cháy tự động: giảm 50 %." : "") + " Hoặc xác định theo ranh giới (Bảng E.3, E.4" + (sp ? " — được nhân đôi diện tích lỗ mở" : "") + ").", "Bảng E.1, E.2, E.3", "");
   if (isF13) add(s4, "F1.3: vách giữa căn hộ ≥ EI 30 – K0; vách hành lang chung, giữa đơn nguyên ≥ EI 30; phần công cộng ngăn với phần ở bằng vách ngăn cháy loại 1 + sàn loại 3 (bậc I: sàn loại 2); lan can ban công từ tầng 3 không cháy.", "4.5 CHÚ THÍCH, 4.9", "");
   if (isF13 && h > 75) add(s4, "F1.3 trên 75 m: phần công năng khác ngăn bằng tường ngăn cháy đặc REI 150 + sàn ngăn cháy loại 1, lối ra riêng; cách nhiệt tường ngoài không cháy (Ch1, Ch2 phải bọc ≥ 50 mm).", "A.3.1.10, A.3.1.11", "warn");

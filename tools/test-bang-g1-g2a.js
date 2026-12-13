@@ -17,5 +17,17 @@ const { chromium } = require('playwright');
     return { bad: bad.slice(0, 5), nb: bad.length, seen: [...seen].sort() }; });
   ok('Bảng G.1 và G.2a đúng dòng theo bậc tối thiểu trên mọi công trình, chiều cao, diện tích', r.nb === 0, r);
   ok('Đã gặp đủ các bậc cần kiểm (G.2a bậc IV, V; G.1 nhiều bậc)', ['G2IV', 'G2V', 'G2I'].every(k => r.seen.includes(k)) && r.seen.filter(k => k.startsWith('G1')).length >= 2, r.seen);
+  const e = await p.evaluate(() => { const bad = []; const seen = new Set();
+    const tbl = { n: [[6, 8, 8, 10], [8, 10, 10, 12], [8, 10, 10, 12], [10, 12, 12, 15]], f: [[10, 12, 12, 12], [12, 12, 12, 12], [12, 12, 12, 15], [15, 15, 15, 18]] };
+    CT.forEach((c, i) => [3, 6, 15, 27].forEach(h => [1, 3, 9].forEach(n => [150, 1200, 5000].forEach(a => {
+      const o = ctEvaluate(Object.assign({}, ctV, { i, h, n, a, sp: false, nb: 0, p: '', v: '' })); const b = o.minBac === 'Không quy định' ? 'V' : (o.minBac || 'I');
+      const it = o.out.flatMap(s => s.items).find(x => /Bảng E\.1/.test(x.ref)); if (!it) return; const t = it.txt.replace(/\*\*/g, '');
+      const LB = ['bậc I – III, S0', 'bậc II, III – S1', 'bậc IV – S0, S1', 'bậc IV, V – S2, S3']; const k = LB.findIndex(l => t.includes('(' + l)); const row = LB[k] || '';
+      const nums = [...t.matchAll(/: (\d+) m/g)].map(m => +m[1]).slice(0, 4); seen.add(row);
+      if (k < 0 || JSON.stringify(nums) !== JSON.stringify(tbl[c.g.startsWith('F5') ? 'f' : 'n'][k])) bad.push([c.n, b, row, nums]);
+      if ((b === 'IV' || b === 'V') && k < 2) bad.push(['bậc thấp mà lấy dòng bậc cao', c.n, b, row]);
+    }))));
+    return { nb: bad.length, bad: bad.slice(0, 4), seen: [...seen] }; });
+  ok('Bảng E.1: chọn đúng dòng theo bậc, cấp S của nhà; số liệu khớp bảng (nhà ở/công cộng và nhà sản xuất)', e.nb === 0 && e.seen.length >= 3, e);
   ok('Không lỗi JS', errs.length === 0, errs);
   console.log(res.join('\n')); console.log(`${res.filter(x => x.startsWith('ĐẠT')).length}/${res.length}`); await b.close(); })();

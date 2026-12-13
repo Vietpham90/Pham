@@ -599,7 +599,7 @@ function renderHome() {
     <ul class="toc">${ORDER.map(id => { const m = META[id]; return `<li><button data-go="${id}"><span class="num ${m.c}">${m.n}</span><span><b>${m.t}</b><span class="d">${m.d}</span></span>${chev}</button></li>`; }).join("")}</ul>
     <p class="disclaimer">Đối chiếu với bản QCVN 10:2025/BCA ban hành kèm Thông tư 103/2025/TT-BCA ngày 04/11/2025. Mỗi giá trị kèm số điều, số bảng để tra nguyên văn; sổ tay không thay thế văn bản quy chuẩn.</p>
     <div class="mau" role="group" aria-label="Màu nền">${[["be", "Nền be"], ["toi", "Nền tối"], ["may", "Theo máy"]].map(([k, l]) => `<button data-mau="${k}" aria-pressed="${mauGet() === k}">${l}</button>`).join("")}</div>
-    <p class="ver">Phiên bản v55 · cập nhật 13/12/2026</p>
+    <p class="ver">Phiên bản v56 · cập nhật 13/12/2026</p>
     <p class="sync" id="syncst">${syncMsg()}</p>`;
   window.scrollTo(0, 0);
 }
@@ -1236,7 +1236,7 @@ function ctEvaluate(t, v) {
   else if (t.g1 === "sx") g1 = { req: v.a >= 18000 && v.ppl >= 300, why: "≥ 18 000 m² và ≥ 300 người trên 1 tầng", ref: "Bảng G.1 mục 4" };
   else if (t.g1 === "ham") g1 = { req: v.len >= 500, why: "hầm dài ≥ 500 m", ref: "Bảng G.1 mục 5" };
   else if (t.g1 === "all") g1 = { req: true, why: "nhà ga hành khách hàng không, đường sắt, đường sắt đô thị: không phụ thuộc quy mô", ref: "Bảng G.1 mục 6" };
-  if (g1) push(S4, g1.req ? "req" : "no", "**Loa thông báo và hướng dẫn thoát nạn** — " + g1.why + (g1.req ? "; ≥ 75 dBA ở 3 m, vượt ồn ≥ 15 dBA, ≤ 120 dBA" : ""), g1.ref + (g1.req ? "; H.4" : ""));
+  if (g1) push(S4, g1.req ? "req" : "no", "**Loa thông báo và hướng dẫn thoát nạn** — " + g1.why + (g1.req ? "; ≥ 75 dBA ở 3 m, vượt ồn ≥ 15 dBA, ≤ 120 dBA" + (/^F1\.[1-3]/.test(t.g) ? "; **phòng ngủ**: tổng thể **≥ 70 dBA** đo ngang đầu người ngủ" : "") + "; loa tường: mép trên cách sàn ≥ 2,3 m, cách trần ≥ 0,15 m; nơi ồn > 95 dBA kết hợp đèn báo" : ""), g1.ref + (g1.req ? "; H.4" : ""));
   if (t.e1) push(S4, "req", "**Dụng cụ phá dỡ thô sơ**: 01 bộ — rìu ≥ 2 kg, xà beng ≥ 100 cm, búa ≥ 5 kg, kìm cộng lực tải cắt ≥ 60 kg; đặt nơi có người trực PCCC", "Bảng E.1; 2.7.1");
   if (t.f1 === "ks") push(S4, v.n >= 3 ? "req" : "no", v.n >= 3 ? "**Mặt nạ lọc độc** tại tất cả các tầng: **01 chiếc/01 người** (khách lưu trú và nhân viên thường xuyên)" : "**Mặt nạ lọc độc** — < 3 tầng: không bắt buộc", "Bảng F.1 mục 1");
   if (t.f1 === "kara") push(S4, "req", `**Mặt nạ lọc độc** tại tất cả các tầng; mỗi tầng = số người trong **phòng lớn nhất** của tầng${v.room ? ` → **${v.room} chiếc/tầng**` : ""}`, "Bảng F.1 mục 2");

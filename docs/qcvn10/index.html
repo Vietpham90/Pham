@@ -602,7 +602,7 @@ function renderHome() {
     <ul class="toc">${ORDER.map(id => { const m = META[id]; return `<li><button data-go="${id}"><span class="num ${m.c}">${m.n}</span><span><b>${m.t}</b><span class="d">${m.d}</span></span>${chev}</button></li>`; }).join("")}</ul>
     <p class="disclaimer">Đối chiếu với bản QCVN 10:2025/BCA ban hành kèm Thông tư 103/2025/TT-BCA ngày 04/11/2025. Mỗi giá trị kèm số điều, số bảng để tra nguyên văn; sổ tay không thay thế văn bản quy chuẩn.</p>
     <div class="mau" role="group" aria-label="Màu nền">${[["be", "Nền be"], ["toi", "Nền tối"], ["may", "Theo máy"]].map(([k, l]) => `<button data-mau="${k}" aria-pressed="${mauGet() === k}">${l}</button>`).join("")}</div>
-    <p class="ver">Phiên bản v56 · cập nhật 13/12/2026</p>
+    <p class="ver">Phiên bản v57 · cập nhật 13/12/2026</p>
     <p class="sync" id="syncst">${syncMsg()}</p>`;
   window.scrollTo(0, 0);
 }
@@ -1116,6 +1116,8 @@ function ctEvaluate(t, v) {
   else hydr = B1[t.b1](v);
   if (t.id === "hon-hop" && v.kara) hydr = { req: true, why: "nhà hỗn hợp có karaoke, vũ trường từ tầng 3 → cho toàn bộ nhà (Bảng B.1 CT1)" };
   push(S2, hydr.req ? "req" : (t.b1 ? "no" : "info"), "**Hệ thống họng nước chữa cháy trong nhà** — " + hydr.why + (t.b1w ? " (nhà dưỡng lão: áp dụng mục 1.4 như nhà điều dưỡng — đối chiếu)" : ""), t.b1 ? "Bảng B.1 mục " + t.b1.replace("ck", "") : "1.5.7");
+  if (!hydr.req && ["hon-hop", "nha-o-kd", "nha-o-sx"].includes(t.id)) push(S2, "info", "Phần công năng bất kỳ của nhà có quy mô thuộc diện Bảng B.1 (ví dụ phần nhà hàng, văn phòng, cửa hàng đạt ngưỡng) → **trang bị họng nước cho phần nhà đó**", "Bảng B.1 CT1");
+  if (hydr.req && t.og !== "ham") push(S2, "info", "Được bố trí **hệ thống họng nước đóng gói (Package)** thay cho hệ thống họng nước với công trình thuộc Phụ lục A TCVN 13926", "Bảng B.1 CT2");
   if (hydr.req || spr.req) {
     const j = indoorJets(t, v); jMain = j;
     if (j.n) {

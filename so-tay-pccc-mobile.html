@@ -626,7 +626,8 @@ function setHeader(title) {
 }
 const starSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 
-const APP_VER = { so: "1.48", ngay: "13/12/2026", moi: [
+const APP_VER = { so: "1.49", ngay: "13/12/2026", moi: [
+  "Sửa lỗi tra nhà sản xuất: khoảng cách giữa các nhà sản xuất, kho (Bảng E.2) lấy đúng dòng theo bậc, cấp S (trước đây luôn ghi 9 m); ghi rõ 9 m giảm còn 6 m khi có chữa cháy tự động toàn nhà (CT3).",
   "Sửa lỗi tra công trình: khoảng cách PCCC tới nhà lân cận (Bảng E.1) lấy đúng dòng theo bậc, cấp S tối thiểu của nhà (trước đây luôn ghi 6 m / 10 m của bậc I – III, S0) và ghi đủ khoảng cách tới từng loại nhà lân cận.",
   "Sửa lỗi tra công trình: Bảng G.2a lấy đúng dòng bậc IV, V (trước đây luôn ghi giá trị bậc I – III, lớn hơn cho phép); Bảng G.1 ghi đủ dòng theo cấp S (bậc II – S1, bậc IV – S1, S2) và bậc V đúng 20 / 10 m.",
   "Sổ tay: mục 3.4 và bước 8 trình tự tính thoát nạn nhà sản xuất ghi rõ lối ra ≥ 1,2 m khi gian, hành lang > 50 người (3.2.9). Công cụ nhà sản xuất: câu chữ gọn hơn (số chẵn không ghi ,0; gian 1 lối ra không dẫn 3.2.8; khoảng cách khi G.3 không hạn chế).",
@@ -1167,9 +1168,10 @@ function ctEvaluate(v) {
   /* Bảng E.1: chọn dòng "nhà thứ nhất" theo bậc, cấp S tối thiểu của nhà này */
   const bE = minBac === "Không quy định" ? "V" : (minBac || "I"), sW = /S3|S2|—|S1–S3|S0–S3/.test(minS) || bE === "V" ? "S23" : /S1/.test(minS) ? "S1" : "S0";
   const eRow = bE === "V" || sW === "S23" ? 3 : bE === "IV" ? 2 : sW === "S1" ? 1 : 0;
+  const e2Row = bE === "I" || bE === "II" || ((bE === "III" || bE === "IV") && sW === "S0") ? 0 : bE === "III" && sW === "S1" ? 1 : 2;
   const eLab = ["bậc I – III, S0", "bậc II, III – S1", "bậc IV – S0, S1", "bậc IV, V – S2, S3"][eRow];
   const eVal = (isF5 ? [[10, 12, 12, 12], [12, 12, 12, 12], [12, 12, 12, 15], [15, 15, 15, 18]] : [[6, 8, 8, 10], [8, 10, 10, 12], [8, 10, 10, 12], [10, 12, 12, 15]])[eRow];
-  const e1 = `${isF5 ? "từ nhà sản xuất, kho" : "từ nhà này"} (${eLab}${minBac ? "" : ", tạm lấy khi chưa xác định bậc"}) tới nhà ở, công cộng bậc I – III, S0: **${eVal[0]} m**; bậc II, III – S1: ${eVal[1]} m; bậc IV – S0, S1: ${eVal[2]} m; bậc IV, V – S2, S3: ${eVal[3]} m${isF5 ? ". Giữa các nhà F5: Bảng E.2 (9 m với hạng A, B, C)" : ""}`;
+  const e1 = `${isF5 ? "từ nhà sản xuất, kho" : "từ nhà này"} (${eLab}${minBac ? "" : ", tạm lấy khi chưa xác định bậc"}) tới nhà ở, công cộng bậc I – III, S0: **${eVal[0]} m**; bậc II, III – S1: ${eVal[1]} m; bậc IV – S0, S1: ${eVal[2]} m; bậc IV, V – S2, S3: ${eVal[3]} m${isF5 ? `. Giữa các nhà sản xuất, kho (Bảng E.2), nhà này ${["bậc I, II; bậc III, IV – S0", "bậc III – S1", "bậc III – S2, S3; bậc IV – S1 – S3; bậc V"][e2Row]}: tới nhà bậc I, II hoặc III, IV – S0 **${["9 m (hạng D, E: không quy định)", "9 m", "12 m"][e2Row]}**; tới bậc III – S1 ${[9, 12, 15][e2Row]} m; tới bậc III – S2, S3, IV – S1 – S3, V ${[12, 15, 18][e2Row]} m${e2Row === 0 && sp ? " (có chữa cháy tự động toàn nhà: 9 m giảm còn 6 m, CT3)" : ""}` : ""}`;
   add(s4, `Khoảng cách PCCC tới nhà lân cận: ${e1}.` + (sp && !isF5 ? " Nhà bậc I, II, S0, mỗi nhà có chữa cháy tự động: giảm 50 %." : "") + " Hoặc xác định theo ranh giới (Bảng E.3, E.4" + (sp ? " — được nhân đôi diện tích lỗ mở" : "") + ").", "Bảng E.1, E.2, E.3", "");
   if (isF13) add(s4, "F1.3: vách giữa căn hộ ≥ EI 30 – K0; vách hành lang chung, giữa đơn nguyên ≥ EI 30; phần công cộng ngăn với phần ở bằng vách ngăn cháy loại 1 + sàn loại 3 (bậc I: sàn loại 2); lan can ban công từ tầng 3 không cháy.", "4.5 CHÚ THÍCH, 4.9", "");
   if (isF13 && h > 75) add(s4, "F1.3 trên 75 m: phần công năng khác ngăn bằng tường ngăn cháy đặc REI 150 + sàn ngăn cháy loại 1, lối ra riêng; cách nhiệt tường ngoài không cháy (Ch1, Ch2 phải bọc ≥ 50 mm).", "A.3.1.10, A.3.1.11", "warn");

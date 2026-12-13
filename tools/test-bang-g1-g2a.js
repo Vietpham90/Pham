@@ -29,5 +29,15 @@ const { chromium } = require('playwright');
     }))));
     return { nb: bad.length, bad: bad.slice(0, 4), seen: [...seen] }; });
   ok('Bảng E.1: chọn đúng dòng theo bậc, cấp S của nhà; số liệu khớp bảng (nhà ở/công cộng và nhà sản xuất)', e.nb === 0 && e.seen.length >= 3, e);
+  const e2 = await p.evaluate(() => { const bad = []; const seen = new Set(); const i = CT.findIndex(c => c.g.startsWith('F5'));
+    for (const h of [6, 9, 15, 24]) for (const n of [1, 2, 4]) for (const a of [1000, 3000, 8000, 20000]) for (const sp of [false, true]) {
+      const o = ctEvaluate(Object.assign({}, ctV, { i, h, n, a, sp, nb: 0, p: '', v: '', hang: 'C' })); const t = o.out.flatMap(s => s.items).find(x => /E\.1/.test(x.ref)).txt.replace(/\*\*/g, '');
+      const b = o.minBac || 'I'; const k = ['bậc I, II; bậc III, IV – S0', 'bậc III – S1', 'bậc III – S2, S3; bậc IV – S1 – S3; bậc V'].findIndex(l => t.includes('nhà này ' + l)); seen.add(b + '/' + k);
+      const nums = [...t.split('Bảng E.2')[1].matchAll(/(\d+) m/g)].map(m => +m[1]).slice(0, 3); const want = [[9, 9, 12], [9, 12, 15], [12, 15, 18]][k];
+      if (k < 0 || JSON.stringify(nums) !== JSON.stringify(want)) bad.push([h, n, a, b, k, nums]);
+      if ((b === 'IV' || b === 'V') && k === 0 && !/S0\b/.test(t.split('(')[1] || '')) bad.push(['bậc IV, V lấy dòng 9 m', h, n, a, b]);
+      if (sp && k === 0 && !/giảm còn 6 m/.test(t)) bad.push(['thiếu CT3', h, n, a]); }
+    return { nb: bad.length, bad: bad.slice(0, 4), seen: [...seen] }; });
+  ok('Bảng E.2 (giữa các nhà sản xuất): đúng dòng theo bậc, cấp S; có sprinkler ghi giảm 9 → 6 m', e2.nb === 0 && e2.seen.length >= 2, e2);
   ok('Không lỗi JS', errs.length === 0, errs);
   console.log(res.join('\n')); console.log(`${res.filter(x => x.startsWith('ĐẠT')).length}/${res.length}`); await b.close(); })();

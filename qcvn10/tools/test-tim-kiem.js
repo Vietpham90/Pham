@@ -26,6 +26,8 @@ const C = [
   ["hut khoi", null, null, null, true],
   ["chung cư 0 tầng", null, "chung-cu", null, true],
   ["chung cư 20 tầng 60,5m", /20 tầng · 60,5 m/, "chung-cu", null, true],
+  ["nhà thi đấu 1 tầng gian cao 15m 4000m2", /gian cao 15 m · 1 tầng · 4\.000 m²/, "the-thao", null, true],
+  ["khách sạn 14 tầng cao 46m", /14 tầng · 46 m/, "khach-san", null, true],
   ["xyzw", null, null, null, false]
 ];
 (async () => {

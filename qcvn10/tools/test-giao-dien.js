@@ -167,7 +167,7 @@ const { chromium } = require("playwright");
     const bad = [];
     for (const h of ["home", "cong-trinh", "nhieu-khoi", "gian-phong", "tinh-nuoc", "h7"]) {
       if (h === "home") renderHome(); else if (h === "cong-trinh") { Object.assign(ctV, DEF, { id: "chung-cu", n: 20, h: 65, a: 30000, vol: 100000, nb: 2, bas: true, pcar: 200, parea: 6000 }); renderCT(); } else if (h === "nhieu-khoi") renderMK(); else if (h === "gian-phong") renderGP(); else if (h === "tinh-nuoc") renderWater(); else renderH7();
-      document.querySelectorAll("button").forEach(b => { if (!(b.getAttribute("aria-label") || b.innerText || b.title || "").trim() && b.offsetParent) bad.push(h + ": nút không tên " + b.outerHTML.slice(0, 60)); });
+      document.querySelectorAll("button").forEach(b => { if (!(b.getAttribute("aria-label") || b.innerText || b.textContent || b.title || "").trim() && b.offsetParent) bad.push(h + ": nút không tên " + b.outerHTML.slice(0, 60)); });
       document.querySelectorAll("#view input, #view select").forEach(i => { if (!(i.closest("label") || i.getAttribute("aria-label") || (i.id && document.querySelector(`label[for="${i.id}"]`)))) bad.push(h + ": ô nhập không nhãn " + (i.id || i.outerHTML.slice(0, 50))); });
       document.querySelectorAll("svg[role=img]").forEach(s => { if (!s.getAttribute("aria-label")) bad.push(h + ": hình không mô tả"); });
     }
@@ -196,6 +196,38 @@ const { chromium } = require("playwright");
     check(await q.evaluate(() => document.documentElement.dataset.mau) === "may", `${scheme}: nhớ lựa chọn màu nền`);
     await q.click('.mau button[data-mau="be"]'); await q.waitForTimeout(50);
     if (shots) { await q.goto(file + "#cong-trinh"); await q.waitForTimeout(100); await q.screenshot({ path: `${shots}/ct-${scheme}.png` }); }
+    await c.close();
+  }
+  // 9. Dự án của tôi, chiều cao gian, phiếu tra cứu
+  {
+    const c = await b.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true }); const q = await c.newPage(); q.on("pageerror", e => errs.push("pageerror " + e));
+    q.on("dialog", d => d.accept());
+    await q.goto(file + "#cong-trinh"); await q.waitForTimeout(100);
+    await q.selectOption("#ct-id", "the-thao"); await q.waitForTimeout(50);
+    await q.fill("#ct-n", "1"); await q.fill("#ct-h", "15"); await q.fill("#ct-a", "4000"); await q.fill("#ct-vol", "60000"); await q.waitForTimeout(80);
+    await q.fill("#ct-hGian", "15"); await q.waitForTimeout(120);
+    const res = await q.textContent("#ctres");
+    check(/tia[^.]*15 m/i.test(res) && /3,2 L\/s/.test(res), "gian cao 15 m → tia ≥ 15 m, 3,2 L/s theo H.7");
+    await q.evaluate(() => { const d = document.querySelector(".pj-box"); if (d) d.open = true; });
+    await q.fill("#ct-ten", "Nhà thi đấu Đông Hà"); await q.click("#pj-save"); await q.waitForTimeout(80);
+    check((await q.textContent(".pj-list")).includes("Nhà thi đấu Đông Hà"), "lưu dự án có tên");
+    await q.click("#pj-blank"); await q.waitForTimeout(80);
+    check(await q.inputValue("#ct-ten") === "", "dự án mới xóa tên");
+    await q.evaluate(() => { const d = document.querySelector(".pj-box"); if (d) d.open = true; });
+    await q.click("[data-pj-open]"); await q.waitForTimeout(80);
+    check(await q.inputValue("#ct-ten") === "Nhà thi đấu Đông Hà" && await q.inputValue("#ct-hGian") === "15", "mở lại dự án khôi phục tên và chiều cao gian");
+    await q.reload(); await q.waitForTimeout(100);
+    check((await q.$$("[data-pj-open]")).length === 1, "dự án còn sau khi tải lại");
+    const [dl] = await Promise.all([q.waitForEvent("download"), q.click("#ctdl")]);
+    const f = await dl.path(); const h = require("fs").readFileSync(f, "utf8");
+    check(/^phieu-pccc-nha-thi-dau-dong-ha-\d{8}\.html$/.test(dl.suggestedFilename()), "tên tệp phiếu: " + dl.suggestedFilename());
+    check(h.includes("PHIẾU TRA CỨU") && h.includes("Nhà thi đấu Đông Hà") && h.includes("<svg") && /Chiều cao gian[^<]*<\/th><td>15 m/.test(h), "phiếu HTML có tên dự án, thông số, mặt cắt");
+    check(!/<button/.test(h.split("<body")[1]), "phiếu không chứa nút bấm");
+    await q.evaluate(() => { window.print = () => { window.__printed = document.body.classList.contains("printing") && document.querySelector("#print-sheet .rp-sheet") !== null; }; });
+    await q.click("#ctprint"); await q.waitForTimeout(150);
+    check(await q.evaluate(() => window.__printed === true), "In / Lưu PDF dựng phiếu trước khi in");
+    await q.emulateMedia({ media: "print" });
+    check(await q.evaluate(() => getComputedStyle(document.querySelector("header.top")).display === "none"), "khi in ẩn giao diện ứng dụng");
     await c.close();
   }
   errs.forEach(e => console.log("✗", e));

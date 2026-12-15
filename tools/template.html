@@ -612,7 +612,8 @@ function setHeader(title) {
 }
 const starSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 
-const APP_VER = { so: "1.50", ngay: "14/12/2026", moi: [
+const APP_VER = { so: "1.51", ngay: "15/12/2026", moi: [
+  "App iPhone: nút Tải Excel mở bảng chia sẻ (lưu vào Tệp, gửi qua Zalo, email…), nút In mở hộp thoại in / lưu PDF của iOS (trước đây hai nút không hoạt động trong app). Sơ đồ hành lang bên chỉ gắn với mục liên quan, không gắn nhầm vào điều 3.2.1 về lối ra.",
   "Thêm 3 sơ đồ: phân khoang cháy bằng tường ngăn cháy, hành lang bên thông gió một phía, tầng hầm có gian hạng C1 – C3 (tổng 23 sơ đồ).",
   "Chương mới 10 — Ví dụ tính mẫu: chung cư 40 m, nhà hỗn hợp 60 m, hội trường, nhà xưởng 2 tầng; mỗi bài có nút nạp số liệu vào công cụ.",
   "Thoát nạn nhà sản xuất: tải bảng tính Excel (.xlsx, 3 trang tính), sao chép bảng dán vào Excel, in / lưu PDF có tên công trình, người lập, ngày lập; kiểm tra lối ra qua gian liền kề (≤ 50 %, cấm với hạng A, B); tự tính mật độ dòng người từ diện tích lối đi; tính người từ gian khác thoát qua; chọn loại buồng thang theo hạng và chiều cao (3.4.11 – 3.4.13).",
@@ -693,6 +694,7 @@ function dgStrip(b) {
   if (!b._dg) {
     const ids = new Set();
     (b.title.replace(/^\d+(\.\d+)*\s+/, "") + " " + b.raw).replace(/Bảng\s+[A-Z]?\.?\d+(?:\.\d+)*|(?<![\p{L}\d])[A-H]\.\d+(?:\.\d+)*|(?<![\p{L}\d,.])\d+\.\d+(?:\.\d+)*/gu, m => { const q = m.replace(/\s+/g, " "); DIAG_FOR.forEach(([re, id]) => { if (re.test(q)) ids.add(id); }); return m; });
+    if (b.text.includes("hanh lang ben")) ids.add("hanh-lang-ben");
     b._dg = [...ids].filter(id => DIAGS[id]).slice(0, 5);
   }
   if (b._sx === undefined) b._sx = /bang g\.[3478]\b/.test(b.text);
@@ -1429,7 +1431,7 @@ function resolveRef(q) {
 function refHTML(ref) {
   return refTokens(ref).map(r => `<button class="ref" data-ref="${esc(r.q)}" title="Tìm ${esc(r.q)} trong sổ tay">${esc(r.label)}</button>`).join("");
 }
-const DIAG_FOR = [[/^1\.4\.6[02]/, "tang-ham"], [/^3\.2\.1[23]/, "khan-cap"], [/^3\.3\.5|^3\.2\.10/, "hanh-lang"], [/^6\.13|^A\.2\.12/, "thang-may-cc"], [/^6\.(6|7|10|11)\b/, "loi-ra-mai"], [/^6\.[45]\b|^6\.2\.5/, "duong-tranh"], [/^A\.3\.2/, "lanh-nan"], [/^1\.4\.9/, "chieu-cao"], [/^3\.4\.1[1-3]|^2\.4\.3|^3\.4\.9/, "buong-thang"], [/^3\.4\.10/, "vung-dem"], [/^4\.33/, "dai-ngan-chay"], [/^3\.2\.8/, "loi-ra"], [/^Bảng G\.[12]|^3\.3\.2|^A\.2\.19/, "khoang-cach"], [/^4\.32|^4\.17/, "tuong-ngan-chay"], [/^6\.2|^6\.3|Bảng 1[456]/, "bai-do"], [/^Bảng E\.[12]\b|^4\.1$/, "khoang-cach-nha"], [/^3\.4\.[13]\b/, "thang-bo"], [/^3\.2\.(9|10|11|14)\b/, "cua-thoat-nan"], [/^1\.4\.3\b|^Bảng 3\b|^4\.2[38]\b/, "khoang-dem"], [/^3\.4\.(2|11)\b/, "thang-loai-3"], [/^3\.2\.4\b|^4\.17\b|^4\.18\b/, "phan-khoang"], [/^1\.4\.24\b|^3\.2\.1\b/, "hanh-lang-ben"], [/^A\.1\.3\.5\b/, "ham-c"]];
+const DIAG_FOR = [[/^1\.4\.6[02]/, "tang-ham"], [/^3\.2\.1[23]/, "khan-cap"], [/^3\.3\.5|^3\.2\.10/, "hanh-lang"], [/^6\.13|^A\.2\.12/, "thang-may-cc"], [/^6\.(6|7|10|11)\b/, "loi-ra-mai"], [/^6\.[45]\b|^6\.2\.5/, "duong-tranh"], [/^A\.3\.2/, "lanh-nan"], [/^1\.4\.9/, "chieu-cao"], [/^3\.4\.1[1-3]|^2\.4\.3|^3\.4\.9/, "buong-thang"], [/^3\.4\.10/, "vung-dem"], [/^4\.33/, "dai-ngan-chay"], [/^3\.2\.8/, "loi-ra"], [/^Bảng G\.[12]|^3\.3\.2|^A\.2\.19/, "khoang-cach"], [/^4\.32|^4\.17/, "tuong-ngan-chay"], [/^6\.2|^6\.3|Bảng 1[456]/, "bai-do"], [/^Bảng E\.[12]\b|^4\.1$/, "khoang-cach-nha"], [/^3\.4\.[13]\b/, "thang-bo"], [/^3\.2\.(9|10|11|14)\b/, "cua-thoat-nan"], [/^1\.4\.3\b|^Bảng 3\b|^4\.2[38]\b/, "khoang-dem"], [/^3\.4\.(2|11)\b/, "thang-loai-3"], [/^3\.2\.4\b|^4\.17\b|^4\.18\b/, "phan-khoang"], [/^1\.4\.24\b/, "hanh-lang-ben"], [/^A\.1\.3\.5\b/, "ham-c"]];
 function diagLink(ref) {
   const ids = new Set();
   refTokens(ref).forEach(r => DIAG_FOR.forEach(([re, id]) => { if (re.test(r.q)) ids.add(id); }));
@@ -2120,8 +2122,20 @@ function sxXlsx() {
 }
 function sxMsg(t, bad) { const m = document.getElementById("sxmsg"); if (m) { m.textContent = t; m.className = "note sx-msg" + (bad ? " bad" : ""); } }
 async function sxDownloads() { try { if (window.claude && typeof window.claude.use === "function") return await window.claude.use("downloads"); } catch (e) { } return null; }
+/* App iOS (WKWebView): khung web không tự tải tệp, không mở hộp thoại in — chuyển sang mã gốc */
+const nativeBridge = () => { try { return window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.pccc || null; } catch (e) { return null; } };
+function blobB64(blob) { return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = no; r.readAsDataURL(blob); }); }
+function sxPrint() {
+  const nb = nativeBridge();
+  if (!nb) { window.print(); return; }
+  window.dispatchEvent(new Event("beforeprint"));
+  try { nb.postMessage({ type: "print", name: sxV.prj || "Bảng tính thoát nạn" }); sxMsg("Đã mở hộp thoại in — chọn máy in hoặc lưu PDF."); } catch (e) { sxMsg("Không mở được hộp thoại in.", true); }
+  setTimeout(() => window.dispatchEvent(new Event("afterprint")), 4000);
+}
 async function sxSaveXlsx() {
   const blob = sxXlsx(), name = sxFileName("xlsx");
+  const nb = nativeBridge();
+  if (nb) { try { nb.postMessage({ type: "save", name, b64: await blobB64(blob) }); sxMsg("Đã mở bảng chia sẻ — chọn “Lưu vào Tệp” hoặc gửi qua ứng dụng khác."); } catch (e) { sxMsg("Không lưu được tệp — dùng “Sao chép bảng” rồi dán vào Excel.", true); } return; }
   const dl = await sxDownloads();
   if (dl) { try { await dl.save({ filename: name, data: blob }); sxMsg("Đã gửi tệp Excel để lưu."); } catch (e) { if (e && e.code === "declined") sxMsg(""); else if (e && e.code === "rate_limited") sxMsg("Đang có hộp thoại lưu tệp khác — thử lại sau giây lát.", true); else sxMsg("Không lưu được tệp ở đây — dùng “Sao chép bảng” rồi dán vào Excel.", true); } return; }
   try { const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); sxMsg("Đã tải tệp " + name + "."); }
@@ -2421,7 +2435,7 @@ document.addEventListener("click", e => {
   if (e.target.id === "sxadd") { sxSync(false); const last = sxV.rooms[sxV.rooms.length - 1] || {}; sxV.rooms.push({ t: "Gian " + (sxV.rooms.length + 1), f: last.f || 1, h: "C2", a: 500, ch: 4.5, p: 20, den: 1, ex: "mid" }); store.set("pccc-sx", sxV); renderSX(); return; }
   if (e.target.id === "sxxlsx") { sxSaveXlsx(); return; }
   if (e.target.id === "sxcopy") { sxCopy(); return; }
-  if (e.target.id === "sxprint") { window.print(); return; }
+  if (e.target.id === "sxprint") { sxPrint(); return; }
   if (e.target.id === "sxreset") { sxV = JSON.parse(JSON.stringify(SX_DEF)); store.set("pccc-sx", sxV); renderSX(); return; }
   const sd = e.target.closest("[data-sxdel]"); if (sd) { sxSync(false); sxV.rooms.splice(+sd.dataset.sxdel, 1); store.set("pccc-sx", sxV); renderSX(); return; }
   if (e.target.id === "mxadd") { mxSync(false); mxV.parts.push({ i: 25, from: 1, to: 1, a: 1000, p: "" }); store.set("pccc-mx", mxV); renderMX(); return; }

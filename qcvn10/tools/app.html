@@ -199,7 +199,7 @@ function buildRe(t) {
 }
 /* ---------- Tìm kiếm: tách thông số quy mô, sửa lỗi gõ, khớp theo từ, xếp hạng ---------- */
 function parseParams(q) {
-  let s = " " + norm(q).replace(/[,;]+(?=\s)/g, " ") + " "; const p = {};
+  let s = (" " + norm(q).replace(/[,;]+(?=\s)/g, " ") + " ").replace(/ ga ra /g, " gara "); const p = {};
   const take = (re, f) => { s = s.replace(re, (...m) => { f(m); return " "; }); };
   take(/\s(\d+)\s*(?:tang ham|ham)(?=\s)/g, m => { p.nb = Math.min(5, +m[1]); });
   take(/\shanh lang(?: dai)?\s+([\d.,]+)\s*m?(?=\s)/g, m => { p.hlLen = parseNum(m[1]); });
@@ -210,7 +210,10 @@ function parseParams(q) {
   take(/\s([\d.,]+)\s*(?:m3|m³)(?=\s)/g, m => { p.vol = parseNum(m[1]); });
   take(/\s(\d+)\s*(?:tang|t)(?=\s)/g, m => { p.n = +m[1]; });
   take(/\s([\d.,]+)\s*m(?=\s)/g, m => { p.h = parseNum(m[1]); });
-  take(/\s(\d+)\s*(?:xe|cho do|cho)(?=\s)/g, m => { p.xe = +m[1]; });
+  take(/\s(\d+)\s*(?:cho ngoi|ghe)(?=\s)/g, m => { p.seats = +m[1]; });
+  take(/\s(\d+)\s*(?:xe|cho do)(?=\s)/g, m => { p.xe = +m[1]; });
+  take(/\s(\d+)\s*cho(?=\s)/g, m => { p.cho0 = +m[1]; });   // "chỗ": chỗ ngồi hay chỗ đỗ — xét theo loại nhà
+  take(/\s(\d+)\s*(?:chau|tre)(?=\s)/g, m => { p.kids = +m[1]; });
   take(/\s(\d+)\s*nguoi(?=\s)/g, m => { p.ppl = +m[1]; });
   take(/\shang\s+(c1|c2|c3|c4|a|b|c|d|e)(?=\s)/g, m => { p.hang = m[1] === "c" ? "C2" : m[1].toUpperCase(); if (m[1] === "c") p.hangC = 1; });
   take(/\sbac\s+(iv|v|i{1,3}|[1-5])(?=\s)/g, m => { const r = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V" }; p.bac = r[m[1]] || m[1].toUpperCase(); });
@@ -257,17 +260,20 @@ function findTypesLoose(terms, n) {
   for (const a of ANCH) if (q.includes(" " + a + " ")) { const x = findTypes(a.split(" "), n); if (x.length) return x; }
   return [];
 }
-const PRE_LBL = { hGian: v => "gian cao " + fmtN(v) + " m", hlLen: v => "hành lang " + fmtN(v) + " m", n: v => v + " tầng", dt1: v => fmtN(v) + " m²/tầng", h: v => fmtN(v) + " m", a: v => fmtN(v) + " m²", vol: v => fmtN(v) + " m³", nb: v => v + " hầm", xe: v => v + " xe", ppl: v => v + " người", hang: v => "hạng " + v, bac: v => "bậc " + v };
+// "N chỗ" → chỗ ngồi với nhà có ô chỗ ngồi, còn lại là chỗ đỗ xe
+function resolveCho(p, t) { if (p.cho0 === undefined) return p; if (t && (t.need || []).includes("seats") && p.seats === undefined) p.seats = p.cho0; else if (p.xe === undefined) p.xe = p.cho0; delete p.cho0; return p; }
+const PRE_LBL = { seats: v => fmtN(v) + " chỗ ngồi", kids: v => fmtN(v) + " cháu", hGian: v => "gian cao " + fmtN(v) + " m", hlLen: v => "hành lang " + fmtN(v) + " m", n: v => v + " tầng", dt1: v => fmtN(v) + " m²/tầng", h: v => fmtN(v) + " m", a: v => fmtN(v) + " m²", vol: v => fmtN(v) + " m³", nb: v => v + " hầm", xe: v => v + " xe", ppl: v => v + " người", hang: v => "hạng " + v, bac: v => "bậc " + v };
 function preHTML(t, p) {
+  resolveCho(p, t);
   const ks = Object.keys(PRE_LBL).filter(k => p[k] !== undefined); if (!t || !ks.length) return "";
   const lbl = ks.map(k => PRE_LBL[k](p[k])).join(" · ") + (p.hangC ? " (hạng C tạm lấy C2 — chọn lại nếu khác)" : "");
   return `<button class="precard" type="button" data-pre='${esc(JSON.stringify(Object.assign({ id: t.id }, p)))}'><small>Tra ngay với thông số đã gõ</small><b>${esc(t.n)}</b><span>${esc(lbl)}</span><i>Xem hệ thống phải trang bị →</i></button>`;
 }
 function applyPre(p) {
-  const t = TI[p.id]; if (!t) return;
-  Object.assign(ctV, { id: p.id, n: 1, h: 0, a: 0, vol: 0, nb: 0, dt1: 0, bas: false, cho: 0, pcar: 0, parea: 0, pmoto: 0, ppl: 0 });
-  ctV.hlLen = 0; ctV.hGian = 0;
-  ["n", "h", "a", "vol", "nb", "ppl", "hang", "bac", "hlLen", "dt1", "hGian"].forEach(k => { if (p[k] !== undefined) ctV[k] = p[k]; });
+  const t = TI[p.id]; if (!t) return; resolveCho(p, t);
+  Object.assign(ctV, { id: p.id, n: 1, h: 0, a: 0, vol: 0, nb: 0, dt1: 0, bas: false, cho: 0, pcar: 0, parea: 0, pmoto: 0, ppl: 0, kids: 0, seats: 0 });
+  ctV.hlLen = 0; ctV.hGian = 0; delete ctV.pid; ctV.ten = "";
+  ["n", "h", "a", "vol", "nb", "ppl", "hang", "bac", "hlLen", "dt1", "hGian", "kids", "seats"].forEach(k => { if (p[k] !== undefined) ctV[k] = p[k]; });
   if (p.nb && p.n === undefined && ["de-xe", "gara-ck"].includes(p.id)) { ctV.n = 1; ctV.bas = true; if (p.dt1 === undefined && p.a) ctV.dt1 = Math.round(p.a / p.nb); }
   if (p.nb) ctV.bas = ["de-xe"].includes(p.id) ? ctV.bas : (t.need || []).includes("bas") ? true : ctV.bas;
   if (p.xe !== undefined) { if (["de-xe", "gara-ck"].includes(p.id)) ctV.cho = p.xe; else ctV.pcar = p.xe; }
@@ -611,7 +617,7 @@ function h7Select(qReq, T) {
   };
   let r = tryDn(qReq > 4 ? "65" : "50");
   if (r && r.dn === "50" && r.best.q > 4) { const r65 = tryDn("65"); if (r65) { r = r65; r.up65 = true; } }
-  if (!r && qReq <= 4) { r = tryDn("65"); if (r) r.up65 = true; }
+  if (!r && qReq <= 4) { r = tryDn("65"); if (r) { r.up65 = true; r.noRow50 = true; } }
   return r;
 }
 function h7Design(j, mj) { const r = h7Select(j.q, mj); return r ? r.best.q : j.q; }
@@ -623,7 +629,7 @@ function h7Lines(v, j, mj) {
     return [ "val", `${lead}**${lead ? "lưu" : "Lưu"} lượng, áp suất mỗi tia theo Bảng H.7** (DN ${r.dn}; yêu cầu mỗi tia ≥ ${fmtN(j.q)} L/s và tia đặc ≥ ${T} m; vòi 20 m): ` +
       r.opts.map(o => `lăng ${o.tip} mm → tia ${o.T} m, ${fmtN(o.q)} L/s, ${mpa(o.p)} MPa`).join("; ") + (r.miss.length ? `; lăng ${r.miss.join(", ")} mm: không đạt trong bảng` : "") +
       `. Chọn **lăng ${b.tip} mm**: lưu lượng thiết kế lấy **${fmtN(b.q)} L/s/tia**, áp suất họng **${mpa(b.p)} MPa** (tia đặc ${b.T} m); tổng ${j.n} × ${fmtN(b.q)}${j.add ? ` + ${fmtN(j.add)}` : ""} = **${fmtN(tot)} L/s**` +
-      (r.up65 ? ". Lưu lượng mỗi tia > 4 L/s → họng **DN 65**" : ""), "Bảng H.7; H.2.7" ];
+      (r.noRow50 ? `. Bảng H.7 không có dòng DN 50 cho tia đặc ≥ ${T} m → họng **DN 65**` : r.up65 ? ". Lưu lượng mỗi tia > 4 L/s → họng **DN 65**" : ""), "Bảng H.7; H.2.7" ];
   };
   out.push(one(mj, ""));
   if (v.n === 1 && v.h > mj && !(+v.hGian > 0)) { const T = Math.ceil(v.h); out.push(one(T, `Nhà 1 tầng: nếu gian cao **${fmtN(v.h)} m** tới điểm cao nhất của xà, trần thì tia đặc ≥ **${T} m** → `)); }
@@ -1028,7 +1034,7 @@ let projs = store.get("q10-projects", []); if (!Array.isArray(projs)) projs = []
 const fmtDate = ts => { try { return new Date(ts).toLocaleDateString("vi-VN"); } catch (e) { return ""; } };
 function projHTML() {
   const cur = ctV.pid && projs.find(x => x.id === ctV.pid);
-  return `<details class="pj-box"${projs.length && !cur ? "" : ""}${ctAdvPj ? " open" : ""}><summary><b>Dự án của tôi</b><em>${projs.length ? projs.length + " dự án" + (cur ? " · đang mở: " + esc(cur.ten) : "") : "chưa lưu dự án nào"}</em></summary>
+  return `<details class="pj-box"${ctAdvPj ? " open" : ""}><summary><b>Dự án của tôi</b><em>${projs.length ? projs.length + " dự án" + (cur ? " · đang mở: " + esc(cur.ten) : "") : "chưa lưu dự án nào"}</em></summary>
   <div class="pj-cur"><label class="fld wide"><span>Tên dự án / công trình</span><input id="ct-ten" type="text" autocomplete="off" maxlength="120" value="${esc(ctV.ten || "")}" placeholder="VD: Chung cư ABC – Tòa A"></label>
   <div class="row-btns"><button class="btn1" type="button" id="pj-save">${cur ? "Lưu thay đổi" : "Lưu dự án"}</button>${cur ? `<button class="btn2" type="button" id="pj-new">Lưu thành bản mới</button>` : ""}<button class="btn2" type="button" id="pj-blank">Dự án mới</button></div><p class="note" id="pjmsg" role="status"></p></div>
   ${projs.length ? `<ul class="pj-list">${projs.slice().sort((a, b) => b.ts - a.ts).map(x => `<li${x.id === ctV.pid ? ' class="cur"' : ""}><button type="button" class="pj-open" data-pj-open="${x.id}"><b>${esc(x.ten || "(chưa đặt tên)")}</b><small>${esc((TI[x.v.id] || {}).n || "")} · ${x.v.n} tầng${x.v.h ? " · " + fmtN(x.v.h) + " m" : ""} · lưu ${fmtDate(x.ts)}</small></button><button type="button" class="pj-ic" data-pj-dup="${x.id}" aria-label="Nhân bản ${esc(x.ten)}" title="Nhân bản">⧉</button><button type="button" class="pj-ic" data-pj-del="${x.id}" aria-label="Xóa ${esc(x.ten)}" title="Xóa">×</button></li>`).join("")}</ul>` : ""}
@@ -1041,15 +1047,23 @@ function pjStore() { store.set("q10-projects", projs); }
 function pjSave(asNew) {
   const ten = (ctV.ten || "").trim() || ((TI[ctV.id] || {}).n || "Công trình") + " " + ctV.n + " tầng";
   const snap = JSON.parse(JSON.stringify(Object.assign({}, ctV, { pid: undefined })));
-  let x = !asNew && ctV.pid && projs.find(p => p.id === ctV.pid);
+  const cur = ctV.pid && projs.find(p => p.id === ctV.pid);
+  let x = !asNew && cur;
   if (x) { x.ten = ten; x.v = snap; x.ts = Date.now(); }
-  else { x = { id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ten: asNew && ctV.pid ? ten + " (bản sao)" : ten, ts: Date.now(), v: snap }; projs.push(x); }
+  else { x = { id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ten: asNew && cur && ten === cur.ten ? ten + " (bản sao)" : ten, ts: Date.now(), v: snap }; projs.push(x); }
   ctV.pid = x.id; ctV.ten = x.ten; store.set("q10-ct", ctV); pjStore(); ctAdvPj = true; renderCT(); pjMsg("Đã lưu “" + x.ten + "”.");
 }
-function pjOpen(id) { const x = projs.find(p => p.id === id); if (!x) return; Object.assign(ctV, DEF, x.v, { pid: x.id, ten: x.ten }); store.set("q10-ct", ctV); ctQ = ""; renderCT(); window.scrollTo(0, 0); pjMsg("Đã mở “" + x.ten + "”."); }
+/* Thông số đang xem khác bản đã lưu của dự án đang mở → hỏi trước khi bỏ */
+function pjDirty() {
+  const cur = ctV.pid && projs.find(p => p.id === ctV.pid); if (!cur) return false;
+  const norm = o => { const c = JSON.parse(JSON.stringify(Object.assign({}, DEF, o))); delete c.pid; delete c.ten; return JSON.stringify(Object.keys(c).sort().map(k => [k, c[k]])); };
+  return norm(ctV) !== norm(cur.v) || (ctV.ten || "").trim() !== cur.ten;
+}
+const pjAsk = () => !pjDirty() || confirm("Dự án đang mở có thay đổi chưa lưu. Bỏ các thay đổi này?");
+function pjOpen(id) { const x = projs.find(p => p.id === id); if (!x) return; if (id !== ctV.pid && !pjAsk()) return; Object.assign(ctV, DEF, x.v, { pid: x.id, ten: x.ten }); store.set("q10-ct", ctV); ctQ = ""; renderCT(); window.scrollTo(0, 0); pjMsg("Đã mở “" + x.ten + "”."); }
 function pjDup(id) { const x = projs.find(p => p.id === id); if (!x) return; const y = { id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ten: x.ten + " (bản sao)", ts: Date.now(), v: JSON.parse(JSON.stringify(x.v)) }; projs.push(y); pjStore(); ctAdvPj = true; renderCT(); pjMsg("Đã nhân bản thành “" + y.ten + "”."); }
 function pjDel(id) { const x = projs.find(p => p.id === id); if (!x || !confirm("Xóa dự án “" + x.ten + "”?")) return; projs = projs.filter(p => p.id !== id); if (ctV.pid === id) delete ctV.pid; pjStore(); store.set("q10-ct", ctV); ctAdvPj = true; renderCT(); pjMsg("Đã xóa."); }
-function pjBlank() { Object.assign(ctV, DEF, { id: ctV.id, ten: "", pid: undefined }); delete ctV.pid; store.set("q10-ct", ctV); ctQ = ""; renderCT(); pjMsg("Dự án mới — nhập thông số rồi bấm Lưu dự án."); }
+function pjBlank() { if (!pjAsk()) return; Object.assign(ctV, DEF, { id: ctV.id, ten: "", pid: undefined }); delete ctV.pid; store.set("q10-ct", ctV); ctQ = ""; renderCT(); pjMsg("Dự án mới — nhập thông số rồi bấm Lưu dự án."); }
 function renderCT() {
   setHeader("Tra theo công trình"); setNav("cong-trinh");
   const t = TI[ctV.id], need = t.need || [];
@@ -1306,13 +1320,13 @@ function ctText() {
 function ctInputs() {
   const rows = [], ticks = [], seen = new Set();
   view.querySelectorAll("[data-k]").forEach(el => {
-    if (el.closest(".pj-box") || el.closest("#ctres")) return;
+    if (el.dataset.k === "id" || el.closest(".pj-box") || el.closest("#ctres")) return;
     const lab = el.closest("label"); if (!lab) return;
     if (el.type === "checkbox") { if (el.checked) ticks.push(lab.textContent.trim()); return; }
     const name = (lab.querySelector("span") || lab).textContent.trim();
     let val;
     if (el.tagName === "SELECT") { const o = el.options[el.selectedIndex]; if (!o) return; val = o.textContent.trim(); }
-    else { val = el.value.trim(); if (!val || parseNum(val) === 0) return; const u = lab.querySelector(".inp i"); if (u && u.textContent) val += " " + u.textContent; }
+    else { val = el.value.trim(); const nv = parseNum(val); if (!val || nv === 0) return; if (typeof nv === "number" && !Number.isNaN(nv)) val = fmtN(nv); const u = lab.querySelector(".inp i"); if (u && u.textContent) val += " " + u.textContent; }
     const k = name + "|" + val; if (seen.has(k)) return; seen.add(k); rows.push([name, val]);
   });
   return { rows, ticks: [...new Set(ticks)] };

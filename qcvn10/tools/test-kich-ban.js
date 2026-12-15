@@ -3,6 +3,9 @@
 const { chromium } = require("playwright");
 // [tên, loại, tham số, [[mẫu, "req" | "no" | "val" | "có" | "không có"]]]
 const C = [
+  ["Nhà thi đấu gian cao 15 m → tia 16 m: lăng 13 mm 3,2 L/s, dự trữ 23 m³", "the-thao", { n: 1, h: 15, a: 4000, vol: 60000, nb: 0, hGian: 15 }, [[/Tia nước đặc tối thiểu 15 m\*\* — theo chiều cao gian lớn nhất 15 m|tia đặc ≥ 15 m.*Chọn \*\*lăng 13 mm\*\*: lưu lượng thiết kế lấy \*\*3,2 L\/s/, "val"]]],
+  ["Xưởng gian cao 20 m → H.7 không có DN 50 tia 20 m → DN 65 (không ghi nhầm > 4 L/s)", "san-xuat", { n: 1, h: 20, a: 6000, vol: 120000, nb: 0, hang: "C2", hGian: 20 }, [[/Bảng H\.7 không có dòng DN 50 cho tia đặc ≥ 20 m → họng \*\*DN 65\*\*/, "val"], [/tia 20 m.*4 L\/s.*Lưu lượng mỗi tia > 4 L\/s/, "không có"]]],
+  ["Xưởng gian cao 22 m → vượt Bảng H.7, cần tính riêng", "san-xuat", { n: 1, h: 22, a: 6000, vol: 120000, nb: 0, hang: "C2", hGian: 22 }, [[/Bảng H\.7 không có dòng nào cho tia đặc ≥ 22 m/, "info"]]],
   ["TTTM 5 tầng có 2 hầm → sprinkler theo 15.2.2 (trên mặt đất ≥ 3 tầng)", "cho-tttm", { n: 5, h: 24, a: 40000, nb: 2, bas: true }, [[/^\*\*Hệ thống chữa cháy tự động\*\* — trên mặt đất ≥ 3 tầng.*15\.2\.2.*15\.1/, "req"]]],
   ["TTTM 2 tầng 3 000 m² có hầm → sprinkler do tầng hầm (15.1)", "cho-tttm", { n: 2, h: 9, a: 3000, nb: 1, bas: true }, [[/^\*\*Hệ thống chữa cháy tự động\*\* — tầng hầm, bán hầm: ≥ 200 m² \(15\.1\) — phần trên mặt đất 1 – 2 tầng/, "req"]]],
   ["TTTM 2 tầng 3 000 m² không hầm → không bắt buộc", "cho-tttm", { n: 2, h: 9, a: 3000, nb: 0 }, [[/^\*\*Hệ thống chữa cháy tự động\*\* — trên mặt đất 1 – 2 tầng: ≥ 3 500/, "no"]]],

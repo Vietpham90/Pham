@@ -1,0 +1,90 @@
+# Đóng gói ứng dụng desktop "Sổ tay PCCC" cho Windows, macOS, Linux và đăng lên Releases (thẻ desktop-latest).
+# Chạy khi so-tay-pccc.html hoặc thư mục desktop/ thay đổi, hoặc bấm "Run workflow" trong tab Actions.
+name: Ung dung desktop
+
+on:
+  push:
+    paths:
+      - "desktop/**"
+      - "so-tay-pccc.html"
+      - ".github/workflows/desktop.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: --win
+          - os: macos-latest
+            target: --mac
+          - os: ubuntu-latest
+            target: --linux
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+      - run: node scripts/sync.js
+      - name: Dong goi
+        run: npx electron-builder ${{ matrix.target }} --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: so-tay-pccc-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.dmg
+            desktop/dist/*.AppImage
+
+  release:
+    needs: build
+    # Chỉ đăng bản từ nhánh làm việc chính hoặc nhánh mặc định
+    if: github.ref_name == 'claude/loving-ramanujan-j119vx' || github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Dang len Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          ls -la out
+          cat > notes.md <<'NOTES'
+          Ứng dụng desktop **Sổ tay PCCC**: QCVN 06:2022/BXD + SĐ1:2023, QCVN 10:2025/BCA, TCVN 7568-14:2025. Chạy không cần mạng.
+
+          | Máy | Tải tệp |
+          | --- | --- |
+          | Windows (cài đặt, có biểu tượng ngoài màn hình desktop) | `SoTayPCCC-Setup-Windows.exe` |
+          | Windows (không cần cài, chạy thẳng) | `SoTayPCCC-Portable-Windows.exe` |
+          | macOS chip Apple (M1 trở lên) | `SoTayPCCC-macOS-arm64.dmg` |
+          | macOS chip Intel | `SoTayPCCC-macOS-x64.dmg` |
+          | Linux | `SoTayPCCC-Linux-x86_64.AppImage` |
+
+          **Windows:** nếu hiện "Windows đã bảo vệ máy tính của bạn", bấm **Thông tin thêm → Vẫn chạy** (ứng dụng chưa ký số).
+          **macOS:** kéo ứng dụng vào Applications; lần đầu bấm chuột phải vào ứng dụng → **Mở** → **Mở**.
+          NOTES
+          gh release delete desktop-latest --repo "$REPO" --yes --cleanup-tag || true
+          gh release create desktop-latest out/* --repo "$REPO" --target "$GITHUB_SHA" \
+            --title "Sổ tay PCCC – ứng dụng desktop" --notes-file notes.md --latest

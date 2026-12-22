@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
   await p.reload(); await p.waitForTimeout(500);
   await ctx.setOffline(true);
   await p.goto(U + '#so-do').catch(e => errs.push('goto ' + e.message)); await p.waitForTimeout(800);
-  ok('Mất mạng: mở lại vẫn chạy, trang Sơ đồ đủ 20 sơ đồ', await p.evaluate(() => document.querySelectorAll('.dgbox').length === 20));
+  ok('Mất mạng: mở lại vẫn chạy, trang Sơ đồ đủ 23 sơ đồ', await p.evaluate(() => document.querySelectorAll('.dgbox').length === 23));
   await p.goto(U + '#thoat-nan'); await p.waitForTimeout(400);
   ok('Mất mạng: sổ tay Thoát nạn có dải Sơ đồ', await p.evaluate(() => document.querySelectorAll('.dglinks').length > 3));
   await p.goto(U + '#cong-trinh'); await p.waitForTimeout(400);

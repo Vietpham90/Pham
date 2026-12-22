@@ -43,6 +43,9 @@ ADD = {
  'khoang-cach-nha': (sky(196), tree(350, 196, .8) + tree(12, 196, .7) + flame(75, 152, .8)),
  'thang-loai-3': (sky(220), tree(40, 220, 1.1) + tree(70, 220, .8)),
  'khoang-dem': ('', flame(52, 162, 1.0)),
+ 'phan-khoang': ('', flame(100, 196, .9)),
+ 'hanh-lang-ben': (sky(196), ''),
+ 'ham-c': ('', flame(70, 88, .8)),
 }
 for k, (pre, post) in ADD.items():
     if pre: D[k] = after_open(D[k], pre)
@@ -67,8 +70,8 @@ def cloud(x, y, s=1.0, d=0):
 def mtruck(y, dur, s=1.0, rev=False):
     path = "M420 0 H-80" if rev else "M-80 0 H420"
     return f'<g class="mtruck"><animateMotion dur="{dur}s" repeatCount="indefinite" path="{path}"/>{truck(0, y, s, -1 if rev else 1)}</g>'
-SKY = {'khoang-cach-nha': 196, 'thang-loai-3': 220, 'chieu-cao': 232, 'tang-ham': 140, 'loi-ra-mai': 232, 'lanh-nan': 250}
-CLOUDS = {'chieu-cao': [(20, 30, 1.0, 0), (250, 12, .8, 1)], 'tang-ham': [(260, 52, .8, 1)], 'loi-ra-mai': [(250, 48, .8, 0)], 'lanh-nan': [(20, 40, .9, 0), (270, 26, .8, 1)], 'khoang-cach-nha': [(150, 40, .9, 0), (300, 52, .7, 1)], 'thang-loai-3': [(20, 30, .9, 0), (230, 6, .7, 1)]}
+SKY = {'hanh-lang-ben': 196, 'khoang-cach-nha': 196, 'thang-loai-3': 220, 'chieu-cao': 232, 'tang-ham': 140, 'loi-ra-mai': 232, 'lanh-nan': 250}
+CLOUDS = {'chieu-cao': [(20, 30, 1.0, 0), (250, 12, .8, 1)], 'tang-ham': [(260, 52, .8, 1)], 'loi-ra-mai': [(250, 48, .8, 0)], 'lanh-nan': [(20, 40, .9, 0), (270, 26, .8, 1)], 'khoang-cach-nha': [(150, 40, .9, 0), (300, 52, .7, 1)], 'thang-loai-3': [(20, 30, .9, 0), (230, 6, .7, 1)], 'hanh-lang-ben': [(270, 8, .8, 0)]}
 for k in D:
     pre = ''
     if k in SKY: pre += ''.join(cloud(*c) for c in CLOUDS.get(k, [])) + f'<rect class="grass" x="0" y="{SKY[k]-3}" width="360" height="3"/>'
@@ -111,6 +114,8 @@ for k, add in WINS.items():
     D[k] = after_last(D[k], r'<rect class="w"[^>]*/>', add)
 # vùng nóng phía khoang cháy 1, tường ngăn cháy chặn lại
 D['tuong-ngan-chay'] = after_first(D['tuong-ngan-chay'], r'<rect class="w"[^>]*/>', '<rect class="heat" x="20" y="40" width="154" height="140"/>')
+D['phan-khoang'] = after_first(D['phan-khoang'], r'<rect class="w"[^>]*/>', '<rect class="heat" x="20" y="56" width="156" height="144"/>')
+D['phan-khoang'] = before_close(D['phan-khoang'], '<g class="safe"><circle cx="290" cy="112" r="9"/><path d="M285.5 112.5 l3 3 l6 -6.5"/></g>')
 D['tuong-ngan-chay'] = before_close(D['tuong-ngan-chay'], '<g class="safe"><circle cx="300" cy="140" r="9"/><path d="M295.5 140.5 l3 3 l6 -6.5"/></g>')
 # giọt nước rơi dưới đầu phun
 def drops(svg):

@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
         const w = Math.min(a.x + a.width, c.x + c.width) - Math.max(a.x, c.x), h = Math.min(a.y + a.height, c.y + c.height) - Math.max(a.y, c.y);
         if (w > 1.5 && h > 2) bad.push([id, T[i].t.slice(0, 25), T[j].t.slice(0, 25)]); } });
     return bad; });
-  ok('Không có chữ chồng lên chữ trong 20 sơ đồ', ov.length === 0, ov);
+  ok('Không có chữ chồng lên chữ trong 23 sơ đồ', ov.length === 0, ov);
   const pills = await p.evaluate(() => { const bad = []; document.querySelectorAll('.dgbox svg.dg').forEach(svg => { const id = svg.closest('.dgbox').id;
       const P = [...svg.querySelectorAll('rect.pill')].map(r => r.getBBox()); const T = [...svg.querySelectorAll('text:not(.dimt)')].filter(t => t.textContent.trim()).map(t => ({ t: t.textContent.trim(), b: t.getBBox() }));
       P.forEach(a => T.forEach(({ t, b: c }) => { const w = Math.min(a.x + a.width, c.x + c.width) - Math.max(a.x, c.x), h = Math.min(a.y + a.height, c.y + c.height) - Math.max(a.y, c.y); if (w > 2 && h > 2) bad.push([id, t.slice(0, 25)]); })); });
@@ -23,7 +23,7 @@ const { chromium } = require('playwright');
   ok('Mỗi sơ đồ có nhóm, tiêu đề, chú thích, số điều', cnt.nocat.length === 0 && cnt.nocap.length === 0, cnt);
   ok('Mọi nhãn kích thước có nền viên', cnt.pills === cnt.dimt, cnt);
   const order = await p.evaluate(() => ({ idx: [...document.querySelectorAll('[data-dgjump]')].map(x => x.dataset.dgjump), cards: [...document.querySelectorAll('.dgbox')].map(x => x.id.slice(3)), nos: [...document.querySelectorAll('.dg-no')].map(x => +x.textContent) }));
-  ok('Thứ tự thẻ trùng mục lục, đánh số 1…20 liền mạch', JSON.stringify(order.idx) === JSON.stringify(order.cards) && order.nos.every((n, i) => n === i + 1), order);
+  ok('Thứ tự thẻ trùng mục lục, đánh số liền mạch', JSON.stringify(order.idx) === JSON.stringify(order.cards) && order.nos.every((n, i) => n === i + 1), order);
   const ids = await p.evaluate(() => { const c = {}; document.querySelectorAll('[id]').forEach(e => c[e.id] = (c[e.id] || 0) + 1); return Object.entries(c).filter(([, n]) => n > 1); });
   ok('Không trùng id trong trang (mẫu nền, gradient)', ids.length === 0, ids);
   const brokenRef = await p.evaluate(() => { const have = new Set([...document.querySelectorAll('[id]')].map(e => e.id)); const bad = new Set();
@@ -39,7 +39,7 @@ const { chromium } = require('playwright');
     await p.keyboard.press('Escape'); await p.waitForTimeout(40);
     if (!(await p.evaluate(() => document.getElementById('dgov').hidden))) { await p.evaluate(() => closeDiag()); zoomBad.push([id, 'Esc không đóng']); }
   }
-  ok('Phóng to được cả 20 sơ đồ, nhãn có nền, Esc đóng lại', zoomBad.length === 0, zoomBad);
+  ok('Phóng to được cả 23 sơ đồ, nhãn có nền, Esc đóng lại', zoomBad.length === 0, zoomBad);
   // liên kết từ sổ tay tới sơ đồ mới
   const links = await p.evaluate(() => { const want = ['khoang-cach-nha', 'thang-bo', 'cua-thoat-nan', 'khoang-dem', 'thang-loai-3']; const found = {};
     ORDER.forEach(sid => { const tmp = document.createElement('div'); tmp.innerHTML = SECTIONS[sid].blocks.map(b => b.html || '').join(''); });

@@ -20,6 +20,7 @@ Tóm tắt mục 1.4 QCVN 06:2022/BXD (bản hợp nhất SĐ1:2023).
 | **Khoang cháy** | Phần nhà ngăn bởi tường ngăn cháy, sàn ngăn cháy hoặc mái ngăn cháy, bảo đảm cháy không lan ra ngoài trong suốt thời gian cháy | 1.4.29 |
 | **Khoang đệm** | Không gian chuyển tiếp giữa **hai cửa đi**, ngăn khói và khí xâm nhập | 1.4.30 |
 | **Khoang đệm ngăn cháy** | Khoang đệm bảo vệ lỗ mở trên bộ phận ngăn cháy, bao bởi sàn và vách ngăn cháy, có 2 lỗ mở kế tiếp (hoặc nhiều hơn khi được cấp không khí cưỡng bức) | 1.4.31 |
+| **Hành lang bên** | Hành lang có một phía thông gió với bên ngoài qua lỗ mở khi cháy; khoảng hở từ đỉnh tường chắn ở mép hành lang lên trên **≥ 1,2 m**. Lỗ mở ≥ **15 %** diện tích sàn hành lang (có ngăn cháy với gian liền kề) hoặc ≥ **50 %** (không ngăn cháy); mọi điểm cách mép lỗ mở **≤ 9 m** | 1.4.24 |
 | **Lối ra thoát nạn** | Lối hoặc cửa dẫn vào đường thoát nạn, ra ngoài trực tiếp, hoặc vào vùng an toàn, tầng/gian lánh nạn | 1.4.34 |
 | **Lối ra ngoài trực tiếp** ✱ | Cửa hoặc lối đi qua vùng an toàn trong nhà (cùng tầng) ra khu vực thoáng ngoài nhà | 1.4.35 |
 | **Lối ra thoát nạn độc lập** | Dẫn vào đường thoát nạn, **không qua** phần nhà có công năng khác | 1.4.36 |

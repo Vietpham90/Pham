@@ -1,0 +1,10 @@
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const ctx = await b.newContext({ acceptDownloads: true, viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto('file://' + process.argv[2] + '#san-xuat'); await p.waitForTimeout(300); await p.click('#sxreset');
+  await p.fill('#sxprj', 'Nhà xưởng <A> & kho — KCN Bình Dương'); await p.fill('#sxby', 'KS. Nguyễn Văn A'); await p.waitForTimeout(150);
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#sxxlsx')]);
+  const path = process.argv[3] + '/' + dl.suggestedFilename(); await dl.saveAs(path);
+  console.log('file', dl.suggestedFilename(), 'msg', await p.textContent('#sxmsg'));
+  await ctx.grantPermissions(['clipboard-read', 'clipboard-write']); await p.click('#sxcopy'); await p.waitForTimeout(200);
+  const clip = await p.evaluate(() => navigator.clipboard.readText()); console.log('clip lines', clip.split('\n').length, '|', clip.split('\n')[6].slice(0, 80));
+  console.log('msg2', await p.textContent('#sxmsg'), 'errs', errs); await b.close(); })();

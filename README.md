@@ -8,6 +8,7 @@ Sổ tay tra cứu các yêu cầu **kiến trúc – kết cấu** về an toà
 | `docs/` | Bản web cài được lên màn hình chính (PWA), chạy offline. Dùng cho GitHub Pages |
 | `ios/` | Dự án Xcode ứng dụng iOS — xem `ios/README.md` |
 | `so-tay-pccc-mobile.html` | Một tệp HTML duy nhất, mở trực tiếp bằng trình duyệt điện thoại |
+| `tcvn-7336/` | Sổ tay chữa cháy tự động TCVN 7336:2021 (xem mục cuối trang) |
 | `tools/` | Mẫu giao diện và script tạo các bản trên từ `noi-dung/` |
 
 ## Dùng trên iPhone không cần Mac (PWA)
@@ -127,4 +128,24 @@ node tools/test-tim-so-tay.js /tmp/so-tay.html
 
 ```bash
 node tools/test-man-hinh.js /tmp/so-tay.html
+```
+
+## Sổ tay chữa cháy tự động — TCVN 7336:2021
+
+Sửa nội dung trong `tcvn-7336/noi-dung.md`, sơ đồ trong `so-do.html`, công cụ tính trong `ung-dung.js`, rồi tạo lại `tcvn-7336/so-tay-tcvn-7336.html`:
+
+```bash
+python3 tools/build-7336.py
+```
+
+Gộp vào trang thư viện "Sổ tay PCCC" (các sổ tay khác giữ nguyên):
+
+```bash
+python3 tools/gom-thu-vien.py thu-vien.html tcvn-7336/so-tay-tcvn-7336.html /tmp/thu-vien-moi.html
+```
+
+Kiểm thử:
+
+```bash
+node tools/test-7336.js tcvn-7336/so-tay-tcvn-7336.html /tmp/thu-vien-moi.html
 ```

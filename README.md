@@ -1,17 +1,18 @@
-# Sổ tay PCCC — QCVN 06:2022/BXD, QCVN 10:2025/BCA, TCVN 7568-14:2025
+# Sổ tay PCCC — QCVN 06:2022/BXD, QCVN 10:2025/BCA, TCVN 7568-14:2025, TCVN 7336:2021
 
-Repo gồm ba sổ tay, **gộp chung trong một ứng dụng**: khi mở, trang đầu cho chọn sổ tay; trong mỗi sổ tay, nút **Sổ tay** ở góc phải thanh đầu đưa về trang chọn để đổi sang sổ tay khác. Sổ tay mở gần nhất được đánh dấu.
+Repo gồm bốn sổ tay, **gộp chung trong một ứng dụng**: khi mở, trang đầu cho chọn sổ tay; trong mỗi sổ tay, nút **Sổ tay** ở góc phải thanh đầu đưa về trang chọn để đổi sang sổ tay khác. Sổ tay mở gần nhất được đánh dấu.
 
 - **QCVN 06:2022/BXD + SĐ1:2023** — yêu cầu kiến trúc – kết cấu về an toàn cháy.
 - **QCVN 10:2025/BCA** — trang bị, bố trí phương tiện PCCC và CNCH (Thông tư 103/2025/TT-BCA, hiệu lực 30/12/2025), kèm gara ô tô theo QCVN 13:2018/BXD. Xem mục [Sổ tay QCVN 10:2025/BCA](#sổ-tay-qcvn-102025bca) ở cuối.
 - **TCVN 7568-14:2025** — hệ thống báo cháy, thiết kế và lắp đặt: vùng phát hiện cháy, chọn và bố trí đầu báo, nút ấn, còi, đèn, trung tâm báo cháy, nguồn, cáp; công cụ tính ắc quy dự phòng (Phụ lục C) và checklist hồ sơ thiết kế. Nội dung ở `tcvn7568-14/noi-dung/so-tay.md` (một tệp Markdown, mỗi mục `##` là một trang), dựng bằng `tcvn7568-14/tools/build.py`.
+- **TCVN 7336:2021** — hệ thống chữa cháy tự động bằng nước, bọt (Sprinkler, Drencher): nhóm nguy cơ, cường độ phun, lưu lượng, bố trí đầu phun, màn nước, đường ống, trạm bơm; công cụ tra thông số và tính nhanh. Xem mục [TCVN 7336:2021](#sổ-tay-chữa-cháy-tự-động--tcvn-73362021) ở cuối.
 
 ## Ứng dụng chung
 
 | Tệp / thư mục | Nội dung |
 | --- | --- |
-| `docs/index.html` | Trang chọn sổ tay (PWA, GitHub Pages). Sổ tay nằm ở `docs/qcvn06/`, `docs/qcvn10/` và `docs/tcvn7568-14/`, dùng chung `docs/sw.js` và `docs/manifest.webmanifest` |
-| `so-tay-pccc.html` | **Một tệp HTML chứa cả ba sổ tay**, mở trực tiếp bằng trình duyệt điện thoại |
+| `docs/index.html` | Trang chọn sổ tay (PWA, GitHub Pages). Sổ tay nằm ở `docs/qcvn06/`, `docs/qcvn10/`, `docs/tcvn7568-14/` và `docs/tcvn7336/`, dùng chung `docs/sw.js` và `docs/manifest.webmanifest` |
+| `so-tay-pccc.html` | **Một tệp HTML chứa cả bốn sổ tay**, mở trực tiếp bằng trình duyệt điện thoại |
 | `desktop/` | Ứng dụng desktop Windows, macOS, Linux — xem mục [Ứng dụng desktop](#ứng-dụng-desktop-windows-macos-linux) |
 | `ios/` | Ứng dụng iOS chung (đóng gói `so-tay-pccc.html`) — xem `ios/README.md` |
 | `tools/thu-vien.py` | Script gộp; muốn thêm sổ tay mới thì thêm một dòng vào danh sách `SO_TAY` |
@@ -31,7 +32,11 @@ python3 tcvn7568-14/tools/build.py tcvn7568-14/noi-dung/so-tay.md /tmp/tc14.html
 ```
 
 ```bash
-python3 tools/thu-vien.py /tmp/q06.html /tmp/q10.html /tmp/tc14.html
+python3 tools/build-7336.py /tmp/tc7336.html
+```
+
+```bash
+python3 tools/thu-vien.py /tmp/q06.html /tmp/q10.html /tmp/tc14.html /tmp/tc7336.html
 ```
 
 Sau đó tăng `VERSION` trong `docs/sw.js` để máy đã cài nhận bản mới.
@@ -251,3 +256,17 @@ node qcvn10/tools/smoke.js /tmp/q10.html
 - `doi-chieu-ocr.py` — mọi con số trong `noi-dung` phải có trong văn bản OCR của bản scan QCVN 10; mục `10-…` (QCVN 06) đối chiếu văn bản QCVN 06, mục `11-…` (QCVN 13) đối chiếu văn bản QCVN 13 (`pdftotext` các tệp PDF trong repo) (0 số lệch; các ô OCR không đọc được đã đối chiếu bằng ảnh và ghi trong script).
 - `test-offline.js` — chặn mọi yêu cầu mạng, phông nhúng phải tải được và hiện đúng tiếng Việt (`node qcvn10/tools/test-offline.js so-tay-qcvn10-offline.html`).
 - `test-giao-dien.js` — nhập số kiểu Việt Nam, tìm kiếm không dấu, liên kết số điều, không tràn ngang ở 320 px, chế độ tối.
+
+## Sổ tay chữa cháy tự động — TCVN 7336:2021
+
+Sửa nội dung trong `tcvn-7336/noi-dung.md`, sơ đồ trong `tcvn-7336/so-do.html`, công cụ tính trong `tcvn-7336/ung-dung.js`, rồi tạo lại `tcvn-7336/so-tay-tcvn-7336.html` và gộp vào ứng dụng chung bằng `tools/thu-vien.py` (xem đầu trang):
+
+```bash
+python3 tools/build-7336.py
+```
+
+Kiểm thử (bảng trong công cụ khớp bảng hiển thị, các phép tra thông số):
+
+```bash
+node tools/test-7336.js tcvn-7336/so-tay-tcvn-7336.html
+```

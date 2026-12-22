@@ -2,23 +2,25 @@
 
 Khi mở, trang đầu cho chọn sổ tay; trong mỗi sổ tay có nút "Sổ tay" trên thanh đầu để quay về chọn sổ tay khác.
 
-Cách dùng (từ thư mục gốc repo, sau khi đã dựng hai bản artifact):
+Cách dùng (từ thư mục gốc repo, sau khi đã dựng từng sổ tay):
     python3 tools/build.py noi-dung tools/template.html /tmp/q06.html
     python3 qcvn10/tools/build.py qcvn10/noi-dung /tmp/q10.html
     python3 tcvn7568-14/tools/build.py tcvn7568-14/noi-dung/so-tay.md /tmp/tc14.html
-    python3 tools/thu-vien.py /tmp/q06.html /tmp/q10.html /tmp/tc14.html
+    python3 tools/build-7336.py /tmp/tc7336.html
+    python3 tools/thu-vien.py /tmp/q06.html /tmp/q10.html /tmp/tc14.html /tmp/tc7336.html
 
 Tạo ra:
     docs/index.html            trang chọn sổ tay (PWA, GitHub Pages)
     docs/qcvn06/index.html     sổ tay QCVN 06 trong PWA
     docs/qcvn10/index.html     sổ tay QCVN 10 trong PWA
     docs/tcvn7568-14/index.html  sổ tay TCVN 7568-14 trong PWA
-    so-tay-pccc.html           MỘT tệp HTML chứa cả hai sổ tay (mở trực tiếp trên điện thoại)
+    docs/tcvn7336/index.html   sổ tay TCVN 7336 trong PWA
+    so-tay-pccc.html           MỘT tệp HTML chứa tất cả sổ tay (mở trực tiếp trên điện thoại)
     ios/SoTayPCCC/Web/index.html  bản một tệp cho ứng dụng iOS
 
 Thêm sổ tay mới: thêm một dòng vào SO_TAY bên dưới; đối số dòng lệnh theo đúng thứ tự SO_TAY.
 """
-import sys, json, html, pathlib
+import sys, json, html, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -36,6 +38,10 @@ SO_TAY = [
      "can_cu": "TCVN 7568-14:2025",
      "mo_ta": "Vùng phát hiện cháy, chọn và bố trí đầu báo, khoảng cách đầu báo, nút ấn, còi, đèn, trung tâm báo cháy, cáp. Tính ắc quy dự phòng (Phụ lục C), checklist hồ sơ thiết kế.",
      "nhan": "7568", "loai": "TCVN"},
+    {"id": "tcvn7336", "ten": "Sổ tay chữa cháy tự động — Sprinkler, Drencher, bọt",
+     "can_cu": "TCVN 7336:2021",
+     "mo_ta": "Nhóm nguy cơ phát sinh cháy, cường độ phun, lưu lượng, bố trí đầu phun, màn nước, đường ống, trạm bơm, bọt. Tra thông số thiết kế, tính nhanh đầu phun và đường ống, checklist hồ sơ.",
+     "nhan": "7336", "loai": "TCVN"},
 ]
 
 LIB_KEY = "sotay-thu-vien-gan-nhat"
@@ -98,6 +104,8 @@ img { max-width: 100%; }
 
 def trang_so_tay(src, sid, mode, pwa):
     """Bọc trang artifact của một sổ tay thành tài liệu HTML đầy đủ, có nút về thư viện."""
+    if src.lstrip().lower().startswith("<!doctype"):
+        return trang_day_du(src, sid, mode, pwa)
     head_end = src.index("</style>") + len("</style>")
     head, body = src[:head_end], src[head_end:]
     nut = NUT.replace("%MODE%", mode).replace("%ID%", sid).replace("%KEY%", LIB_KEY)
@@ -105,6 +113,18 @@ def trang_so_tay(src, sid, mode, pwa):
     sw = SW_REG.replace("%SW%", "../sw.js") if pwa else ""
     return ("<!doctype html>\n<html lang=\"vi\">\n<head>\n" + BASE_META + "\n" + extra + head + "\n" + EXTRA_CSS +
             "\n</head>\n<body>\n" + body + "\n" + nut + "\n" + sw + "\n</body>\n</html>\n")
+
+
+def trang_day_du(src, sid, mode, pwa):
+    """Sổ tay đã là một tài liệu HTML đầy đủ (vd TCVN 7336): bỏ nút thư viện có sẵn, chèn nút và PWA."""
+    src = re.sub(r'<style>\n\.lib-btn .*?</script>\n', "", src, flags=re.S)
+    assert "lib-btn" not in src, sid
+    nut = NUT.replace("%MODE%", mode).replace("%ID%", sid).replace("%KEY%", LIB_KEY)
+    if pwa:
+        src = src.replace("</head>", PWA_HEAD + "\n</head>", 1)
+    sw = SW_REG.replace("%SW%", "../sw.js") if pwa else ""
+    i = src.rindex("</body>")
+    return src[:i] + nut + "\n" + sw + "\n" + src[i:]
 
 
 def trang_chon(pwa, nhung=None):
@@ -146,8 +166,13 @@ def trang_chon(pwa, nhung=None):
     mo(a.getAttribute("data-id"));
   });
   // Tải lại trang khi đang ở trong một sổ tay (kéo để làm mới) thì vẫn ở sổ tay đó.
+  // Chờ trang nạp xong mới mở: gọi document.write lúc trang còn đang nạp sẽ chèn sổ tay vào giữa trang chọn.
   var dang = ""; try { dang = sessionStorage.getItem(KEY + "-mo") || ""; } catch (e) {}
-  if (dang && mo(dang)) return;"""
+  if (dang && document.getElementById("st-" + dang)) {
+    document.documentElement.style.visibility = "hidden";
+    window.addEventListener("load", function () { setTimeout(function () { mo(dang); }, 0); });
+    return;
+  }"""
     sw = SW_REG.replace("%SW%", "sw.js") if pwa else ""
     return f"""<!doctype html>
 <html lang="vi">

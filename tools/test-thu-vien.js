@@ -1,10 +1,10 @@
-// Kiểm thử ứng dụng chung "Sổ tay PCCC": trang chọn, ba sổ tay, nút "Sổ tay", offline, bản một tệp, công cụ TCVN 7568-14.
+// Kiểm thử ứng dụng chung "Sổ tay PCCC": trang chọn, bốn sổ tay, nút "Sổ tay", offline, bản một tệp, công cụ TCVN 7568-14.
 // Chạy từ thư mục gốc repo sau khi đã chạy tools/thu-vien.py:  node tools/test-thu-vien.js
 const { chromium } = require("playwright");
 const http = require("http"), fs = require("fs"), path = require("path");
 
 const ROOT = path.resolve(__dirname, ".."), DOCS = path.join(ROOT, "docs");
-const IDS = ["qcvn06", "qcvn10", "tcvn7568-14"];
+const IDS = ["qcvn06", "qcvn10", "tcvn7568-14", "tcvn7336"];
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png" };
 
 let ok = 0, fail = 0;
@@ -145,9 +145,15 @@ function serve() {
     for (const id of IDS) {
       await q.click(`a.card[data-id="${id}"]`); await q.waitForSelector(".lib-btn");
       check(((await q.textContent("#view")) || "").trim().length > 200, f + " " + id + ": có nội dung");
-      await q.fill("#q", id === "tcvn7568-14" ? "cáp" : "thang"); await q.waitForTimeout(300);
+      await q.fill("#q", { "tcvn7568-14": "cáp", tcvn7336: "đầu phun" }[id] || "thang"); await q.waitForTimeout(300);
       check(((await q.textContent("#view")) || "").length > 100, f + " " + id + ": tìm kiếm chạy");
-      if (id === IDS[0]) { await q.reload(); await q.waitForSelector(".lib-btn"); check(true, ""); }
+      if (id === IDS[0] || id === "tcvn7336") {
+        // Tải lại khi đang trong sổ tay: vẫn ở sổ tay đó, không lẫn trang chọn, tiêu đề đúng
+        const tieuDe = await q.title();
+        await q.reload(); await q.waitForSelector(".lib-btn"); await q.waitForTimeout(200);
+        check((await q.locator("a.card").count()) === 0 && (await q.locator(".lib-btn").count()) === 1, f + " " + id + ": tải lại vẫn ở sổ tay, không lẫn trang chọn");
+        check((await q.title()) === tieuDe && await q.evaluate(() => getComputedStyle(document.documentElement).visibility !== "hidden"), f + " " + id + ": tải lại hiện đúng trang");
+      }
       await q.click(".lib-btn"); await q.waitForSelector("a.card");
     }
     await q.close();

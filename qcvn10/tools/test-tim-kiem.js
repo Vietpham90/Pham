@@ -26,6 +26,13 @@ const C = [
   ["hut khoi", null, null, null, true],
   ["chung cư 0 tầng", null, "chung-cu", null, true],
   ["chung cư 20 tầng 60,5m", /20 tầng · 60,5 m/, "chung-cu", null, true],
+  ["nhà thi đấu 1 tầng gian cao 15m 4000m2", /gian cao 15 m · 1 tầng · 4\.000 m²/, "the-thao", null, true],
+  ["khách sạn 14 tầng cao 46m", /14 tầng · 46 m/, "khach-san", null, true],
+  ["nhà thi đấu 2000 chỗ", /2\.000 chỗ ngồi/, "the-thao", null, true],
+  ["rạp chiếu phim 2 tầng 800 chỗ ngồi", /800 chỗ ngồi · 2 tầng/, "nha-hat", null, true],
+  ["mầm non 2 tầng 120 cháu 600m2", /120 cháu · 2 tầng · 600 m²/, "mam-non", null, true],
+  ["ga ra ô tô 3 tầng hầm 200 xe", /3 hầm · 200 xe/, "de-xe", null, true],
+  ["chung cư 20 tầng 65m 2 hầm 400 chỗ", /400 xe/, "chung-cu", null, true],
   ["xyzw", null, null, null, false]
 ];
 (async () => {

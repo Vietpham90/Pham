@@ -3,6 +3,9 @@
 const { chromium } = require("playwright");
 // [tên, loại, tham số, [[mẫu, "req" | "no" | "val" | "có" | "không có"]]]
 const C = [
+  ["Nhà thi đấu gian cao 15 m → tia 16 m: lăng 13 mm 3,2 L/s, dự trữ 23 m³", "the-thao", { n: 1, h: 15, a: 4000, vol: 60000, nb: 0, hGian: 15 }, [[/Tia nước đặc tối thiểu 15 m\*\* — theo chiều cao gian lớn nhất 15 m|tia đặc ≥ 15 m.*Chọn \*\*lăng 13 mm\*\*: lưu lượng thiết kế lấy \*\*3,2 L\/s/, "val"]]],
+  ["Xưởng gian cao 20 m → H.7 không có DN 50 tia 20 m → DN 65 (không ghi nhầm > 4 L/s)", "san-xuat", { n: 1, h: 20, a: 6000, vol: 120000, nb: 0, hang: "C2", hGian: 20 }, [[/Bảng H\.7 không có dòng DN 50 cho tia đặc ≥ 20 m → họng \*\*DN 65\*\*/, "val"], [/tia 20 m.*4 L\/s.*Lưu lượng mỗi tia > 4 L\/s/, "không có"]]],
+  ["Xưởng gian cao 22 m → vượt Bảng H.7, cần tính riêng", "san-xuat", { n: 1, h: 22, a: 6000, vol: 120000, nb: 0, hang: "C2", hGian: 22 }, [[/Bảng H\.7 không có dòng nào cho tia đặc ≥ 22 m/, "info"]]],
   ["TTTM 5 tầng có 2 hầm → sprinkler theo 15.2.2 (trên mặt đất ≥ 3 tầng)", "cho-tttm", { n: 5, h: 24, a: 40000, nb: 2, bas: true }, [[/^\*\*Hệ thống chữa cháy tự động\*\* — trên mặt đất ≥ 3 tầng.*15\.2\.2.*15\.1/, "req"]]],
   ["TTTM 2 tầng 3 000 m² có hầm → sprinkler do tầng hầm (15.1)", "cho-tttm", { n: 2, h: 9, a: 3000, nb: 1, bas: true }, [[/^\*\*Hệ thống chữa cháy tự động\*\* — tầng hầm, bán hầm: ≥ 200 m² \(15\.1\) — phần trên mặt đất 1 – 2 tầng/, "req"]]],
   ["TTTM 2 tầng 3 000 m² không hầm → không bắt buộc", "cho-tttm", { n: 2, h: 9, a: 3000, nb: 0 }, [[/^\*\*Hệ thống chữa cháy tự động\*\* — trên mặt đất 1 – 2 tầng: ≥ 3 500/, "no"]]],
@@ -31,6 +34,13 @@ const C = [
   ["Họng nước: áp suất H.2.6 đủ 2 ý (hệ chung ≤ 0,45 MPa; hệ riêng ≤ 0,6 MPa)", "chung-cu", { n: 9, h: 30, a: 9000, vol: 30000, nb: 0 }, [[/hệ \*\*chung sinh hoạt – chữa cháy\*\* ≤ \*\*0,45 MPa\*\*.*hệ riêng: áp suất tĩnh tại họng thấp nhất \*\*≤ 0,6 MPa\*\*/, "val"]]],
   ["Kho gỗ hở → thời gian chữa cháy ngoài nhà 5 h (H.1.3.3)", "kho", { n: 1, h: 8, a: 3000, vol: 20000, nb: 0, hang: "C2", go: true, open: true }, [[/Thời gian chữa cháy\*\* 5 h|Thời gian chữa cháy 5 h|\*\*5 h\*\*/, "val"]]],
   ["Nhà SX bậc II hạng D, 25 L/s → thời gian 2 h (H.1.3.3)", "san-xuat", { n: 2, h: 12, a: 60000, vol: 500000, nb: 0, hang: "D", bac: "II" }, [[/Thời gian chữa cháy 2 h\*\* \(bậc I, II, hạng D, E\)/, "val"]]],
+  ["Loại trừ 1.5.11 đủ: hồ bơi, hành lang bên, khu không nguy hiểm cháy; bệnh viện (F1.1) gian C4 vẫn trang bị", "benh-vien", { n: 5, h: 16, a: 5000, vol: 18000, nb: 0 }, [[/Loại trừ \(1\.5\.11\) — nhà F1\.1: gian hạng C4 \*\*vẫn phải trang bị\*\*.*hồ bơi.*hành lang bên.*không có nguy hiểm cháy/, "info"]]],
+  ["Văn phòng: gian C4 được loại trừ", "van-phong", { n: 5, h: 16, a: 5000, vol: 18000, nb: 0 }, [[/Loại trừ \(1\.5\.11\): .*gian hạng \*\*C4\*\*; hành lang bên/, "info"]]],
+  ["Loa chung cư > 10 tầng: thêm phòng ngủ ≥ 70 dBA, loa tường ≥ 2,3 m (H.4)", "chung-cu", { n: 12, h: 40, a: 12000, vol: 40000, nb: 0 }, [[/^\*\*Loa thông báo và hướng dẫn thoát nạn\*\*.*\*\*phòng ngủ\*\*: tổng thể \*\*≥ 70 dBA\*\*.*2,3 m/, "req"]]],
+  ["Nhà ở KD 4 tầng: không họng nước nhưng nhắc B.1 CT1 (phần công năng đạt ngưỡng)", "nha-o-kd", { n: 4, h: 13, a: 1000, vol: 3500, nb: 0 }, [[/trang bị họng nước cho phần nhà đó/, "info"], [/đóng gói/, "không có"]]],
+  ["Chung cư 9 tầng có họng nước → nhắc họng nước đóng gói (B.1 CT2)", "chung-cu", { n: 9, h: 30, a: 9000, vol: 30000, nb: 0 }, [[/họng nước đóng gói \(Package\)/, "info"]]],
+  ["Văn phòng bậc IV 1 300 m² → hệ thống báo cháy, không thay TBĐL (A.1 CT1)", "van-phong", { n: 2, h: 6, a: 1300, vol: 4500, nb: 0, bac: "IV" }, [[/^\*\*Hệ thống báo cháy tự động\*\*.*không thay bằng TBĐL/, "req"]]],
+  ["Văn phòng bậc I 1 300 m² → vẫn được dùng TBĐL", "van-phong", { n: 2, h: 6, a: 1300, vol: 4500, nb: 0, bac: "I" }, [[/^\*\*Hệ thống báo cháy tự động\*\*/, "alt"]]],
   ["Khách sạn 3 tầng 900 m² → TBĐL, mặt nạ, không họng nước", "khach-san", { n: 3, h: 10, a: 900, vol: 3000, nb: 0 }, [[/^\*\*Hệ thống báo cháy tự động/, "alt"], [/Mặt nạ lọc độc/, "req"], [/^\*\*Hệ thống họng nước/, "no"]]]
 ];
 (async () => {

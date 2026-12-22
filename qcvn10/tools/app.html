@@ -199,17 +199,21 @@ function buildRe(t) {
 }
 /* ---------- Tìm kiếm: tách thông số quy mô, sửa lỗi gõ, khớp theo từ, xếp hạng ---------- */
 function parseParams(q) {
-  let s = " " + norm(q).replace(/[,;]+(?=\s)/g, " ") + " "; const p = {};
+  let s = (" " + norm(q).replace(/[,;]+(?=\s)/g, " ") + " ").replace(/ ga ra /g, " gara "); const p = {};
   const take = (re, f) => { s = s.replace(re, (...m) => { f(m); return " "; }); };
   take(/\s(\d+)\s*(?:tang ham|ham)(?=\s)/g, m => { p.nb = Math.min(5, +m[1]); });
   take(/\shanh lang(?: dai)?\s+([\d.,]+)\s*m?(?=\s)/g, m => { p.hlLen = parseNum(m[1]); });
+  take(/\s(?:gian cao|chieu cao gian|cao gian)\s+([\d.,]+)\s*m(?=\s)/g, m => { p.hGian = parseNum(m[1]); });
   take(/\s([\d.,]+)\s*(?:m2|m²|m\^2)\s*(?:\/\s*|moi\s+|mot\s+|1\s+)(?:tang|san)(?=\s)/g, m => { p.dt1 = parseNum(m[1]); });
-  take(/\s(?:dien tich\s+)?(?:1|mot|moi)\s+(?:tang|san)\s+([\d.,]+)\s*(?:m2|m²)(?=\s)/g, m => { p.dt1 = parseNum(m[1]); });
+  take(/\s(?:dien tich\s+(?:1|mot|moi)|moi)\s+(?:tang|san)\s+([\d.,]+)\s*(?:m2|m²)(?=\s)/g, m => { p.dt1 = parseNum(m[1]); });
   take(/\s([\d.,]+)\s*(?:m2|m²|m\^2)(?=\s)/g, m => { p.a = parseNum(m[1]); });
   take(/\s([\d.,]+)\s*(?:m3|m³)(?=\s)/g, m => { p.vol = parseNum(m[1]); });
   take(/\s(\d+)\s*(?:tang|t)(?=\s)/g, m => { p.n = +m[1]; });
   take(/\s([\d.,]+)\s*m(?=\s)/g, m => { p.h = parseNum(m[1]); });
-  take(/\s(\d+)\s*(?:xe|cho do|cho)(?=\s)/g, m => { p.xe = +m[1]; });
+  take(/\s(\d+)\s*(?:cho ngoi|ghe)(?=\s)/g, m => { p.seats = +m[1]; });
+  take(/\s(\d+)\s*(?:xe|cho do)(?=\s)/g, m => { p.xe = +m[1]; });
+  take(/\s(\d+)\s*cho(?=\s)/g, m => { p.cho0 = +m[1]; });   // "chỗ": chỗ ngồi hay chỗ đỗ — xét theo loại nhà
+  take(/\s(\d+)\s*(?:chau|tre)(?=\s)/g, m => { p.kids = +m[1]; });
   take(/\s(\d+)\s*nguoi(?=\s)/g, m => { p.ppl = +m[1]; });
   take(/\shang\s+(c1|c2|c3|c4|a|b|c|d|e)(?=\s)/g, m => { p.hang = m[1] === "c" ? "C2" : m[1].toUpperCase(); if (m[1] === "c") p.hangC = 1; });
   take(/\sbac\s+(iv|v|i{1,3}|[1-5])(?=\s)/g, m => { const r = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V" }; p.bac = r[m[1]] || m[1].toUpperCase(); });
@@ -256,17 +260,20 @@ function findTypesLoose(terms, n) {
   for (const a of ANCH) if (q.includes(" " + a + " ")) { const x = findTypes(a.split(" "), n); if (x.length) return x; }
   return [];
 }
-const PRE_LBL = { hlLen: v => "hành lang " + fmtN(v) + " m", n: v => v + " tầng", dt1: v => fmtN(v) + " m²/tầng", h: v => fmtN(v) + " m", a: v => fmtN(v) + " m²", vol: v => fmtN(v) + " m³", nb: v => v + " hầm", xe: v => v + " xe", ppl: v => v + " người", hang: v => "hạng " + v, bac: v => "bậc " + v };
+// "N chỗ" → chỗ ngồi với nhà có ô chỗ ngồi, còn lại là chỗ đỗ xe
+function resolveCho(p, t) { if (p.cho0 === undefined) return p; if (t && (t.need || []).includes("seats") && p.seats === undefined) p.seats = p.cho0; else if (p.xe === undefined) p.xe = p.cho0; delete p.cho0; return p; }
+const PRE_LBL = { seats: v => fmtN(v) + " chỗ ngồi", kids: v => fmtN(v) + " cháu", hGian: v => "gian cao " + fmtN(v) + " m", hlLen: v => "hành lang " + fmtN(v) + " m", n: v => v + " tầng", dt1: v => fmtN(v) + " m²/tầng", h: v => fmtN(v) + " m", a: v => fmtN(v) + " m²", vol: v => fmtN(v) + " m³", nb: v => v + " hầm", xe: v => v + " xe", ppl: v => v + " người", hang: v => "hạng " + v, bac: v => "bậc " + v };
 function preHTML(t, p) {
+  resolveCho(p, t);
   const ks = Object.keys(PRE_LBL).filter(k => p[k] !== undefined); if (!t || !ks.length) return "";
   const lbl = ks.map(k => PRE_LBL[k](p[k])).join(" · ") + (p.hangC ? " (hạng C tạm lấy C2 — chọn lại nếu khác)" : "");
   return `<button class="precard" type="button" data-pre='${esc(JSON.stringify(Object.assign({ id: t.id }, p)))}'><small>Tra ngay với thông số đã gõ</small><b>${esc(t.n)}</b><span>${esc(lbl)}</span><i>Xem hệ thống phải trang bị →</i></button>`;
 }
 function applyPre(p) {
-  const t = TI[p.id]; if (!t) return;
-  Object.assign(ctV, { id: p.id, n: 1, h: 0, a: 0, vol: 0, nb: 0, dt1: 0, bas: false, cho: 0, pcar: 0, parea: 0, pmoto: 0, ppl: 0 });
-  ctV.hlLen = 0;
-  ["n", "h", "a", "vol", "nb", "ppl", "hang", "bac", "hlLen", "dt1"].forEach(k => { if (p[k] !== undefined) ctV[k] = p[k]; });
+  const t = TI[p.id]; if (!t) return; resolveCho(p, t);
+  Object.assign(ctV, { id: p.id, n: 1, h: 0, a: 0, vol: 0, nb: 0, dt1: 0, bas: false, cho: 0, pcar: 0, parea: 0, pmoto: 0, ppl: 0, kids: 0, seats: 0 });
+  ctV.hlLen = 0; ctV.hGian = 0; delete ctV.pid; ctV.ten = "";
+  ["n", "h", "a", "vol", "nb", "ppl", "hang", "bac", "hlLen", "dt1", "hGian", "kids", "seats"].forEach(k => { if (p[k] !== undefined) ctV[k] = p[k]; });
   if (p.nb && p.n === undefined && ["de-xe", "gara-ck"].includes(p.id)) { ctV.n = 1; ctV.bas = true; if (p.dt1 === undefined && p.a) ctV.dt1 = Math.round(p.a / p.nb); }
   if (p.nb) ctV.bas = ["de-xe"].includes(p.id) ? ctV.bas : (t.need || []).includes("bas") ? true : ctV.bas;
   if (p.xe !== undefined) { if (["de-xe", "gara-ck"].includes(p.id)) ctV.cho = p.xe; else ctV.pcar = p.xe; }
@@ -610,7 +617,7 @@ function h7Select(qReq, T) {
   };
   let r = tryDn(qReq > 4 ? "65" : "50");
   if (r && r.dn === "50" && r.best.q > 4) { const r65 = tryDn("65"); if (r65) { r = r65; r.up65 = true; } }
-  if (!r && qReq <= 4) { r = tryDn("65"); if (r) r.up65 = true; }
+  if (!r && qReq <= 4) { r = tryDn("65"); if (r) { r.up65 = true; r.noRow50 = true; } }
   return r;
 }
 function h7Design(j, mj) { const r = h7Select(j.q, mj); return r ? r.best.q : j.q; }
@@ -622,11 +629,16 @@ function h7Lines(v, j, mj) {
     return [ "val", `${lead}**${lead ? "lưu" : "Lưu"} lượng, áp suất mỗi tia theo Bảng H.7** (DN ${r.dn}; yêu cầu mỗi tia ≥ ${fmtN(j.q)} L/s và tia đặc ≥ ${T} m; vòi 20 m): ` +
       r.opts.map(o => `lăng ${o.tip} mm → tia ${o.T} m, ${fmtN(o.q)} L/s, ${mpa(o.p)} MPa`).join("; ") + (r.miss.length ? `; lăng ${r.miss.join(", ")} mm: không đạt trong bảng` : "") +
       `. Chọn **lăng ${b.tip} mm**: lưu lượng thiết kế lấy **${fmtN(b.q)} L/s/tia**, áp suất họng **${mpa(b.p)} MPa** (tia đặc ${b.T} m); tổng ${j.n} × ${fmtN(b.q)}${j.add ? ` + ${fmtN(j.add)}` : ""} = **${fmtN(tot)} L/s**` +
-      (r.up65 ? ". Lưu lượng mỗi tia > 4 L/s → họng **DN 65**" : ""), "Bảng H.7; H.2.7" ];
+      (r.noRow50 ? `. Bảng H.7 không có dòng DN 50 cho tia đặc ≥ ${T} m → họng **DN 65**` : r.up65 ? ". Lưu lượng mỗi tia > 4 L/s → họng **DN 65**" : ""), "Bảng H.7; H.2.7" ];
   };
   out.push(one(mj, ""));
-  if (v.n === 1 && v.h > mj) { const T = Math.ceil(v.h); out.push(one(T, `Nhà 1 tầng: nếu gian cao **${fmtN(v.h)} m** tới điểm cao nhất của xà, trần thì tia đặc ≥ **${T} m** → `)); }
+  if (v.n === 1 && v.h > mj && !(+v.hGian > 0)) { const T = Math.ceil(v.h); out.push(one(T, `Nhà 1 tầng: nếu gian cao **${fmtN(v.h)} m** tới điểm cao nhất của xà, trần thì tia đặc ≥ **${T} m** → `)); }
   return out;
+}
+/* Tia nước đặc yêu cầu (H.2.7): không nhỏ hơn mức tối thiểu theo loại nhà và chiều cao gian tới điểm cao nhất của xà, trần */
+function jetReq(t, v) {
+  const base = minJet(t, v), g = +v.hGian || 0, T = Math.max(base, g > 0 ? Math.ceil(g) : 0);
+  return { T, base, g, fromGian: g > base };
 }
 function minJet(t, v) {
   if (t.h5 === "ham") return 6;
@@ -650,6 +662,7 @@ function ctEvaluate(t, v) {
     alarm = rule.r(v); spr = rule.s(v);
     if (["6", "10", "12", "16", "20", "21"].includes(t.a1) && ["IV", "V"].includes(v.bac)) {
       if (!alarm.req && v.a >= 200) alarm = { req: true, tbdl: false, why: "bậc chịu lửa IV, V: ≥ 200 m² (Bảng A.1 Chú thích 1)" };
+      else if (alarm.req && alarm.tbdl && v.a >= 200) alarm = { req: true, tbdl: false, why: alarm.why + "; bậc chịu lửa IV, V ≥ 200 m² → phải là **hệ thống** báo cháy tự động, không thay bằng TBĐL (Bảng A.1 Chú thích 1)" };
       if (!spr.req && v.a >= 1200) spr = { req: true, why: "bậc chịu lửa IV, V: ≥ 1 200 m² (Bảng A.1 Chú thích 1)" };
     }
   }
@@ -668,7 +681,7 @@ function ctEvaluate(t, v) {
   if (t.og === "F5" && spr.req && v.ceil10) push(S1, "info", "Gian F5 cao ≤ 10 m có chữa cháy tự động liên động trung tâm báo cháy → được **không** lắp đầu báo cháy tự động", "1.5.6");
   if (["nha-hang", "khach-san", "truong-hoc", "benh-vien", "mam-non", "duong-lao", "van-hoa", "vui-choi", "hon-hop", "ktx", "van-phong", "cho-tttm"].includes(t.id)) push(S1, "info", "**Bếp** nhà hàng, phòng nồi hơi, giặt là **≤ 100 m²**: được dùng bình bột tự kích hoạt loại treo (cảm biến cách trần ≤ 40 cm); lớn hơn → ngăn khu ≤ 100 m² bằng tường REI 45 / vách EI 45", "2.5.4");
   if (alarm.req && !["F5", "ham"].includes(t.og)) push(S1, "info", "**Trần giả, sàn nâng cao ≥ 0,35 m** tại hành lang thoát nạn, hội trường, tiền sảnh, gian **≥ 50 người** có ống bọc vật liệu Ch2 – Ch4 hoặc máng cáp ≥ 220 V → đặt **đầu báo cháy** trong khoảng trần (tại vị trí ống, máng)", "Bảng A.2 mục 7");
-  push(S1, "info", "Xét tiếp **hạng mục** (Bảng A.2: hầm cáp, trần giả ≥ 0,35 m…), **gian phòng** (Bảng A.3: kho, phòng máy chủ ≥ 24 m², gian thương mại…), **thiết bị** (Bảng A.4: máy biến áp dầu…). Loại trừ: khu ướt, vệ sinh, buồng thang, khoang đệm, gian hạng E (1.5.11)", "1.5.9; 1.5.11");
+  push(S1, "info", `Xét tiếp **hạng mục** (Bảng A.2: hầm cáp, trần giả ≥ 0,35 m…), **gian phòng** (Bảng A.3: kho, phòng máy chủ ≥ 24 m², gian thương mại…), **thiết bị** (Bảng A.4: máy biến áp dầu…). Loại trừ (1.5.11)${["F1.1", "F1.2", "F2.1", "F4.1", "F4.2"].includes(t.g) ? ` — nhà ${t.g}: gian hạng C4 **vẫn phải trang bị**` : ""}: khu vực quy trình ướt, hồ bơi, phòng tắm, phòng rửa, vệ sinh; gian hạng **E**; ${["F1.1", "F1.2", "F2.1", "F4.1", "F4.2"].includes(t.g) ? "" : "gian hạng **C4**; "}hành lang bên; cầu thang, buồng thang bộ; khoang đệm ngăn cháy; khu vực không có nguy hiểm cháy (trục ống nước, bể nước…)`, "1.5.9; 1.5.11");
   out.push(S1);
 
   const S2 = { t: "Nước chữa cháy trong nhà — Phụ lục B, H.2", items: [] }; let jMain = null;
@@ -677,18 +690,20 @@ function ctEvaluate(t, v) {
   else hydr = B1[t.b1](v);
   if (t.id === "hon-hop" && v.kara) hydr = { req: true, why: "nhà hỗn hợp có karaoke, vũ trường từ tầng 3 → cho toàn bộ nhà (Bảng B.1 CT1)" };
   push(S2, hydr.req ? "req" : (t.b1 ? "no" : "info"), "**Hệ thống họng nước chữa cháy trong nhà** — " + hydr.why + (t.b1w ? " (nhà dưỡng lão: áp dụng mục 1.4 như nhà điều dưỡng — đối chiếu)" : ""), t.b1 ? "Bảng B.1 mục " + t.b1.replace("ck", "") : "1.5.7");
+  if (!hydr.req && ["hon-hop", "nha-o-kd", "nha-o-sx"].includes(t.id)) push(S2, "info", "Phần công năng bất kỳ của nhà có quy mô thuộc diện Bảng B.1 (ví dụ phần nhà hàng, văn phòng, cửa hàng đạt ngưỡng) → **trang bị họng nước cho phần nhà đó**", "Bảng B.1 CT1");
+  if (hydr.req && t.og !== "ham") push(S2, "info", "Được bố trí **hệ thống họng nước đóng gói (Package)** thay cho hệ thống họng nước với công trình thuộc Phụ lục A TCVN 13926", "Bảng B.1 CT2");
   if (hydr.req || spr.req) {
     const j = indoorJets(t, v); jMain = j;
     if (j.n) {
       const tot = j.n * j.q + (j.add || 0);
-      j.qd = h7Design(j, minJet(t, v)); const totD = Math.round((j.n * j.qd + (j.add || 0)) * 10) / 10; j.totD = totD;
+      j.qd = h7Design(j, jetReq(t, v).T); const totD = Math.round((j.n * j.qd + (j.add || 0)) * 10) / 10; j.totD = totD;
       push(S2, "val", `**Số tia × lưu lượng**: ${j.n} × ${fmtN(j.q)} L/s = **${fmtN(tot)} L/s**. ${j.why}`, j.ref);
       push(S2, "val", `**Thời gian** làm việc **1 h**${spr.req ? " (có chữa cháy tự động bằng nước: bằng thời gian của hệ thống tự động)" : ""} → nước dự trữ cho họng ≈ **${fmtN(Math.round(totD * 3.6 * 10) / 10)} m³**${totD > tot ? ` (theo lưu lượng thiết kế ${fmtN(totD)} L/s, Bảng H.7)` : ""}`, "H.2.9");
       if ((t.h5 === "cc" && j.n >= 2) || (t.h5 !== "cc" && j.n >= 3)) push(S2, "info", "Được lắp **họng kép** trên ống đứng (" + (t.h5 === "cc" ? "nhà ở: số tia ≥ 2" : "nhà SX, công cộng: số tia ≥ 3") + "); mỗi tủ ≤ 2 tia, họng dưới cao ≥ 1,0 m", "H.2.11; H.2.12");
       if (j.n >= 2) push(S2, "info", "Số tia ≥ 2 → mỗi điểm cháy được **2 tia** từ " + (t.h5 === "cc" && !v.hl ? "một ống đứng (hành lang ≤ 10 m)" : "**2 tủ, 2 ống đứng khác nhau**"), "H.2.4; H.2.11");
     } else push(S2, "info", j.why, j.ref);
-    const mj = minJet(t, v);
-    push(S2, "val", `**Tia nước đặc tối thiểu ${mj} m** (không nhỏ hơn chiều cao khu vực tới xà, trần). Tia ≤ 4 L/s → họng **DN 50**; > 4 L/s → **DN 65**`, "H.2.7");
+    const jr = jetReq(t, v), mj = jr.T;
+    push(S2, "val", `**Tia nước đặc tối thiểu ${mj} m** ${jr.fromGian ? `— theo chiều cao gian lớn nhất **${fmtN(jr.g)} m** (mức tối thiểu theo loại nhà: ${jr.base} m)` : `(không nhỏ hơn chiều cao gian tới xà, trần${jr.g ? `; gian cao ${fmtN(jr.g)} m ≤ ${jr.base} m` : ` — nhập ô **Chiều cao gian lớn nhất** nếu có gian cao hơn ${jr.base} m`})`}. Tia ≤ 4 L/s → họng **DN 50**; > 4 L/s → **DN 65**`, "H.2.7");
     if (jMain && jMain.n) h7Lines(v, jMain, mj).forEach(x => push(S2, x[0], x[1], x[2]));
     push(S2, "val", "Miệng họng cao **1,20 m ± 0,15 m**, trong tủ có niêm phong. Áp suất: hệ **chung sinh hoạt – chữa cháy** ≤ **0,45 MPa** tại thiết bị vệ sinh thấp nhất (vượt → tách **hệ chữa cháy riêng**); hệ riêng: áp suất tĩnh tại họng thấp nhất **≤ 0,6 MPa**; giữa van và đầu nối họng **> 0,45 MPa** → giảm áp dư", "H.2.12; H.2.6");
     push(S2, "val", v.n >= 17 ? "**Họng chờ tiếp nước** ≥ DN65 ngoài nhà; nhà **≥ 17 tầng** → chia vùng theo chiều cao **≤ 50 m**, có van một chiều" : "**Họng chờ tiếp nước** ngoài nhà, đầu nối ≥ **DN65**, có van một chiều", "H.2.13");
@@ -800,7 +815,7 @@ function ctEvaluate(t, v) {
   else if (t.g1 === "sx") g1 = { req: v.a >= 18000 && v.ppl >= 300, why: "≥ 18 000 m² và ≥ 300 người trên 1 tầng", ref: "Bảng G.1 mục 4" };
   else if (t.g1 === "ham") g1 = { req: v.len >= 500, why: "hầm dài ≥ 500 m", ref: "Bảng G.1 mục 5" };
   else if (t.g1 === "all") g1 = { req: true, why: "nhà ga hành khách hàng không, đường sắt, đường sắt đô thị: không phụ thuộc quy mô", ref: "Bảng G.1 mục 6" };
-  if (g1) push(S4, g1.req ? "req" : "no", "**Loa thông báo và hướng dẫn thoát nạn** — " + g1.why + (g1.req ? "; ≥ 75 dBA ở 3 m, vượt ồn ≥ 15 dBA, ≤ 120 dBA" : ""), g1.ref + (g1.req ? "; H.4" : ""));
+  if (g1) push(S4, g1.req ? "req" : "no", "**Loa thông báo và hướng dẫn thoát nạn** — " + g1.why + (g1.req ? "; ≥ 75 dBA ở 3 m, vượt ồn ≥ 15 dBA, ≤ 120 dBA" + (/^F1\.[1-3]/.test(t.g) ? "; **phòng ngủ**: tổng thể **≥ 70 dBA** đo ngang đầu người ngủ" : "") + "; loa tường: mép trên cách sàn ≥ 2,3 m, cách trần ≥ 0,15 m; nơi ồn > 95 dBA kết hợp đèn báo" : ""), g1.ref + (g1.req ? "; H.4" : ""));
   if (t.e1) push(S4, "req", "**Dụng cụ phá dỡ thô sơ**: 01 bộ — rìu ≥ 2 kg, xà beng ≥ 100 cm, búa ≥ 5 kg, kìm cộng lực tải cắt ≥ 60 kg; đặt nơi có người trực PCCC", "Bảng E.1; 2.7.1");
   if (t.f1 === "ks") push(S4, v.n >= 3 ? "req" : "no", v.n >= 3 ? "**Mặt nạ lọc độc** tại tất cả các tầng: **01 chiếc/01 người** (khách lưu trú và nhân viên thường xuyên)" : "**Mặt nạ lọc độc** — < 3 tầng: không bắt buộc", "Bảng F.1 mục 1");
   if (t.f1 === "kara") push(S4, "req", `**Mặt nạ lọc độc** tại tất cả các tầng; mỗi tầng = số người trong **phòng lớn nhất** của tầng${v.room ? ` → **${v.room} chiếc/tầng**` : ""}`, "Bảng F.1 mục 2");
@@ -996,7 +1011,7 @@ function q13Block(t, v) {
 }
 
 /* ---------- giao diện Tra theo công trình ---------- */
-const DEF = { id: "khach-san", n: 6, h: 19.5, a: 3000, vol: 10000, nb: 1, kids: 0, seats: 0, ppl: 0, room: 0, hl: false, bac: "I", S: "S0", hang: "C2", len: 0, cho: 0, gara: "kin", open12: false, xm: false, ngan: false, rural: false, bas: false, deep: false, gia: false, special: false, lanh: false, direct: false, open: false, roof: true, w60: false, wood: false, steel: false, combust: false, ceil10: false, kara: false, kc: 0, pcar: 0, parea: 0, phh: 0, pmoto: 0, dt1: 0, show06: true, banHam: false, srv: 0, mba: 0, mbaKv: 0, pdien: 0, ga: 0, bbi: false, kyNuoc: false, go: false, tmTr: 0, tmHam: 0, hlLen: 0, mix: [["van-phong", 0], ["cua-hang", 0], ["chung-cu", 0]] };
+const DEF = { id: "khach-san", n: 6, h: 19.5, a: 3000, vol: 10000, nb: 1, kids: 0, seats: 0, ppl: 0, room: 0, hl: false, bac: "I", S: "S0", hang: "C2", len: 0, cho: 0, gara: "kin", open12: false, xm: false, ngan: false, rural: false, bas: false, deep: false, gia: false, special: false, lanh: false, direct: false, open: false, roof: true, w60: false, wood: false, steel: false, combust: false, ceil10: false, kara: false, kc: 0, pcar: 0, parea: 0, phh: 0, pmoto: 0, dt1: 0, show06: true, banHam: false, srv: 0, mba: 0, mbaKv: 0, pdien: 0, ga: 0, bbi: false, kyNuoc: false, go: false, tmTr: 0, tmHam: 0, hlLen: 0, hGian: 0, mix: [["van-phong", 0], ["cua-hang", 0], ["chung-cu", 0]] };
 let ctV = Object.assign({}, DEF, store.get("q10-ct", {}));
 if (!TI[ctV.id]) ctV.id = DEF.id;
 if (!Array.isArray(ctV.mix) || ctV.mix.length !== 3 || !ctV.mix.every(r => Array.isArray(r) && TI[r[0]])) ctV.mix = JSON.parse(JSON.stringify(DEF.mix));
@@ -1014,6 +1029,41 @@ function selF(id, label, opts) {
   return `<label class="fld"><span>${label}</span><select id="ct-${id}" data-k="${id}">${opts.map(o => { const [val, txt] = Array.isArray(o) ? o : [o, o]; return `<option value="${val}"${String(ctV[id]) === String(val) ? " selected" : ""}>${txt}</option>`; }).join("")}</select></label>`;
 }
 function chkF(id, label) { return `<label><input type="checkbox" data-k="${id}" id="ct-${id}"${ctV[id] ? " checked" : ""}> ${label}</label>`; }
+/* ---------- Dự án của tôi: lưu nhiều bộ thông số tra công trình (đồng bộ theo tài khoản như các mục khác) ---------- */
+let projs = store.get("q10-projects", []); if (!Array.isArray(projs)) projs = [];
+const fmtDate = ts => { try { return new Date(ts).toLocaleDateString("vi-VN"); } catch (e) { return ""; } };
+function projHTML() {
+  const cur = ctV.pid && projs.find(x => x.id === ctV.pid);
+  return `<details class="pj-box"${ctAdvPj ? " open" : ""}><summary><b>Dự án của tôi</b><em>${projs.length ? projs.length + " dự án" + (cur ? " · đang mở: " + esc(cur.ten) : "") : "chưa lưu dự án nào"}</em></summary>
+  <div class="pj-cur"><label class="fld wide"><span>Tên dự án / công trình</span><input id="ct-ten" type="text" autocomplete="off" maxlength="120" value="${esc(ctV.ten || "")}" placeholder="VD: Chung cư ABC – Tòa A"></label>
+  <div class="row-btns"><button class="btn1" type="button" id="pj-save">${cur ? "Lưu thay đổi" : "Lưu dự án"}</button>${cur ? `<button class="btn2" type="button" id="pj-new">Lưu thành bản mới</button>` : ""}<button class="btn2" type="button" id="pj-blank">Dự án mới</button></div><p class="note" id="pjmsg" role="status"></p></div>
+  ${projs.length ? `<ul class="pj-list">${projs.slice().sort((a, b) => b.ts - a.ts).map(x => `<li${x.id === ctV.pid ? ' class="cur"' : ""}><button type="button" class="pj-open" data-pj-open="${x.id}"><b>${esc(x.ten || "(chưa đặt tên)")}</b><small>${esc((TI[x.v.id] || {}).n || "")} · ${x.v.n} tầng${x.v.h ? " · " + fmtN(x.v.h) + " m" : ""} · lưu ${fmtDate(x.ts)}</small></button><button type="button" class="pj-ic" data-pj-dup="${x.id}" aria-label="Nhân bản ${esc(x.ten)}" title="Nhân bản">⧉</button><button type="button" class="pj-ic" data-pj-del="${x.id}" aria-label="Xóa ${esc(x.ten)}" title="Xóa">×</button></li>`).join("")}</ul>` : ""}
+  </details>`;
+}
+let ctAdvPj = false;
+document.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("pj-box")) ctAdvPj = e.target.open; }, true);
+function pjMsg(t) { const m = document.getElementById("pjmsg"); if (m) m.textContent = t; }
+function pjStore() { store.set("q10-projects", projs); }
+function pjSave(asNew) {
+  const ten = (ctV.ten || "").trim() || ((TI[ctV.id] || {}).n || "Công trình") + " " + ctV.n + " tầng";
+  const snap = JSON.parse(JSON.stringify(Object.assign({}, ctV, { pid: undefined })));
+  const cur = ctV.pid && projs.find(p => p.id === ctV.pid);
+  let x = !asNew && cur;
+  if (x) { x.ten = ten; x.v = snap; x.ts = Date.now(); }
+  else { x = { id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ten: asNew && cur && ten === cur.ten ? ten + " (bản sao)" : ten, ts: Date.now(), v: snap }; projs.push(x); }
+  ctV.pid = x.id; ctV.ten = x.ten; store.set("q10-ct", ctV); pjStore(); ctAdvPj = true; renderCT(); pjMsg("Đã lưu “" + x.ten + "”.");
+}
+/* Thông số đang xem khác bản đã lưu của dự án đang mở → hỏi trước khi bỏ */
+function pjDirty() {
+  const cur = ctV.pid && projs.find(p => p.id === ctV.pid); if (!cur) return false;
+  const norm = o => { const c = JSON.parse(JSON.stringify(Object.assign({}, DEF, o))); delete c.pid; delete c.ten; return JSON.stringify(Object.keys(c).sort().map(k => [k, c[k]])); };
+  return norm(ctV) !== norm(cur.v) || (ctV.ten || "").trim() !== cur.ten;
+}
+const pjAsk = () => !pjDirty() || confirm("Dự án đang mở có thay đổi chưa lưu. Bỏ các thay đổi này?");
+function pjOpen(id) { const x = projs.find(p => p.id === id); if (!x) return; if (id !== ctV.pid && !pjAsk()) return; Object.assign(ctV, DEF, x.v, { pid: x.id, ten: x.ten }); store.set("q10-ct", ctV); ctQ = ""; renderCT(); window.scrollTo(0, 0); pjMsg("Đã mở “" + x.ten + "”."); }
+function pjDup(id) { const x = projs.find(p => p.id === id); if (!x) return; const y = { id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ten: x.ten + " (bản sao)", ts: Date.now(), v: JSON.parse(JSON.stringify(x.v)) }; projs.push(y); pjStore(); ctAdvPj = true; renderCT(); pjMsg("Đã nhân bản thành “" + y.ten + "”."); }
+function pjDel(id) { const x = projs.find(p => p.id === id); if (!x || !confirm("Xóa dự án “" + x.ten + "”?")) return; projs = projs.filter(p => p.id !== id); if (ctV.pid === id) delete ctV.pid; pjStore(); store.set("q10-ct", ctV); ctAdvPj = true; renderCT(); pjMsg("Đã xóa."); }
+function pjBlank() { if (!pjAsk()) return; Object.assign(ctV, DEF, { id: ctV.id, ten: "", pid: undefined }); delete ctV.pid; store.set("q10-ct", ctV); ctQ = ""; renderCT(); pjMsg("Dự án mới — nhập thông số rồi bấm Lưu dự án."); }
 function renderCT() {
   setHeader("Tra theo công trình"); setNav("cong-trinh");
   const t = TI[ctV.id], need = t.need || [];
@@ -1026,6 +1076,7 @@ function renderCT() {
   if (need.includes("len")) extra.push(numF("len", "Chiều dài hầm", "m"));
   if (need.includes("cho")) extra.push(numF("cho", t.id === "gara-ck" ? "Ô đỗ xe mỗi tầng" : "Số chỗ đỗ (nhà để xe ngầm)", "chỗ"));
   if (t.h5 === "cc") extra.push(numF("hlLen", "Chiều dài hành lang chung (> 10 m: thêm tia)", "m"));
+  if (t.og !== "ham") extra.push(numF("hGian", "Chiều cao gian lớn nhất (sàn → xà, trần)", "m", "", "sảnh, hội trường, xưởng…"));
   extra.push(selF("bac", "Bậc chịu lửa", ["I", "II", "III", "IV", "V"]));
   if (need.includes("bacS") || f5) extra.push(selF("S", "Cấp kết cấu (S)", ["S0", "S1", "S2", "S3"]));
   if (f5) extra.push(selF("hang", "Hạng cháy nổ", ["A", "B", "C1", "C2", "C3", "C4", "D", "E"]));
@@ -1056,6 +1107,7 @@ function renderCT() {
   if (t.og === "F13" || t.og === "F") checks.push(chkF("rural", "Khu vực nông thôn"));
   const mixHtml = t.id === "hon-hop" ? `<div class="mixbox"><p class="label" style="margin:0">Quy tắc 70 % (1.5.8) — diện tích sàn từng công năng</p>${(ctV.mix || []).map((r, i) => `<div class="grid2"><label class="fld"><span>Công năng ${i + 1}</span><select data-mix="${i}" data-mk="0">${T.filter(x => x.og !== "F5" && x.id !== "hon-hop" && x.og !== "ham").map(x => `<option value="${x.id}"${x.id === r[0] ? " selected" : ""}>${esc(x.n)}</option>`).join("")}</select></label><label class="fld"><span>Diện tích sàn</span><span class="inp"><input id="mix-a${i}" data-mix="${i}" data-mk="1" type="text" inputmode="decimal" autocomplete="off" value="${fmtIn(r[1])}"><i>m²</i></span></label></div>`).join("")}<p class="note" style="margin:0">Không tính diện tích kỹ thuật, PCCC, gian lánh nạn và đỗ xe.</p><div id="mixres">${mixHTML()}</div></div>` : "";
   view.innerHTML = `${ctTabs("cong-trinh")}
+  ${projHTML()}
   <div class="quick ct-form">
     <label class="fld wide"><span>Loại nhà, công trình</span>
       <input id="ctq" type="search" autocomplete="off" placeholder="Gõ để đổi: chung cư, karaoke, kho, gara…" value="${esc(ctQ)}"></label>
@@ -1224,7 +1276,7 @@ function ctCheck(t, v) {
 }
 function ctResult() {
   const t = TI[ctV.id];
-  const v = Object.assign({}, ctV); ["n", "h", "a", "vol", "kids", "seats", "ppl", "room", "len", "cho", "nb", "kc", "pcar", "parea", "phh", "pmoto", "srv", "mba", "mbaKv", "pdien", "dt1", "ga", "tmTr", "tmHam", "hlLen"].forEach(k => { v[k] = +v[k] || 0; }); if (t.h5 === "cc") v.hl = v.hlLen > 10; if (!v.deep && v.nb > 0 && t.og !== "ham") { const hb = v.phh > 0 ? v.phh : 3.3; if (v.nb * hb > 9) { v.deep = true; v.deepEst = Math.round(v.nb * hb * 10) / 10; v.deepHb = hb; } }
+  const v = Object.assign({}, ctV); ["n", "h", "a", "vol", "kids", "seats", "ppl", "room", "len", "cho", "nb", "kc", "pcar", "parea", "phh", "pmoto", "srv", "mba", "mbaKv", "pdien", "dt1", "ga", "tmTr", "tmHam", "hlLen", "hGian"].forEach(k => { v[k] = +v[k] || 0; }); if (t.h5 === "cc") v.hl = v.hlLen > 10; if (!v.deep && v.nb > 0 && t.og !== "ham") { const hb = v.phh > 0 ? v.phh : 3.3; if (v.nb * hb > 9) { v.deep = true; v.deepEst = Math.round(v.nb * hb * 10) / 10; v.deepHb = hb; } }
   if (v.n < 1 && !["ham"].includes(t.og)) v.n = 1;
   const out = ctEvaluate(t, v);
   const chips = [t.g, `${v.n} tầng`, `${fmtN(v.h)} m`, `${fmtN(v.a)} m²`, v.vol ? `${fmtN(v.vol)} m³` : "", v.nb ? `${v.nb} hầm` : "", `bậc ${v.bac}`].filter(Boolean);
@@ -1242,7 +1294,7 @@ function ctResult() {
   const tiles = `<div class="tiles" id="ctsum">${tile("Báo cháy tự động", /^\*\*Hệ thống báo cháy/)}${sprTile}${tile("Họng nước trong nhà", /^\*\*Hệ thống họng nước/)}${tile("Nước ngoài nhà riêng", /^\*\*Hệ thống cấp nước chữa cháy ngoài nhà riêng/)}${all.some(i => /^\*\*Đường ống khô/.test(i.txt)) ? tile("Đường ống khô", /^\*\*Đường ống khô/) : `<div class="tile n"><b>Không</b><span>Đường ống khô</span></div>`}${tile("Loa thông báo", /^\*\*Loa thông báo và hướng dẫn/)}${t06}</div><p class="note">Có* — được thay bằng thiết bị báo cháy độc lập. Một phần — chỉ bắt buộc cho khu vực (để xe, thương mại…). “—” — không xét hoặc xem chi tiết.</p>`;
   const chk = ctCheck(t, v);
   return (chk.length ? `<div class="ct-chk" role="alert"><b>Kiểm tra số liệu nhập</b><ul>${chk.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "") + `<div class="ct-sum">${chips.map(c => `<span class="chip">${esc(c)}</span>`).join("")}<span class="chip hot">${req} mục phải trang bị</span></div>${tiles}${ctFigure(t, v, all, partS)}
-  <div class="row-btns"><button class="btn2" id="ctcopy">Sao chép kết quả</button></div><p class="note" id="ctmsg" role="status"></p>` + itemsHTML(out) +
+  <div class="row-btns"><button class="btn2" id="ctcopy">Sao chép kết quả</button><button class="btn2" id="ctprint" title="Mở hộp thoại in — chọn “Lưu dưới dạng PDF” để có file PDF">In / Lưu PDF</button><button class="btn2" id="ctdl">Tải phiếu (HTML)</button></div><p class="note" id="ctmsg" role="status"></p>` + itemsHTML(out) +
   q13Block(t, v) + q06Block(t, v) +
   `<p class="disclaimer">Kết quả suy ra từ các bảng, điều đã dẫn của QCVN 10:2025/BCA. Số tầng tính theo 1.4.24, diện tích và khối tích theo TCVN 9255. Kiểm tra nguyên văn, ghi chú và các Bảng A.2 – A.4 trước khi dùng trong hồ sơ.</p>`;
 }
@@ -1253,9 +1305,9 @@ function q06Block(t, v) {
   return `<div class="q06head" id="q06"><h2>Kiến trúc theo QCVN 06:2022/BXD + SĐ1:2023</h2>${r.via ? `<p class="note">Nhà hỗn hợp: xét khoang cháy theo công năng chiếm diện tích lớn nhất trong bảng 70 % — <b>${esc(r.via)}</b>; các phần khác nhóm công năng ngăn cách theo QCVN 06 điều 4.5 (≥ EI 45 với bậc I – III) và kiểm tra riêng.</p>` : ""}<div class="ct-sum"><span class="chip">${esc(r.it.n)} · ${esc(r.it.g)}</span><span class="chip">${r.n06} tầng nổi</span><span class="chip">${fmtN(r.dt1)} m²/tầng</span><span class="chip">${r.sp ? "có sprinkler (từ QCVN 10)" : "không sprinkler toàn nhà"}</span>${bad ? `<span class="chip hot">${bad} mục vượt / không đạt</span>` : ""}</div>${r.alt ? `<p class="mixout ${r.alt.after < r.alt.before ? "ok" : "warn"}">${r.alt.after < r.alt.before ? `Nếu <b>lắp sprinkler toàn nhà</b> (dù QCVN 10 chưa bắt buộc): số mục vượt giảm từ ${r.alt.before} còn ${r.alt.after}${r.alt.ok2 ? " — " + md(r.alt.ok2.txt) : ""}. Cách khác: chia khoang cháy hoặc giảm diện tích tầng.` : `Lắp sprinkler toàn nhà cũng không làm hết các mục vượt${r.out.some(x => x.items.some(i => i.lv === "bad" && i.ref === "Bảng H.1")) ? " (QCVN 06 chỉ cho tăng diện tích khoang cháy khi có chữa cháy tự động với Bảng H.2 – H.4, **không áp dụng Bảng H.1** nhà chung cư)" : ""} — cần **chia khoang cháy**, đổi bậc chịu lửa hoặc giảm diện tích, chiều cao.`.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")}</p>` : ""}<p class="note">Sprinkler toàn nhà lấy theo kết quả QCVN 10 ở trên — ảnh hưởng diện tích khoang cháy (QCVN 06 cho tăng 2 lần với Bảng H.2 – H.4 và nhà sản xuất, kho; không áp dụng Bảng H.1), khoảng cách lối ra, đai ngăn cháy. Số điều “06 · …” là điều của QCVN 06; tra nguyên văn trong sổ tay QCVN 06.${["kho", "sx"].includes(t.a1) || ["nong-san", "ky-thuat-mb", "de-xe", "gara-ck", "dang-kiem", "ga-hh"].includes(t.id) ? ` Bảng khoang cháy, thoát nạn, khoảng cách cho kho, xưởng: <a href="#kx06" data-go="kx06">Kho, xưởng — kiến trúc QCVN 06</a>.` : ""}</p></div>` + items06HTML(r.out);
 }
 function ctText() {
-  const t = TI[ctV.id]; const v = Object.assign({}, ctV); ["n", "h", "a", "vol", "kids", "seats", "ppl", "room", "len", "cho", "nb", "kc", "pcar", "parea", "phh", "pmoto", "srv", "mba", "mbaKv", "pdien", "dt1", "ga", "tmTr", "tmHam", "hlLen"].forEach(k => { v[k] = +v[k] || 0; }); if (t.h5 === "cc") v.hl = v.hlLen > 10; if (!v.deep && v.nb > 0 && t.og !== "ham") { const hb = v.phh > 0 ? v.phh : 3.3; if (v.nb * hb > 9) { v.deep = true; v.deepEst = Math.round(v.nb * hb * 10) / 10; v.deepHb = hb; } } if (v.n < 1) v.n = 1;
+  const t = TI[ctV.id]; const v = Object.assign({}, ctV); ["n", "h", "a", "vol", "kids", "seats", "ppl", "room", "len", "cho", "nb", "kc", "pcar", "parea", "phh", "pmoto", "srv", "mba", "mbaKv", "pdien", "dt1", "ga", "tmTr", "tmHam", "hlLen", "hGian"].forEach(k => { v[k] = +v[k] || 0; }); if (t.h5 === "cc") v.hl = v.hlLen > 10; if (!v.deep && v.nb > 0 && t.og !== "ham") { const hb = v.phh > 0 ? v.phh : 3.3; if (v.nb * hb > 9) { v.deep = true; v.deepEst = Math.round(v.nb * hb * 10) / 10; v.deepHb = hb; } } if (v.n < 1) v.n = 1;
   const out = ctEvaluate(t, v);
-  const lines = [`${t.n} — ${v.n} tầng, chiều cao PCCC ${fmtN(v.h)} m, ${fmtN(v.a)} m², ${fmtN(v.vol)} m³ (QCVN 10:2025/BCA)`];
+  const lines = [...(ctV.ten ? ["Dự án: " + ctV.ten] : []), `${t.n} — ${v.n} tầng, chiều cao PCCC ${fmtN(v.h)} m, ${fmtN(v.a)} m², ${fmtN(v.vol)} m³ (QCVN 10:2025/BCA)`];
   const chk = ctCheck(t, v); if (chk.length) lines.push("", "KIỂM TRA SỐ LIỆU NHẬP:", ...chk.map(x => "- " + x));
   out.forEach(s => { lines.push("", s.t); s.items.forEach(i => lines.push(`- [${(LV[i.lv] || LV.val)[1] || "Giá trị"}] ${i.txt.replace(/\*\*/g, "")} (${i.ref})`)); });
   const r13 = q13Eval(t, v);
@@ -1263,6 +1315,71 @@ function ctText() {
   const r6 = ctV.show06 ? q06Eval(t, v) : null;
   if (r6) { lines.push("", "=== KIẾN TRÚC THEO QCVN 06:2022/BXD + SĐ1:2023 ==="); r6.out.forEach(s => { lines.push("", s.t); s.items.forEach(i => lines.push(`- ${LV06[i.lv] ? "[" + LV06[i.lv][1] + "] " : ""}${i.txt.replace(/\*\*/g, "")} (QCVN 06: ${i.ref})`)); }); }
   return lines.join("\n");
+}
+/* ---------- Phiếu tra cứu: in / lưu PDF và tải về dạng HTML ---------- */
+function ctInputs() {
+  const rows = [], ticks = [], seen = new Set();
+  view.querySelectorAll("[data-k]").forEach(el => {
+    if (el.dataset.k === "id" || el.closest(".pj-box") || el.closest("#ctres")) return;
+    const lab = el.closest("label"); if (!lab) return;
+    if (el.type === "checkbox") { if (el.checked) ticks.push(lab.textContent.trim()); return; }
+    const name = (lab.querySelector("span") || lab).textContent.trim();
+    let val;
+    if (el.tagName === "SELECT") { const o = el.options[el.selectedIndex]; if (!o) return; val = o.textContent.trim(); }
+    else { val = el.value.trim(); const nv = parseNum(val); if (!val || nv === 0) return; if (typeof nv === "number" && !Number.isNaN(nv)) val = fmtN(nv); const u = lab.querySelector(".inp i"); if (u && u.textContent) val += " " + u.textContent; }
+    const k = name + "|" + val; if (seen.has(k)) return; seen.add(k); rows.push([name, val]);
+  });
+  return { rows, ticks: [...new Set(ticks)] };
+}
+function ctStamp() { const d = new Date(); return d.toLocaleDateString("vi-VN") + " " + d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }); }
+function ctReport() {
+  const t = TI[ctV.id], res = document.getElementById("ctres"); if (!res) return "";
+  const inp = ctInputs(), day = ctStamp();
+  const body = res.cloneNode(true);
+  body.querySelectorAll(".row-btns, #ctmsg, .fg-play, button").forEach(x => x.remove());
+  body.querySelectorAll("a[href]").forEach(a => a.removeAttribute("href"));
+  body.querySelectorAll("[id]").forEach(x => { if (!x.closest("svg")) x.removeAttribute("id"); });
+  return `<div class="rp-sheet"><header class="rp-head"><small>QCVN 10:2025/BCA · QCVN 06:2022/BXD · QCVN 13:2018/BXD</small><h1>PHIẾU TRA CỨU TRANG BỊ PHÒNG CHÁY CHỮA CHÁY</h1>
+<p class="rp-proj">Dự án: ${ctV.ten ? `<b>${esc(ctV.ten)}</b>` : "<i>(chưa đặt tên)</i>"}</p>
+<dl class="rp-meta"><dt>Loại công trình</dt><dd>${esc(t.n)}${t.g ? ` (${esc(t.g)})` : ""}</dd><dt>Ngày lập</dt><dd>${esc(day)}</dd><dt>Sổ tay</dt><dd>__VER__</dd></dl></header>
+<section class="rp-in"><h2>1. Thông số đầu vào</h2><table><tbody>${inp.rows.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table>${inp.ticks.length ? `<p class="rp-ticks"><b>Đã chọn:</b> ${inp.ticks.map(esc).join(" · ")}</p>` : ""}</section>
+<section class="rp-out"><h2>2. Kết quả tra cứu</h2>${body.innerHTML}</section>
+<footer class="rp-foot"><p>Phiếu lập tự động từ Sổ tay QCVN 10:2025/BCA (__VER__) lúc ${esc(day)}. Kết quả để tham khảo khi thiết kế; đối chiếu nguyên văn quy chuẩn trước khi dùng trong hồ sơ.</p><div class="rp-sign"><span>Người lập</span><span>Người kiểm tra</span></div></footer></div>`;
+}
+function setMsg(id, s) { const m = document.getElementById(id); if (m) m.textContent = s; }
+function ctPrint() {
+  let host = document.getElementById("print-sheet");
+  if (!host) { host = document.createElement("div"); host.id = "print-sheet"; document.body.appendChild(host); }
+  host.innerHTML = ctReport();
+  document.body.classList.add("printing");
+  const done = () => { document.body.classList.remove("printing"); host.innerHTML = ""; window.removeEventListener("afterprint", done); };
+  window.addEventListener("afterprint", done);
+  setTimeout(() => { try { window.print(); } catch (e) { done(); setMsg("ctmsg", "Trình duyệt không cho in — dùng nút Tải phiếu (HTML)."); } }, 60);
+}
+function slugName(s) { return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[đĐ]/g, "d").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase().slice(0, 60); }
+function ctReportFile() {
+  const t = TI[ctV.id];
+  const css = [...document.querySelectorAll("style")].map(s => s.textContent).join("\n");
+  const mau = document.documentElement.getAttribute("data-mau") || "";
+  const html = `<!doctype html><html lang="vi"${mau ? ` data-mau="${esc(mau)}"` : ""}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phiếu tra cứu PCCC — ${esc(ctV.ten || t.n)}</title><style>${css}</style></head><body class="report-file">${ctReport()}</body></html>`;
+  const d = new Date(), ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+  return { html, filename: `phieu-pccc-${slugName(ctV.ten || t.n) || "cong-trinh"}-${ymd}.html` };
+}
+async function ctDownload() {
+  const { html, filename } = ctReportFile();
+  let dl = null;
+  try { if (window.claude && window.claude.use) dl = await Promise.race([window.claude.use("downloads"), new Promise(r => setTimeout(() => r(null), 1500))]); } catch (e) { dl = null; }
+  if (dl) {
+    try { const r = await dl.save({ filename, data: html }); setMsg("ctmsg", r && r.status === "delivered" ? "Đã gửi phiếu." : "Đã lưu " + filename); }
+    catch (e) { setMsg("ctmsg", e && e.code === "declined" ? "Đã huỷ tải phiếu." : "Không tải được phiếu" + (e && e.message ? ": " + e.message : ".")); }
+    return;
+  }
+  try {
+    const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+    const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    setMsg("ctmsg", "Đã tải " + filename);
+  } catch (e) { setMsg("ctmsg", "Không tải được phiếu trên trình duyệt này."); }
 }
 function ctSync(full) {
   view.querySelectorAll("[data-k]").forEach(el => {
@@ -1719,7 +1836,7 @@ document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === 
 /* ---------- Đồng bộ theo tài khoản Claude (chỉ khi mở qua link claude.ai) ----------
    Lưu riêng cho từng người tại data/users/<id>/q10 — người khác (kể cả chủ sở hữu) không đọc được.
    Bản offline, PWA không có claude.use → chỉ lưu trên máy như trước. */
-const SYNC_KEYS = ["q10-saved", "q10-ct", "q10-mk", "q10-gp", "q10-w", "q10-h7", "q10-cs", "q10-csx", "q10-mau"];
+const SYNC_KEYS = ["q10-saved", "q10-projects", "q10-ct", "q10-mk", "q10-gp", "q10-w", "q10-h7", "q10-cs", "q10-csx", "q10-mau"];
 let syncRef = null, syncState = "off", syncTimer = null, syncBusy = false;
 function syncMsg() {
   return { off: "", wait: "☁ Đang kết nối đồng bộ…", on: "☁ Đồng bộ theo tài khoản Claude: mục đã lưu, thông số tra, dự án nhiều khối dùng được trên mọi máy đăng nhập tài khoản này", saving: "☁ Đang lưu lên tài khoản…", err: "☁ Chưa đồng bộ được — dữ liệu vẫn lưu trên máy này" }[syncState] || "";
@@ -1741,7 +1858,7 @@ function syncPush() {
   }, 1500);
 }
 function syncReload() {
-  saved = store.get("q10-saved", []);
+  saved = store.get("q10-saved", []); projs = store.get("q10-projects", []); if (!Array.isArray(projs)) projs = [];
   ctV = Object.assign({}, DEF, store.get("q10-ct", {})); if (!TI[ctV.id]) ctV.id = DEF.id;
   if (!Array.isArray(ctV.mix) || ctV.mix.length !== 3 || !ctV.mix.every(r => Array.isArray(r) && TI[r[0]])) ctV.mix = JSON.parse(JSON.stringify(DEF.mix));
   mkV = store.get("q10-mk", null); if (!mkV || !Array.isArray(mkV.parts) || !mkV.parts.every(x => x && TI[x.id])) mkV = JSON.parse(JSON.stringify(MK_DEF));
@@ -1791,6 +1908,14 @@ document.addEventListener("click", e => {
     const on = saved.includes(id); star.setAttribute("aria-pressed", on); star.setAttribute("aria-label", on ? "Bỏ lưu" : "Lưu mục này"); return; }
   const rf = e.target.closest("[data-ref]"); if (rf) { e.preventDefault(); q.value = resolveRef(rf.dataset.ref); clearQ.hidden = false; renderSearch(q.value); window.scrollTo(0, 0); return; }
   if (e.target.id === "ctcopy") { copyText(ctText(), "ctmsg"); return; }
+  if (e.target.id === "ctprint") { ctPrint(); return; }
+  if (e.target.id === "ctdl") { ctDownload(); return; }
+  if (e.target.id === "pj-save") { pjSave(false); return; }
+  if (e.target.id === "pj-new") { pjSave(true); return; }
+  if (e.target.id === "pj-blank") { pjBlank(); return; }
+  { const o = e.target.closest && e.target.closest("[data-pj-open]"); if (o) { pjOpen(o.dataset.pjOpen); return; } }
+  { const o = e.target.closest && e.target.closest("[data-pj-dup]"); if (o) { pjDup(o.dataset.pjDup); return; } }
+  { const o = e.target.closest && e.target.closest("[data-pj-del]"); if (o) { pjDel(o.dataset.pjDel); return; } }
   if (e.target.id === "mkcopy") { copyText(mkText(), "mkmsg"); return; }
   if (e.target.id === "mkadd") { mkV.parts.push({ id: "chung-cu", ten: "Khối " + (mkV.parts.length + 1), n: 5, h: 16, dt1: 1000, th: 3.3, hl: false, ham: false, hang: "C2", cho: 0 }); store.set("q10-mk", mkV); renderMK(); return; }
   if (e.target.id === "mkreset") { mkV = JSON.parse(JSON.stringify(MK_DEF)); store.set("q10-mk", mkV); renderMK(); return; }
@@ -1811,6 +1936,7 @@ backBtn.addEventListener("click", () => go("home"));
 document.addEventListener("input", e => {
   const el = e.target;
   if (el.id === "ctq") { ctQ = el.value; document.getElementById("ctlist").innerHTML = ctList(); return; }
+  if (el.id === "ct-ten") { ctV.ten = el.value; store.set("q10-ct", ctV); return; }
   if (el.dataset && el.dataset.mix !== undefined && el.tagName === "INPUT") { const n = parseNum(el.value); ctV.mix[+el.dataset.mix][1] = n === "" ? 0 : Math.max(0, n); store.set("q10-ct", ctV); document.getElementById("mixres").innerHTML = mixHTML(); return; }
   if (el.dataset && el.dataset.k && el.tagName === "INPUT" && el.type !== "checkbox") { ctSync(false); return; }
   if (el.dataset && el.dataset.w) { const n = parseNum(el.value); wV[el.dataset.w] = n === "" ? 0 : Math.max(0, n); store.set("q10-w", wV); const pos = el.selectionStart; renderWater(); const ne = document.getElementById(el.id); if (ne) { ne.focus(); try { ne.setSelectionRange(pos, pos); } catch (x) {} } return; }

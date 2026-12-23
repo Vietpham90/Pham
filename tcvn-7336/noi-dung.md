@@ -280,7 +280,7 @@ Thêm để thử nghiệm: ≥ **2 lần** số đầu phun trên diện tích 
 
 ## Cấp nước cho cụm và kết hợp họng nước trong nhà
 
-- Cụm thiết bị Sprinkler phải có **02 đường cấp**; từ 02 cụm trở lên được dùng đường cấp thứ hai có van khóa từ cụm bên cạnh, khi đó ống chính **nối vòng** (5.2.24).
+- Cụm thiết bị Sprinkler phải có **02 đường cấp**; từ 02 cụm trở lên được dùng đường cấp thứ hai có van khóa từ cụm bên cạnh, khi đó ống chính **nối vòng**, có van bằng tay trước van báo động và van ngăn cách giữa các van báo động (5.2.24).
 - Kết hợp họng nước trong nhà: áp suất tại họng **≤ 0,4 MPa**, lớn hơn phải giảm áp (5.2.23).
 - Van khóa trên ống cấp vào bơm, ống cung cấp, ống chính: giám sát **trực quan và tự động** trạng thái đóng mở (5.1.15).
 - Khu vực bảo vệ phải có chỗ thoát nước khi thử nghiệm, vận hành (5.1.16).
@@ -618,6 +618,7 @@ Chỉ là quan hệ **gần đúng** để chọn sơ bộ; vẫn phải tính t
 | Q<sub>s</sub>, Q<sub>d</sub>, Q<sub>TN</sub> | Lưu lượng Sprinkler, màn nước, họng nước trong nhà |
 
 - Tính gần đúng: tổn thất cục bộ (cả bộ điều khiển) = **20 %** tổn thất dọc đường; hệ bọt nồng độ đến 10 % không cần tính (B.3.13).
+- **Kiểm tra cả hai điều kiện:** đủ cường độ tại đầu phun chủ đạo **và** tổng lưu lượng ≥ lưu lượng tối thiểu Bảng 1, 2, 3 (B.1.9, B.3.1). Ví dụ nhóm 2, L = 4 m: 8 đầu phun × 1,92 l/s = 15,4 l/s, chưa đủ 30 l/s.
 - Áp suất tại bộ điều khiển ≤ 1 MPa (B.3.14).
 - Bơm chung với họng nước trong nhà: lưu lượng bằng **tổng** hai hệ (B.3.8); thời gian họng nước lấy bằng thời gian hệ chữa cháy tự động (B.3.16).
 

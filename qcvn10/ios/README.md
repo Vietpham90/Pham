@@ -21,6 +21,10 @@
 
 Với Apple ID miễn phí, ứng dụng hết hạn sau **7 ngày**; chỉ cần cắm máy và bấm Run lại. Tài khoản Developer trả phí thì hạn 1 năm và phân phối được qua TestFlight.
 
+## In và tải phiếu tra cứu
+
+Trong ứng dụng, nút **In / Lưu PDF** mở hộp thoại in của iOS (chọn máy in AirPrint, hoặc chụm hai ngón trên bản xem trước → **Chia sẻ → Lưu vào Tệp** để có PDF). Nút **Tải phiếu (HTML)** mở bảng chia sẻ để lưu vào Tệp, gửi AirDrop, Mail, Zalo…
+
 ## Nếu Xcode không mở được dự án
 
 Tệp `project.pbxproj` được viết tay. Nếu Xcode báo lỗi, tạo lại bằng XcodeGen:

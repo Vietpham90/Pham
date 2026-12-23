@@ -243,6 +243,18 @@ const { chromium } = require("playwright");
     check(await q.evaluate(() => !ctV.pid && !ctV.ten), "tra từ ô tìm kiếm không ghi đè dự án đang mở");
     await c.close();
   }
+  // 10. Ứng dụng iOS: nút In / Tải phiếu chuyển cho Swift qua webkit.messageHandlers.pccc
+  {
+    const c = await b.newContext({ viewport: { width: 390, height: 844 } }); const q = await c.newPage(); q.on("pageerror", e => errs.push("pageerror " + e));
+    await q.addInitScript(() => { window.__m = []; window.webkit = { messageHandlers: { pccc: { postMessage: m => window.__m.push({ k: m.kind, f: m.filename || "", n: (m.html || "").length, sheet: !!document.querySelector("#print-sheet .rp-sheet") }) } } }; window.print = () => window.__m.push({ k: "window.print" }); });
+    await q.goto(file + "#cong-trinh"); await q.waitForTimeout(100);
+    await q.click("#ctprint"); await q.waitForTimeout(120); await q.click("#ctdl"); await q.waitForTimeout(120);
+    const m = await q.evaluate(() => window.__m);
+    check(m.length === 2 && m[0].k === "print" && m[0].sheet && m[1].k === "share" && /^phieu-pccc-.*\.html$/.test(m[1].f) && m[1].n > 20000, "iOS: In và Tải phiếu gọi sang ứng dụng (" + JSON.stringify(m.map(x => x.k)) + ")");
+    await q.evaluate(() => window.ctPrintDone && window.ctPrintDone());
+    check(await q.evaluate(() => !document.body.classList.contains("printing")), "iOS: in xong trả lại giao diện");
+    await c.close();
+  }
   errs.forEach(e => console.log("✗", e));
   console.log(`${ok.length}/${ok.length + errs.length} kiểm tra giao diện đạt`);
   await b.close(); process.exit(errs.length ? 1 : 0);

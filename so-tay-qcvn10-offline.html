@@ -654,7 +654,7 @@ function renderHome() {
     <ul class="toc">${ORDER.map(id => { const m = META[id]; return `<li><button data-go="${id}"><span class="num ${m.c}">${m.n}</span><span><b>${m.t}</b><span class="d">${m.d}</span></span>${chev}</button></li>`; }).join("")}</ul>
     <p class="disclaimer">Đối chiếu với bản QCVN 10:2025/BCA ban hành kèm Thông tư 103/2025/TT-BCA ngày 04/11/2025. Mỗi giá trị kèm số điều, số bảng để tra nguyên văn; sổ tay không thay thế văn bản quy chuẩn.</p>
     <div class="mau" role="group" aria-label="Màu nền">${[["be", "Nền be"], ["toi", "Nền tối"], ["may", "Theo máy"]].map(([k, l]) => `<button data-mau="${k}" aria-pressed="${mauGet() === k}">${l}</button>`).join("")}</div>
-    <p class="ver">Phiên bản v60 · cập nhật 15/12/2026</p>
+    <p class="ver">Phiên bản v61 · cập nhật 23/12/2026</p>
     <p class="sync" id="syncst">${syncMsg()}</p>`;
   window.scrollTo(0, 0);
 }
@@ -2128,11 +2128,13 @@ function ctReport() {
   body.querySelectorAll("[id]").forEach(x => { if (!x.closest("svg")) x.removeAttribute("id"); });
   return `<div class="rp-sheet"><header class="rp-head"><small>QCVN 10:2025/BCA · QCVN 06:2022/BXD · QCVN 13:2018/BXD</small><h1>PHIẾU TRA CỨU TRANG BỊ PHÒNG CHÁY CHỮA CHÁY</h1>
 <p class="rp-proj">Dự án: ${ctV.ten ? `<b>${esc(ctV.ten)}</b>` : "<i>(chưa đặt tên)</i>"}</p>
-<dl class="rp-meta"><dt>Loại công trình</dt><dd>${esc(t.n)}${t.g ? ` (${esc(t.g)})` : ""}</dd><dt>Ngày lập</dt><dd>${esc(day)}</dd><dt>Sổ tay</dt><dd>v60</dd></dl></header>
+<dl class="rp-meta"><dt>Loại công trình</dt><dd>${esc(t.n)}${t.g ? ` (${esc(t.g)})` : ""}</dd><dt>Ngày lập</dt><dd>${esc(day)}</dd><dt>Sổ tay</dt><dd>v61</dd></dl></header>
 <section class="rp-in"><h2>1. Thông số đầu vào</h2><table><tbody>${inp.rows.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table>${inp.ticks.length ? `<p class="rp-ticks"><b>Đã chọn:</b> ${inp.ticks.map(esc).join(" · ")}</p>` : ""}</section>
 <section class="rp-out"><h2>2. Kết quả tra cứu</h2>${body.innerHTML}</section>
-<footer class="rp-foot"><p>Phiếu lập tự động từ Sổ tay QCVN 10:2025/BCA (v60) lúc ${esc(day)}. Kết quả để tham khảo khi thiết kế; đối chiếu nguyên văn quy chuẩn trước khi dùng trong hồ sơ.</p><div class="rp-sign"><span>Người lập</span><span>Người kiểm tra</span></div></footer></div>`;
+<footer class="rp-foot"><p>Phiếu lập tự động từ Sổ tay QCVN 10:2025/BCA (v61) lúc ${esc(day)}. Kết quả để tham khảo khi thiết kế; đối chiếu nguyên văn quy chuẩn trước khi dùng trong hồ sơ.</p><div class="rp-sign"><span>Người lập</span><span>Người kiểm tra</span></div></footer></div>`;
 }
+// Ứng dụng iOS (WKWebView): window.print và tải Blob không chạy — chuyển cho mã Swift qua messageHandlers.pccc
+const nativeBridge = () => { try { return window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.pccc || null; } catch (e) { return null; } };
 function setMsg(id, s) { const m = document.getElementById(id); if (m) m.textContent = s; }
 function ctPrint() {
   let host = document.getElementById("print-sheet");
@@ -2141,6 +2143,8 @@ function ctPrint() {
   document.body.classList.add("printing");
   const done = () => { document.body.classList.remove("printing"); host.innerHTML = ""; window.removeEventListener("afterprint", done); };
   window.addEventListener("afterprint", done);
+  const nb = nativeBridge();
+  if (nb) { window.ctPrintDone = done; try { nb.postMessage({ kind: "print", title: "Phiếu tra cứu PCCC — " + (ctV.ten || TI[ctV.id].n) }); } catch (e) { done(); setMsg("ctmsg", "Không mở được hộp thoại in."); } return; }
   setTimeout(() => { try { window.print(); } catch (e) { done(); setMsg("ctmsg", "Trình duyệt không cho in — dùng nút Tải phiếu (HTML)."); } }, 60);
 }
 function slugName(s) { return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[đĐ]/g, "d").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase().slice(0, 60); }
@@ -2154,6 +2158,8 @@ function ctReportFile() {
 }
 async function ctDownload() {
   const { html, filename } = ctReportFile();
+  const nb = nativeBridge();
+  if (nb) { try { nb.postMessage({ kind: "share", filename, html }); setMsg("ctmsg", "Chọn nơi lưu hoặc gửi phiếu " + filename); } catch (e) { setMsg("ctmsg", "Không chia sẻ được phiếu."); } return; }
   let dl = null;
   try { if (window.claude && window.claude.use) dl = await Promise.race([window.claude.use("downloads"), new Promise(r => setTimeout(() => r(null), 1500))]); } catch (e) { dl = null; }
   if (dl) {

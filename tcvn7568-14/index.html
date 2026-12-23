@@ -1,0 +1,1320 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>TCVN 7568-14 Bỏ túi</title>
+<meta name="claude:search" content="Sổ tay tra cứu nhanh tiêu chuẩn báo cháy TCVN 7568-14:2025 dạng ứng dụng di động. Tra khoảng cách đầu báo, vùng, nút ấn, còi đèn, tủ trung tâm, cáp; xem nguyên văn điều khoản; tính bố trí đầu báo, sụt áp, số còi, ắc quy và checklist hồ sơ thiết kế. Giao diện thẻ đỏ, có hình minh họa mặt bằng và mặt cắt.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: app shell — rounded red header with search, card sections, floating glass tab bar; 560px column */
+:root{
+  --bg:#eef0f3; --surface:#ffffff; --glass:rgba(255,255,255,.86); --paper:#fbfbfc; --paper2:#f2f3f5; --grid:#e9ebef;
+  --fg:#15171c; --muted:#5f6573; --line:#e4e6eb; --dim:#6b7280; --ink-soft:#9aa0ab;
+  --accent:#d22630; --accent-soft:#fdeced; --on-accent:#ffffff; --amber:#9a5800; --amber-soft:#fff2dc; --ok:#126a3c; --ok-soft:#e5f4eb; --chip:#f0f1f4;
+  --shadow:0 1px 2px rgba(20,24,33,.05),0 6px 18px rgba(20,24,33,.06);
+  --brand-a:#a9111a; --brand-b:#e2452f;
+  --f-ui:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-num:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1014; --surface:#181b21; --glass:rgba(24,27,33,.86); --paper:#14171c; --paper2:#1f232a; --grid:#1d2128;
+  --fg:#eceef2; --muted:#9aa1ad; --line:#2a2e36; --dim:#9aa1ad; --ink-soft:#5d6470;
+  --accent:#ff5d55; --accent-soft:#3a1c1e; --on-accent:#230a0a; --amber:#f0a83c; --amber-soft:#33281a; --ok:#4cc38a; --ok-soft:#12291d; --chip:#232730;
+  --shadow:0 0 0 1px #262a32; --brand-a:#8e0f16; --brand-b:#c8382a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1014; --surface:#181b21; --glass:rgba(24,27,33,.86); --paper:#14171c; --paper2:#1f232a; --grid:#1d2128;
+  --fg:#eceef2; --muted:#9aa1ad; --line:#2a2e36; --dim:#9aa1ad; --ink-soft:#5d6470;
+  --accent:#ff5d55; --accent-soft:#3a1c1e; --on-accent:#230a0a; --amber:#f0a83c; --amber-soft:#33281a; --ok:#4cc38a; --ok-soft:#12291d; --chip:#232730;
+  --shadow:0 0 0 1px #262a32; --brand-a:#8e0f16; --brand-b:#c8382a; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--brand-a)}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:calc(env(safe-area-inset-top,0px) - var(--hdr-hide,63px));z-index:20;color:#fff;border-radius:0 0 24px 24px;
+  background:radial-gradient(circle at 96% -10%,rgba(255,255,255,.16) 0 54px,transparent 55px),radial-gradient(circle at 96% -10%,rgba(255,255,255,.09) 0 96px,transparent 97px),radial-gradient(circle at 96% -10%,rgba(255,255,255,.05) 0 140px,transparent 141px),linear-gradient(135deg,var(--brand-a),var(--brand-b));
+  box-shadow:0 6px 20px rgba(169,17,26,.22)}
+header.top .wrap{padding-block:14px 16px;display:flex;flex-direction:column;gap:12px}
+.brand{display:flex;flex-direction:column;gap:1px}
+.brand span{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.82}
+.brand h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);color:var(--muted);border-radius:14px;padding:0 12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.search svg{flex:none}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--fg);font:inherit;font-size:16px;padding:11px 0;outline:none}
+.search input::placeholder{color:var(--muted)}
+.search:focus-within{box-shadow:0 0 0 3px rgba(255,255,255,.55),0 2px 10px rgba(0,0,0,.12)}
+.search button{border:0;background:var(--chip);color:var(--muted);font-size:16px;cursor:pointer;width:26px;height:26px;border-radius:50%;line-height:1}
+main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+main .wrap{padding-block:18px;display:flex;flex-direction:column;gap:22px}
+section[data-view]{display:flex;flex-direction:column;gap:22px}
+h2{margin:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent);flex:none}
+h3{margin:4px 0 0;font-size:15px;font-weight:700;text-wrap:balance}
+.group{display:flex;flex-direction:column;gap:10px}
+.list{background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:13px 16px;border-top:1px solid var(--line);align-items:center}
+.row:first-child{border-top:0}
+.row .k{min-width:0}
+.row .k b{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.row .k small{color:var(--muted);font-size:12.5px}
+.row .v{font-family:var(--f-num);font-weight:700;font-size:13px;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:4px 9px;text-align:right;font-variant-numeric:tabular-nums;max-width:46vw;line-height:1.35}
+.ref{font-family:var(--f-num);font-size:10.5px;color:var(--muted);background:var(--chip);border-radius:6px;padding:1px 6px;margin-left:4px;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:var(--surface);border:0;box-shadow:var(--shadow);border-radius:16px;padding:14px 14px 13px;display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:inherit;cursor:pointer;position:relative;overflow:hidden;transition:transform .12s}
+.kpi:active{transform:scale(.98)}
+.kpi::after{content:"";position:absolute;right:-18px;top:-18px;width:56px;height:56px;border-radius:50%;border:2px solid var(--accent-soft);box-shadow:0 0 0 8px var(--surface),0 0 0 10px var(--accent-soft)}
+.kpi .n{font-family:var(--f-num);font-size:25px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.15;position:relative;z-index:1}
+.kpi .n small{font-size:13px;color:var(--muted);font-weight:500}
+.kpi .l{font-size:12.5px;color:var(--muted);line-height:1.35;position:relative;z-index:1}
+.kpi.tools{background:var(--fg);color:var(--bg)}
+.kpi.tools::after{display:none}
+.kpi.tools .n{color:var(--bg)}
+.kpi.tools .l{color:var(--bg);opacity:.72}
+.kpi:focus-visible,.tab:focus-visible,.seg button:focus-visible,.calc input:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{background:var(--amber-soft);color:var(--fg);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5}
+.note b{color:var(--amber)}
+.scroll{overflow-x:auto;background:var(--surface);border-radius:16px;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:10px 14px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;background:var(--chip)}
+td.num{font-family:var(--f-num);font-weight:700;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:2px;overflow-x:auto;padding:4px;background:var(--chip);border-radius:14px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;border-radius:10px;padding:10px 12px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--accent-soft);color:var(--accent)}
+.pill.h{background:var(--amber-soft);color:var(--amber)}
+.pill.f{background:var(--chip);color:var(--fg)}
+.pills .sep{font-size:12px;color:var(--muted);margin:0 -2px}
+.calc{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:14px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.calc label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+.calc input,.calc select{font:inherit;font-family:var(--f-num);font-size:16px;color:var(--fg);background:var(--bg);border:1px solid transparent;border-radius:10px;padding:9px 10px;width:100%;min-width:0}
+.calc input:focus,.calc select:focus{border-color:var(--accent);outline:none;background:var(--surface)}
+.calc select{font-family:var(--f-ui);font-size:16px}
+.result{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--accent-soft);border-radius:12px;padding:12px 14px}
+.result .big{font-family:var(--f-num);font-size:30px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.result .desc{font-size:13px;color:var(--muted);text-align:right}
+.formula{font-family:var(--f-num);font-size:12px;color:var(--muted);background:var(--chip);border-radius:10px;padding:9px 11px;overflow-x:auto;white-space:nowrap;line-height:1.6}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-top:1px solid var(--line);cursor:pointer}
+.check:first-child{border-top:0}
+.check input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin-top:1px}
+.check span{font-size:14px}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.empty{color:var(--muted);text-align:center;padding:24px 12px;font-size:14px}
+mark{background:var(--amber-soft);color:inherit;border-radius:3px;padding:0 1px}
+nav.tabs{position:fixed;z-index:20;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:536px;margin:0 auto;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.14)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(6,1fr);padding:6px 4px}
+.tab{border:0;background:none;color:var(--muted);font:inherit;font-size:10.5px;white-space:nowrap;min-width:0;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;cursor:pointer;border-radius:14px}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;padding:3px 10px;box-sizing:content-box;border-radius:12px;transition:background .15s}
+.tab[aria-selected="true"]{color:var(--accent)}
+@media (max-width:360px){.tab{font-size:9.5px;letter-spacing:-.01em}}
+.tab[aria-selected="true"] svg{background:var(--accent-soft)}
+/* figures */
+.fig{margin:0;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.fig svg{width:100%;height:auto;display:block;background:var(--paper)}
+.fig figcaption{font-size:12.5px;color:var(--muted);padding:11px 14px 13px;line-height:1.5;border-top:1px solid var(--line)}
+.fig figcaption b{color:var(--fg)}
+.fig text{font:500 11px var(--f-ui);fill:var(--fg)}
+.fig .lb{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.fig .m{fill:var(--muted)} .fig .b{font-weight:700}
+.fig .n{font-family:var(--f-num);font-size:10.5px;font-weight:700}
+.fig .na{font-family:var(--f-num);font-size:10.5px;font-weight:700;fill:var(--accent)}
+.fig .nb{font-family:var(--f-num);font-size:10.5px;font-weight:700;fill:var(--amber)}
+.fig .cap{font-size:10px;font-weight:700;letter-spacing:.08em;fill:var(--muted)}
+.fig .paper{fill:url(#grid)}
+.fig .hatch{fill:url(#hatch);stroke:var(--fg);stroke-width:1.2}
+.fig .wl{stroke:var(--fg);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig .wl3{stroke:var(--fg);stroke-width:3.5;fill:none;stroke-linejoin:round}
+.fig .dim{stroke:var(--dim);stroke-width:1;fill:none;marker-start:url(#ars);marker-end:url(#ar)}
+.fig .tick{stroke:var(--dim);stroke-width:1;fill:none}
+.fig .ext{stroke:var(--dim);stroke-width:.8;fill:none;stroke-dasharray:2 2.5}
+.fig .acl{stroke:var(--accent);stroke-width:2;fill:none;stroke-linecap:round;marker-end:url(#ara)}
+.fig .band{stroke:var(--accent);stroke-opacity:.3;stroke-width:9;fill:none;stroke-linecap:round}
+.fig .cov{fill:url(#cov);stroke:var(--accent);stroke-opacity:.45;stroke-width:1;stroke-dasharray:4 3}
+.fig .cz{fill:var(--amber);fill-opacity:.14;stroke:var(--amber);stroke-width:1.2;stroke-dasharray:4 3}
+.fig .room{fill:var(--surface)}
+.fig .za{fill:var(--accent-soft);stroke:var(--fg);stroke-width:2}
+.fig .zb{fill:var(--amber-soft);stroke:var(--fg);stroke-width:2}
+.fig .rack{fill:var(--paper2);stroke:var(--ink-soft);stroke-width:1}
+.fig .box{fill:var(--amber-soft);stroke:var(--amber);stroke-width:.8}
+.fig .dev{fill:var(--surface);stroke:var(--fg);stroke-width:1.6}
+.fig .badge{fill:var(--fg)} .fig .badge.a{fill:var(--accent)} .fig .badge.b{fill:var(--amber)}
+.fig .bt{fill:var(--surface);font-weight:800;font-size:10px}
+.fig .glow{stroke:var(--accent);stroke-opacity:.16;stroke-width:9;fill:none;stroke-linecap:round}
+.fig .beam{stroke:var(--accent);stroke-width:1.8;fill:none;stroke-dasharray:6 4}
+.fig .acf{fill:var(--accent)} .fig .amf{fill:var(--amber)} .fig .okf{fill:var(--ok)}
+.devs{display:flex;flex-direction:column;gap:8px}
+.dev{border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.dev-h{display:flex;gap:8px;align-items:center}
+.dev-h input{flex:1;min-width:0;font:inherit;font-weight:700;font-size:16px;color:var(--fg);background:transparent;border:0;border-bottom:1px dashed var(--line);padding:2px 0;border-radius:0}
+.dev-h input:focus{outline:none;border-bottom-color:var(--accent);background:transparent}
+.rm{border:0;background:var(--surface);color:var(--muted);width:28px;height:28px;border-radius:9px;font-size:17px;line-height:1;cursor:pointer;flex:none}
+.dev-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.dev-f label{font-size:10.5px;gap:3px}
+.dev-f input{font-size:16px;padding:7px 6px;background:var(--surface)}
+.dev-s{font-size:11.5px;color:var(--muted);font-family:var(--f-num)}
+.dev-s b{color:var(--fg)}
+.addrow{display:flex;gap:8px}
+.addrow select{flex:1;min-width:0}
+.btn{min-height:42px;border:0;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:700;font-size:14px;border-radius:11px;padding:10px 15px;cursor:pointer;flex:none}
+.btn.ghost{background:var(--chip);color:var(--fg)}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cell{background:var(--bg);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.cell span{font-size:11px;color:var(--muted);font-weight:600}
+.cell b{font-family:var(--f-num);font-size:17px;font-variant-numeric:tabular-nums}
+.cell.hi{background:var(--accent);} .cell.hi span{color:var(--on-accent)} .cell.hi b{color:var(--on-accent);font-size:24px}
+.cell.wide{grid-column:1/-1}
+@keyframes flash{0%,40%{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft)}100%{box-shadow:inset 0 0 0 2px transparent}}
+.flash{animation:flash 1.6s ease-out}
+.verdict{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)} .verdict.bad{background:var(--accent-soft);color:var(--accent)} .verdict.na{background:var(--chip);color:var(--muted)} .verdict.warn{background:var(--amber-soft);color:var(--amber)}
+.checks{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.checks>div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);font-size:13px}
+.checks>div:first-child{border-top:0}
+.checks small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+.steps{margin:0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.55;display:flex;flex-direction:column;gap:2px}
+.steps b{color:var(--fg)}
+.assume{font-size:12px;color:var(--amber);background:var(--amber-soft);border-radius:10px;padding:8px 11px;line-height:1.45}
+.assume b{color:var(--amber)}
+.fields .wide{grid-column:1/-1}
+.fields.f3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chk{flex-direction:row!important;align-items:center;gap:8px!important;font-size:13px!important;color:var(--fg)!important}
+.chk input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.rowcard{border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.rowcard .dev-f{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rowcard .chips{display:flex;flex-wrap:wrap;gap:5px}
+.rowcard .chips .verdict{font-size:11.5px;padding:2px 8px;font-weight:700}
+.planbox{border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:none}
+.planbox svg{display:block;width:100%;height:auto;background:var(--paper)}
+#tseg{display:grid;grid-template-columns:repeat(6,1fr);overflow:visible}
+#tseg button{grid-column:span 2;padding:10px 4px;font-size:13px;white-space:normal;line-height:1.25;min-height:44px}
+#tseg button:nth-child(4),#tseg button:nth-child(5){grid-column:span 3}
+.result{flex-wrap:wrap;row-gap:8px}
+.result .big{white-space:nowrap}
+.result>div:first-child{min-width:0;flex:1 1 auto}
+.rowcard .chips{min-width:0}
+.rowcard .chips .verdict{white-space:normal;line-height:1.3}
+.rowcard .fields>*{min-width:0}
+.addrow{flex-wrap:wrap}
+.addrow .btn{flex:1 1 auto}
+.addrow select{flex:1 1 180px}
+.ref.lk{cursor:pointer;color:var(--accent);background:var(--accent-soft);text-decoration:none}
+.ref.lk:hover,.ref.lk:focus-visible{outline:1px solid var(--accent);outline-offset:0}
+h2 .ref.lk{font-size:11px;letter-spacing:0;margin-left:0;text-transform:none}
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet-bg{position:absolute;inset:0;background:rgba(10,12,16,.45)}
+.sheet-card{position:relative;width:100%;max-width:600px;max-height:82vh;display:flex;flex-direction:column;background:var(--surface);border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+.sheet-h{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:14px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.sheet-h h3{margin:2px 0 0;font-size:16px}
+.sheet-k{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sheet-crumb{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.sheet{overscroll-behavior:contain}
+.sheet-b{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;overflow:auto;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));font-size:14.5px;line-height:1.6}
+.sheet-b p{margin:0 0 9px}
+.sheet-b .cl{font-family:var(--f-num);font-size:12px;font-weight:700;color:var(--accent);margin:12px 0 4px}
+.sheet-b .cl b{font-family:var(--f-ui);color:var(--fg);font-size:13.5px;margin-left:6px}
+.sheet-b .nt{font-size:13px;color:var(--muted)}
+.sheet-b .hl{background:var(--amber-soft);border-radius:6px;padding:2px 6px;margin-left:-6px;margin-right:-6px}
+.sheet-b .src{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+.chkgrp{display:flex;flex-direction:column;gap:6px}
+.chkgrp h3{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:6px 2px 0}
+.chkgrp h3 span{font-family:var(--f-num);font-size:12px;color:var(--muted);font-weight:700}
+.foot{font-size:12px;color:var(--muted);text-align:center;padding-top:4px}
+@media (prefers-reduced-motion:no-preference){section[data-view]{animation:in .2s ease-out}@keyframes in{from{transform:translateY(6px)}to{transform:none}}}
+</style>
+
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+<pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" style="fill:var(--paper)"/><path d="M12 0H0V12" style="fill:none;stroke:var(--grid);stroke-width:.7"/></pattern>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--paper2)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--ink-soft);stroke-width:1.1"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5L10 5L0 8.5z" style="fill:var(--dim)"/></marker>
+<marker id="ars" viewBox="0 0 10 10" refX="0.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 1.5L0 5L10 8.5z" style="fill:var(--dim)"/></marker>
+<marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5L10 5L0 8.5z" style="fill:var(--accent)"/></marker>
+<radialGradient id="cov"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.2"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:.03"/></radialGradient>
+<symbol id="smk" viewBox="-8 -8 16 16"><circle r="6.8" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/><circle r="2.5" style="fill:var(--accent)"/></symbol>
+<symbol id="ht" viewBox="-8 -8 16 16"><rect x="-6.6" y="-6.6" width="13.2" height="13.2" rx="3" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/><path d="M-3.2 2.6L0 -2.8L3.2 2.6" style="fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/></symbol>
+<symbol id="sdet" viewBox="-12 -4 24 10"><rect x="-10" y="-3" width="20" height="5" rx="1.5" style="fill:var(--fg)"/><path d="M-7 2h14l-2 3.5h-10z" style="fill:var(--accent)"/></symbol>
+<symbol id="fl" viewBox="-9 -9 18 18"><rect x="-7.5" y="-7.5" width="15" height="15" rx="3.5" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/><path d="M0 4.6c-2.6 0-3.8-1.7-3.8-3.4 0-2 1.6-3 2.2-5 .9 1 1 2.2 1.7 2.6.4-.8.5-1.6.4-2.4 1.9 1.3 3.3 3 3.3 4.8 0 1.8-1.4 3.4-3.8 3.4z" style="fill:var(--accent)"/></symbol>
+<linearGradient id="cone" x1="0" x2="1"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.26"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:.04"/></linearGradient>
+<linearGradient id="cone2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--amber);stop-opacity:.2"/><stop offset="1" style="stop-color:var(--amber);stop-opacity:.05"/></linearGradient>
+</defs></svg>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span>Sổ tay hệ thống báo cháy</span><h1>TCVN 7568-14:2025</h1></div>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="text" enterkeyhint="search" placeholder="Tìm: khói, nút ấn, dBA, ắc quy…" autocomplete="off" aria-label="Tìm trong tiêu chuẩn">
+      <button id="clear" type="button" aria-label="Xoá tìm kiếm" hidden>×</button>
+    </div>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" hidden><div class="sheet-bg" data-close></div><div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="sheet-h"><div><div class="sheet-k">TCVN 7568-14:2025 · nguyên văn</div><h3 id="sh-t"></h3><div class="sheet-crumb" id="sh-c"></div></div><button type="button" class="rm" data-close aria-label="Đóng">×</button></div><div class="sheet-b" id="sh-b" tabindex="0" aria-label="Nội dung điều khoản"></div></div></div>
+<script type="application/json" id="tcdata">[{"n": "4.1", "t": "Yêu cầu về thiết kế, lựa chọn hệ thống báo cháy", "p": []}, {"n": "4.1.1", "t": "", "p": ["Việc thiết kế, lắp đặt hệ thống báo cháy phải tuân thủ các yêu cầu, quy định của các tiêu chuẩn hiện hành có liên quan."]}, {"n": "4.1.2", "t": "", "p": ["Hệ thống báo cháy phải đáp ứng những yêu cầu sau:", "- Phát hiện cháy nhanh chóng theo chức năng đã được đề ra;", "- Chuyển tín hiệu khi phát hiện cháy thành tín hiệu báo động rõ ràng để những người xung quanh có thể thực hiện ngay các biện pháp thích hợp;", "- Có khả năng chống nhiễu tốt;", "- Hệ thống báo hiệu nhanh chóng và rõ ràng mọi trường hợp;", "- Không bị ảnh hưởng bởi các hệ thống khác lắp đặt chung hoặc riêng rẽ;", "- Không bị tê liệt một phần hay toàn bộ do cháy gây ra trước khi phát hiện ra cháy."]}, {"n": "4.1.3", "t": "", "p": ["Hệ thống báo cháy phải bảo đảm độ tin cậy và thực hiện đầy đủ các chức năng đã được thiết kế."]}, {"n": "4.1.4", "t": "", "p": ["Những tác động bên ngoài gây ra sự cố cho một bộ phận của hệ thống không được gây ra những sự cố tiếp theo trong hệ thống."]}, {"n": "4.1.5", "t": "", "p": ["Khi lựa chọn loại đầu báo cháy cần lưu ý các vấn đề sau:"]}, {"n": "4.1.5.1", "t": "", "p": ["Chọn loại đầu báo cháy khói có độ nhạy phù hợp đối với các loại khói khác nhau."]}, {"n": "4.1.5.2", "t": "", "p": ["Sử dụng đầu báo lửa tại những nơi:", "- Khi xảy ra cháy ở giai đoạn ban đầu của đám cháy có xuất hiện ngọn lửa hoặc bề mặt quá nhiệt (thường là trên 600 °C);", "- Khi xuất hiện ngọn lửa ở các phòng có chiều cao vượt quá giới hạn cho việc sử dụng đầu báo khói hoặc nhiệt;", "- Khi tốc độ phát triển đám cháy nhanh, thời điểm phát hiện cháy bởi các loại đầu báo cháy khác không bảo đảm yêu cầu bảo vệ người và tài sản."]}, {"n": "4.1.5.3", "t": "", "p": ["Độ nhạy của đầu báo cháy lửa phải tương ứng với phổ phát xạ của ngọn lửa tạo bởi các vật liệu cháy nằm trong vùng bảo vệ."]}, {"n": "4.1.5.4", "t": "", "p": ["Sử dụng đầu báo nhiệt ở những nơi khi xảy ra cháy ở giai đoạn ban đầu của đám cháy chủ yếu phát sinh nhiệt và khi sử dụng các đầu báo khác có thể xảy ra hiện tượng báo cháy giả."]}, {"n": "4.1.5.5", "t": "", "p": ["Không sử dụng đầu báo cháy nhiệt gia tăng hoặc đầu báo cháy nhiệt kép (nhiệt gia tăng và nhiệt cố định) trong môi trường có biến động nhiệt độ đột ngột, bất thường vượt quá 5 °C/min.", "Không sử dụng đầu báo cháy nhiệt cố định trong môi trường mà nhiệt độ không khí trong đám cháy có thể không đạt đến nhiệt độ kích hoạt đầu báo cháy hoặc đạt tới ngưỡng tác động sau một thời gian dài (vượt quá thời gian phát hiện cháy theo quy định)."]}, {"n": "4.1.5.6", "t": "", "p": ["Khi chọn đầu báo cháy nhiệt, cần lưu ý rằng ngưỡng nhiệt độ kích hoạt của đầu báo cháy nhiệt cố định, đầu báo cháy nhiệt kép phải cao hơn ít nhất 20 °C so với nhiệt độ tối đa của môi trường tại vị trí lắp đặt đầu báo cháy."]}, {"n": "4.1.5.7", "t": "", "p": ["Khi không xác định được hiện tượng đặc trưng của sự cháy trong khu vực bảo vệ, nên sử dụng kết hợp các đầu báo cháy nhạy cảm với các hiện tượng khác nhau của sự cháy hoặc đầu báo cháy hỗn hợp.", "CHÚ THÍCH: Hiện tượng đặc trưng của sự cháy là hiện tượng được phát hiện ở giai đoạn ban đầu của đám cháy (khói, lửa, nhiệt...) trong thời gian ngắn nhất."]}, {"n": "4.2", "t": "Thiết bị bổ sung", "p": []}, {"n": "4.2.1", "t": "", "p": ["Thiết bị bổ sung (ví dụ, các thiết bị đầu cuối điều khiển từ xa hoặc các màn hình hiển thị) có thể được bao gồm trong thiết kế hệ thống báo cháy hoặc được kết nối với hệ thống báo cháy."]}, {"n": "4.2.2", "t": "", "p": ["Các thiết bị bổ sung khi lắp đặt không làm ảnh hưởng đến hoạt động của hệ thống báo cháy."]}, {"n": "4.2.3", "t": "", "p": ["Trường hợp các thiết bị bổ sung hư hỏng không ảnh hưởng đến hoạt động vận hành của hệ thống báo cháy. 5. Thiết kế hệ thống báo cháy"]}, {"n": "5.1", "t": "", "p": ["Hệ thống báo cháy phải được thiết kế phù hợp với các yêu cầu của tiêu chuẩn này, các tiêu chí thiết kế phải thỏa mãn các mục tiêu về an toàn cháy và bao gồm:", "- Các điều kiện về môi trường;", "- Loại nhà và công trình;", "- Phát hiện cháy nhanh chóng theo chức năng đã được đề ra;", "- Chuyển tín hiệu khi phát hiện cháy thành tín hiệu báo động rõ ràng để những người xung quanh có thể thực hiện ngay các biện pháp thích hợp;", "- Có khả năng chống nhiễu tốt;", "- Báo hiệu nhanh chóng và rõ ràng mọi trường hợp;", "- Không bị ảnh hưởng bởi các hệ thống khác được lắp đặt chung hoặc riêng rẽ;", "- Không bị tê liệt một phần hay toàn bộ do cháy gây ra trước khi phát hiện ra cháy."]}, {"n": "5.2", "t": "", "p": ["Thiết kế có thể loại trừ các vùng không có vật liệu cháy."]}, {"n": "5.3", "t": "", "p": ["Khi không có yêu cầu thiết kế phát hiện đám cháy cho toàn bộ nhà và công trình (trừ các vùng được nêu trong 5.2), các khu vực sau có thể được bao gồm trong phạm vi thiết kế:", "- Một hoặc nhiều khoang cháy;", "- Một phần của khoang cháy;", "- Đường thoát nạn (Vùng phát hiện cháy trên đường thoát nạn có thể không phát hiện cháy từ nơi phát sinh đám cháy);", "- Thiết bị trong tòa nhà (Đầu báo cháy được lắp đặt ở trong hoặc liền kề với thiết bị)."]}, {"n": "5.4", "t": "", "p": ["Khi không có yêu cầu tự động phát hiện đám cháy và các quy định khác cho phép có thể lắp đặt một hệ thống các nút ấn báo cháy (xem 5.10)."]}, {"n": "5.5", "t": "", "p": ["Khi thiết kế hệ thống báo cháy bao gồm cả sử dụng các chức năng tùy chọn được quy định trong các tiêu chuẩn thiết bị có liên quan thì việc sử dụng chức năng tùy chọn và lý do sử dụng phải được đưa vào trong tài liệu thiết kế.", "CHÚ THÍCH: Các quy định khác có thể yêu cầu sử dụng một số chức năng tùy chọn hoặc có thể cấm sử dụng một số chức năng tùy chọn."]}, {"n": "5.6", "t": "", "p": ["Khi thiết kế phải quan tâm đến tất cả giới hạn khác bao gồm:", "a. Kích thước của các vùng phát hiện cháy và các vùng báo động cháy;", "b. Số lượng lớn nhất của các đầu báo cháy được lắp đặt trong một vùng phát hiện cháy;", "c. Các giới hạn của các thiết bị khởi động tự động và khởi động bằng tay trên mạng báo cháy;", "d. Các yêu cầu về giao tiếp đối với yêu cầu về hệ thống âm thanh dùng cho các mục đích khẩn cấp;", "e. Các yêu cầu đặc biệt đối với các mạng báo cháy có cả đầu báo cháy và thiết bị báo động cháy;", "f. Các yêu cầu đặc biệt đối với sự kết hợp của mạng thiết bị khởi động và thiết bị báo động cháy;", "g. Các yêu cầu cho các hệ thống truyền tín hiệu báo cháy và tín hiệu cảnh báo lỗi;", "h. Sử dụng vật liệu cho lắp đặt như cáp có vỏ bảo vệ các ống dẫn...; i. Lắp đặt thiết bị trong các môi trường dễ xảy ra nổ."]}, {"n": "5.7", "t": "Vùng phát hiện cháy", "p": []}, {"n": "5.7.1", "t": "Quy định chung", "p": ["Nhà và công trình phải được phân chia thành các vùng phát hiện cháy sao cho có thể xác định được một cách nhanh chóng nguồn gốc của báo động cháy từ các chỉ báo tại tủ trung tâm báo cháy và trên các đầu báo cháy."]}, {"n": "5.7.2", "t": "Các giới hạn của vùng phát hiện cháy", "p": []}, {"n": "5.7.2.1", "t": "", "p": ["Một vùng phát hiện cháy trong nhà, công trình được giới hạn không lớn hơn 2000 m² diện tích sàn liên tục (xem Vùng 1 của Hình 1); đối với khu vực sàn diện tích không liên tục, một vùng phát hiện cháy không quá 2000 m² (xem Vùng 2 của Hình 1) và phải đảm bảo điều kiện các lối vào của hai khu vực sàn liền kề có khoảng cách không lớn hơn 10 m và nhìn thấy nhau. Kích thước lớn nhất của vùng phát hiện cháy không vượt quá 100 m và được giới hạn trong một tầng nhà. Các vùng không có lối vào từ bên trong nhà phải được bố trí thành các vùng phát hiện cháy độc lập với vùng phát hiện cháy có lối vào từ bên trong nhà.", "Ví dụ về sự phân bố vùng phát hiện cháy được giới thiệu trên Hình 1.", "Thiết bị chỉ thị cho gian phòng (chỉ yêu cầu khi các cửa ra vào gian phòng bị khóa) Thiết bị chỉ thị cho gian phòng (a) Nhà công nghiệp", "Hình 1 - Ví dụ về sự phân bố vùng phát hiện cháy cho các khu vực tiếp giáp và không tiếp giáp Thiết bị chỉ thị cho gian phòng khi lối vào gian phòng bị hạn chế.", "(b) Văn phòng, thương mại, dịch vụ và nhà có công năng tương tự", "Hình 1 - Ví dụ về sự phân bố vùng phát hiện cháy cho các khu vực tiếp giáp và không tiếp giáp (kết thúc)"]}, {"n": "5.7.2.2", "t": "", "p": ["Cho phép dùng chung vùng phát hiện cháy đối với khu vực có tầng lửng, khi tầng lửng này có thể tiếp cận được từ sàn chung."]}, {"n": "5.7.2.3", "t": "", "p": ["Các đầu báo cháy bảo vệ trong các không gian bị che kín có tổng diện tích không vượt quá 500 m² cho phép kết nối vào vùng phát hiện cháy trên cùng một sàn với điều kiện là tổng số các đầu báo cháy không vượt quá 40."]}, {"n": "5.7.2.4", "t": "", "p": ["Các vùng phát hiện cháy có thể được chia nhỏ ra sao cho các tín hiệu từ các đầu báo cháy riêng biệt hoặc nhóm các đầu báo cháy có thể được chỉ thị tại tủ trung tâm báo cháy, như vậy có thể cung cấp thông tin chi tiết về vị trí phát hiện cháy."]}, {"n": "5.7.2.5", "t": "", "p": ["Một vùng phát hiện cháy chỉ cho phép thuộc một vùng báo động cháy.", "Chú thích: nhiều vùng phát hiện cháy có thể chung một vùng báo động cháy nhưng một vùng phát hiện cháy không chia thành nhiều vùng báo động cháy."]}, {"n": "5.8", "t": "Vị trí của đầu báo cháy", "p": []}, {"n": "5.8.1", "t": "Quy định chung", "p": ["Vị trí lắp đặt và khoảng cách giữa các đầu báo cháy dựa trên đặc điểm kiến trúc và nguy cơ phát sinh cháy bao gồm:", "- Chiều cao đến trần;", "- Cầu trúc của trần;", "- Hàng hóa;", "- Sự hiện diện của con người;", "- Công năng."]}, {"n": "5.8.2", "t": "Yêu cầu vị trí lắp đặt đầu báo cháy", "p": []}, {"n": "5.8.2.1", "t": "Quy định chung", "p": []}, {"n": "5.8.2.1.1", "t": "", "p": ["Khi xác định vị trí lắp đặt của các đầu báo cháy tham khảo Phụ lục A và phải bảo đảm các yêu cầu:", "a. Các khu vực phòng ngủ phải lắp đặt đầu báo cháy khói quang điện hoặc khói quang học hoặc đầu báo cháy CO.", "b. Các khu vực như hành lang, đường, lối đi, lối ra thoát nạn hoặc các khu vực tương tự khác phải lắp đặt đầu báo cháy khói quang điện hoặc khói tia chiếu.", "c. Khi một khu vực được chia thành nhiều phần bởi tường, vách ngăn hoặc các giá kệ hàng cách trần (hoặc mặt dưới của dầm ngang) không quá 0,3 m thì mỗi khu vực này được coi như phòng riêng biệt và phải được trang bị đầu báo cháy đảm bảo theo quy định.", "d. Duy trì khoảng trống xung quanh đầu báo cháy có bán kính tối thiểu là 0,1 m và độ sâu 0,6 m.", "CHÚ THÍCH: Đối với các khu vực có thiết bị điện chiếu sáng hoặc các thiết bị khác lắp đặt trên trần, nếu không thể đảm bảo độ sâu 0,6 m, cần ưu tiên đảm bảo bán kính tối thiểu 0,1 m xung quanh đầu báo cháy. Trong trường hợp này, cần bố trí vị trí lắp đặt đầu báo cháy sao cho hạn chế tối đa sự che chắn của thiết bị chiếu sáng hoặc thiết bị khác đối với khả năng phát hiện khói/nhiệt của đầu báo.", "e. Đèn chỉ thị của đầu báo cháy phải quan sát được từ các lối đi."]}, {"n": "5.8.2.1.2", "t": "", "p": ["Khi lắp đặt các đầu báo cháy có trang bị nhiều hơn một cảm biến và đầu báo cháy được điều chỉnh cài đặt với một cảm biến thì phải áp dụng các yêu cầu về lắp đặt cho bộ phận cảm biến được cài đặt."]}, {"n": "5.8.2.2", "t": "Các đường dẫn kín", "p": ["Các đường dẫn kín không được ngăn cháy phục vụ di chuyển giữa các tòa nhà hoặc các phần của tòa nhà phải được lắp đặt các đầu báo cháy (xem 5.8.2.8)."]}, {"n": "5.8.2.3", "t": "Hệ thống xử lý không khí", "p": []}, {"n": "5.8.2.3.1", "t": "", "p": ["Phải sử dụng đầu báo cháy khói [xem TCVN 7568-22 (ISO 7240-22)] để giám sát không khí trong các đường ống dẫn."]}, {"n": "5.8.2.3.2", "t": "", "p": ["Trong các hệ thống xử lý không khí, các đầu báo cháy phải được lắp đặt ở các vị trí sau:", "a) Nhà và công trình có sử dụng hệ thống cấp không khí tuần hoàn phục vụ cho nhiều hơn một khu vực kín, nếu khu vực kín đó không được trang bị đầu báo cháy khói thì phải lắp đặt các đầu báo cháy khói liền kề với cửa vào của đường ống hút hoặc sử dụng các đầu báo cháy khói cho đường ống lấy mẫu không khí chung.", "Chú thích: có thể lắp đặt riêng từng miệng hút hoặc chung tại ống góp đối với đường ống hút nhiều gian phòng.", "b) Các quạt đặt bên trong nhà dùng để cung cấp không khí cho nhiều hơn một tầng nhà đặt bên trong nhà và công trình cần lắp đặt đầu báo cháy ở vị trí gần quạt để phát hiện khói ở lối vào quạt hút.", "CHÚ THÍCH: Dựa trên tín hiệu báo cháy của đầu báo ngắt thiết bị xử lý không khí nhằm ngăn chặn sự lan truyền của khói bên trong nhà và công trình.", "c) Các đường ống hút - các đường ống được sử dụng để hút mùi khu vực bếp, các hơi dễ cháy, vật liệu dạng xơ và các vật liệu tương tự khác phải lắp đặt tối thiểu một đầu báo cháy ở điểm xa nhất của đường ống xả.", "CHÚ THÍCH: Các đầu báo cháy dùng cho khu vực này cần được lựa chọn đảm bảo điều kiện môi trường để giảm tín hiệu báo cháy giả nên lựa chọn sử dụng đầu báo cháy nhiệt."]}, {"n": "5.8.2.3.3", "t": "", "p": ["Các đèn chỉ thị của các đầu báo cháy khói lắp đặt trong hệ thống xử lý không khí phải được nhìn thấy, trường hợp không nhìn thấy phải lắp đặt các đèn chỉ thị từ xa về trạng thái hoạt động của các đầu báo (xem 5.8.2.4.3)."]}, {"n": "5.8.2.4", "t": "Không gian bị che kín", "p": []}, {"n": "5.8.2.4.1", "t": "Quy định chung", "p": ["Các đầu báo cháy phải được lắp đặt ở các khu vực bị che kín. Phải có lối vào để bảo dưỡng các đầu báo cháy được lắp đặt trong các khu vực bị che kín. Kích thước của lối vào không được nhỏ hơn 0,450 m x 0,350 m."]}, {"n": "5.8.2.4.2", "t": "Thiết bị điện", "p": ["- Khu vực bị che kín chứa hệ thống điện chiếu sáng hoặc thiết bị điện dùng để cấp nguồn được đặt hoàn toàn vào bên trong khu vực bị che kín và được kết nối với nguồn điện vượt quá điện áp cực thấp thì phải lắp đặt đầu báo cháy trên trần của không gian bị che kín đảm bảo khoảng cách tối đa theo phương ngang từ thiết bị điện đến đầu báo cháy không quá 1,5 m.", "Trong trường hợp bề mặt lắp đặt đầu báo cháy là dạng mặt nghiêng (dốc) thì đầu báo cháy lắp đặt ở vị trí có chiều cao lớn hơn.", "- Đối với thiết bị điện chiếu sáng có công suất danh định không vượt quá 100 W, thiết bị cung cấp năng lượng dạng có thể tháo rời có công suất danh định dưới 100 W hoặc các thiết bị khác có công suất danh định dưới 500 W không phải trang bị hệ thống báo cháy (thiết bị điện không đặt trong các khu vực kín).", "CHÚ THÍCH 1: Đường dây điện, máng cáp của thiết bị chiếu sáng là vật liệu không cháy thì không được xem là thiết bị điện.", "CHÚ THÍCH 2: Đầu báo cháy được sử dụng để bảo vệ thiết bị điện không yêu cầu phải bảo vệ không gian bị che kín."]}, {"n": "5.8.2.4.3", "t": "Thiết bị chỉ thị cho đầu báo cháy", "p": ["a) Khi đèn chỉ thị của đầu báo cháy không nhìn thấy được ở khu vực thường xuyên có người, phải sử dụng các thiết bị chỉ thị từ xa để hiển thị trạng thái báo cháy ngoại trừ quy định tại 5.8.2.4.3 e.", "b) Các thiết bị chỉ thị từ xa dùng cho các phòng, các tủ hoặc các khu vực tương tự phải được lắp đặt liền kề với cửa ra vào để xác định được vị trí đầu báo cháy.", "c) Các thiết bị chỉ thị từ xa cho không gian kín phải được lắp đặt ở khu vực có thể tiếp cận được.", "d) Cho phép sử dụng một đèn chỉ thị từ xa để chỉ thị cho nhiều đầu báo hoặc nhiều miệng hút của cùng một đầu báo cháy khói kiểu hút khi các thiết bị này lắp đặt chung cho cùng một phòng, một căn hộ.", "e) Không yêu cầu lắp đặt đèn chỉ thị từ xa khi:", "- Vị trí của đầu báo cháy hiển thị tại tủ trung tâm báo cháy, hoặc", "- Không gian bị che kín có thể tiếp cận được và có chiều cao lớn hơn 2 m, con người có thể đi lại được, hoặc ở bên dưới vật liệu làm sàn tháo ra được (như vật liệu làm sàn máy tính).", "f) Đối với đầu báo cháy không dây (đầu báo cháy vô tuyến và đầu báo cháy độc lập) ngoài đèn chỉ thị khi tác động phải có tín hiệu báo về tình trạng của nguồn cấp."]}, {"n": "5.8.2.5", "t": "Tủ", "p": []}, {"n": "5.8.2.5.1", "t": "", "p": ["Tủ có thể tích lớn hơn 3 m³ phải được lắp đặt các đầu báo cháy. Các tủ được chia nhỏ bởi các vách ngăn hoặc giá tạo thành các khu vực có thể tích nhỏ hơn 3 m³ không yêu cầu phải lắp đặt đầu báo cháy."]}, {"n": "5.8.2.5.2", "t": "", "p": ["Tủ với thể tích trên 1 m³ chứa thiết bị điện hoặc điện tử có điện áp lớn hơn điện áp cực thấp phải lắp đặt đầu báo cháy (không áp dụng các yêu cầu của 5.8.2.1.1 e)."]}, {"n": "5.8.2.6", "t": "Bề mặt trung gian nằm ngang", "p": []}, {"n": "5.8.2.6.1", "t": "", "p": ["Phải lắp đặt đầu báo cháy ở dưới của các bề mặt trung gian nằm ngang như các đường ống, sàn thao tác, giá kệ có chiều rộng lớn hơn 3,5 m và bề mặt bên dưới của bề mặt trung gian cách sàn lớn hơn 0,8 m."]}, {"n": "5.8.2.6.2", "t": "", "p": ["Khi khoảng cách từ mặt bên dưới của các bề mặt trung gian đến trần nhỏ hơn 0,8 m thì mặt bên dưới của bề mặt trung gian có thể được xem là trần và không yêu cầu phải lắp đầu báo cháy phía trên bề mặt trung gian."]}, {"n": "5.8.2.6.3", "t": "", "p": ["Nếu ống gió hay kết cấu cách tường hoặc ống gió hoặc kết cấu lớn hơn 0,8 m thì đầu báo phải lắp ở vị trí trên trần nhà (thuận lợi cho việc lắp đặt, bảo trì bảo dưỡng)."]}, {"n": "5.8.2.7", "t": "Trần dạng lưới hở", "p": []}, {"n": "5.8.2.7.1", "t": "", "p": ["Khi sử dụng đầu báo cháy lửa thì chúng phải được lắp đặt phía trên và phía dưới trần dạng lưới hở. Cho phép không lắp đặt đầu báo cháy phía dưới các trần hở tuần hoàn khi tổng diện tích lỗ hở lớn hơn hai phần ba diện tích trần của khu vực bảo vệ, khi đã có đầu báo cháy được lắp đặt phía trên trần hở."]}, {"n": "5.8.2.7.2", "t": "", "p": ["Khi một phần bất kỳ của trần không có lỗ hở nhô xuống và có kích thước tối thiểu lớn hơn 3,5 m phải áp dụng 5.8.2.6."]}, {"n": "5.8.2.7.3", "t": "", "p": ["Phải lắp đặt đầu báo cháy bảo vệ cho phần không gian phía trên trần hở nếu có yêu cầu quy định tại tiêu chuẩn này."]}, {"n": "5.8.2.8", "t": "Khu vực khó tiếp cận khi có cháy", "p": ["Khi đầu báo cháy được lắp đặt trong các khu vực khó tiếp cận khi có cháy thì mỗi khu vực phải được phân chia thành các vùng phát hiện cháy riêng biệt và có đèn chỉ thị từ xa được lắp đặt bên ngoài (xem Hình 1).", "CHÚ THÍCH: Các ví dụ khu vực khó tiếp cận bao gồm các khu vực được khóa: cửa hàng, mái vòm, hầm kiên cố, phòng kỹ thuật thang máy, phòng lạnh, tủ và các phòng tủ điện."]}, {"n": "5.8.2.9", "t": "Phần nhà sở hữu riêng", "p": []}, {"n": "5.8.2.9.1", "t": "", "p": ["Tín hiệu chỉ thị báo động cho phần nhà được sở hữu riêng (căn hộ, shophouse...) cần được chỉ thị:", "a. Vị trí tại trung tâm báo cháy, hoặc", "b. Sử dụng chung vùng phát hiện cháy tại tủ trung tâm báo cháy khi từng khu vực sở hữu riêng đó lắp đặt đèn chỉ thị từ xa gần với lối vào của từng khu vực sở hữu riêng."]}, {"n": "5.8.2.9.2", "t": "", "p": ["Khi phần nhà sở hữu riêng được sử dụng để ngủ bao gồm khu vực phòng chính và một phòng tắm (không được sử dụng cho các mục đính khác, ví dụ giặt ủi) cho phép lắp đặt một đầu báo cháy khói hoặc một đầu báo cháy hỗn hợp trong phòng chính với điều kiện là tổng diện tích của toàn bộ khu vực < 50 m²."]}, {"n": "5.8.2.10", "t": "Gian phòng di động sử dụng làm kho hoặc văn phòng làm việc", "p": ["Bất kỳ gian phòng kín có thể tích bên trong lớn hơn 10 m³ được chế tạo có thể di chuyển được, sử dụng làm kho hoặc văn phòng làm việc và được đặt trong phạm vi của nhà, công trình phải được bảo vệ như một phần của nhà, công trình."]}, {"n": "5.8.2.11", "t": "Yêu cầu bổ sung cho đầu báo cháy lửa", "p": []}, {"n": "5.8.2.11.1", "t": "", "p": ["Đầu báo cháy lửa phải được lắp đặt sao cho tầm nhìn của đầu báo cháy không bị hạn chế bởi các bộ phận, cấu trúc của tòa nhà hoặc các vật thể khác."]}, {"n": "5.8.2.11.2", "t": "", "p": ["Khi đầu báo cháy lửa được đặt trong các môi trường có thể dẫn đến sự lắng đọng của các hạt trên mặt kính của bộ phận cảm biến quang, phải lắp các tấm chắn thích hợp hoặc thiết bị làm sạch để bảo đảm cho phạm vi độ nhạy của đầu báo cháy được duy trì giữa các chu kỳ bảo dưỡng."]}, {"n": "5.9", "t": "Yêu cầu khoảng cách giữa các đầu báo cháy", "p": []}, {"n": "5.9.1", "t": "Đầu báo cháy khói và đầu báo cháy cacbon monoxit (CO)", "p": []}, {"n": "5.9.1.1", "t": "Đầu báo cháy kiểu điểm", "p": []}, {"n": "5.9.1.1.1", "t": "Quy định chung", "p": ["Đối với khu vực có chiều cao trần dưới 4 m, khoảng cách từ bộ phận cảm biến của các đầu báo cháy kiểu điểm đến trần từ 0,025 m đến 0,3 m. Đối với khu vực có chiều cao trần từ 4 m đến 15 m, khoảng cách từ bộ phận cảm biến đến trần không quá 0,6 m.", "CHÚ THÍCH: Đối với khu vực có chiều cao trần lớn hơn 15 m có thể tham khảo các loại đầu báo cháy khác."]}, {"n": "5.9.1.1.2", "t": "Khoảng cách giữa các đầu báo cháy trên trần phẳng", "p": ["Đối với các trần phẳng, khoảng cách từ điểm bất kỳ trên trần phẳng đến đầu báo cháy gần nhất không vượt quá 7,2 m và khoảng cách giữa các đầu báo cháy không được vượt quá 10,2 m (xem Hình 2).", "Hình 2 - Khoảng cách lớn nhất giữa các đầu báo cháy lắp đặt trên bề mặt bằng trần phẳng"]}, {"n": "5.9.1.1.3", "t": "Khoảng cách giữa các đầu báo cháy lắp đặt trên bề mặt dốc", "p": ["Các đầu báo cháy phải được lắp đặt cách đỉnh mái một khoảng giữa 0,5 m và 1,5 m (xem Hình 6) và khoảng cách lớn nhất theo chiều dọc giữa các đầu báo cháy là 10,2 m. Các hàng đầu báo cháy khói bên dưới có khoảng cách không được lớn hơn 10,2 m khi được đo theo chiều ngang từ các hàng đầu báo cháy khói liền kề, tường hoặc vách ngăn ngoài. Khoảng cách giữa các đầu báo cháy trong các hàng bên dưới có thể kéo dài tới 20,4 m với điều kiện các đầu báo cháy trên các hàng liền kề được bố trí sole/ xen kẽ nhau (xem Hình 3).", "CHÚ THÍCH 1: Các hàng xen kẽ được dịch chuyển.", "CHÚ THÍCH 2: Xem 5.9.1.1.7 và 5.9.1.4", "CHÚ THÍCH 3: Các yêu cầu của đầu báo cháy trên đỉnh mái, xem 5.9.1.1.3 và Hình 6.", "Hình 3 - Ví dụ về các vị trí của đầu báo cháy khói kiểu điểm trên các bề mặt dốc"]}, {"n": "5.9.1.1.4", "t": "Khoảng cách đến tường, vách ngăn lỗ mở cấp không khí", "p": ["a) Khoảng cách từ hàng của đầu báo cháy gần nhất tới tường hoặc vách ngăn không được vượt quá 5,1 m và không nhỏ hơn 0,5 m (xem Hình 2).", "b) Khoảng cách từ đầu báo cháy đến mép ngoài gần nhất của cửa cấp không khí không khí không nhỏ hơn 0,4 m.", "c) Khoảng cách từ đầu báo cháy đến phía ngoài chu vi của cánh quạt không nhỏ hơn 0,4 m."]}, {"n": "5.9.1.1.5", "t": "Khu vực có dòng không khí thay đổi ở mức cao", "p": ["Đối với khu vực có dòng không khí thay đổi ở mức cao được thông gió cưỡng bức như các phòng máy tính, phòng sạch thì khoảng cách của các đầu báo cháy giảm xuống phải phù hợp với Bảng 1.", "Bảng 1 - Khoảng cách giữa các đầu báo cháy khói dựa trên mức thay đổi không khí (giá trị: xem bảng tại mục Đầu báo › Khói/CO)."]}, {"n": "5.9.1.1.6", "t": "Vị trí của các đầu báo cháy khói trên các bề mặt phẳng có các dầm", "p": ["Khi các bề mặt bằng phẳng được ngăn bởi kết cấu, cấu kiện làm giảm đối lưu của khói, các đầu báo cháy phải được lắp đặt bảo đảm khoảng cách giữa các đầu báo cháy phải phù hợp với 5.9.1.1.2, 5.9.1.1.4 và các điều kiện sau:", "a. Đối với các khu vực có độ sâu dầm d ≤ 0,3 m (xem Vùng 1, Hình 4).", "b. Đối với các khu vực có chiều cao h < 2 m và độ sâu của dầm nhà d > 0,3 m (xem Vùng 2, Hình 4).", "c. Đối với các khu vực có chiều cao trần 2 m ≤ h ≤ 4 m, độ sâu của dầm nhà d ≥ 0,3 m (xem Vùng 3, Hình 4) và khu vực giữa các dầm nhà có diện tích < 4 m², các đầu báo cháy phải được lắp trên mặt dưới của các dầm nhà.", "d. Đối với các khu vực như đã nêu trong 5.9.1.1.6 c, khi diện tích của khu vực giữa các dầm nhà ≥ 4 m², phải lắp đặt ít nhất là một đầu báo cháy trong mỗi khu vực giữa các dầm nhà.", "e. Đối với các khu vực có chiều cao trần h ≥ 4 m, độ sâu của dầm nhà d ≥ 0,3 m (xem Vùng 4, Hình 4) và diện tích của khu vực giữa các dầm nhà < 9 m², các đầu báo cháy phải được lắp đặt trên mặt dưới của các dầm nhà.", "f. Đối với các khu vực có chiều cao trần h ≥ 4 m, độ sâu của dầm nhà d ≥ 0,3 m (xem Vùng 4, Hình 4) và diện tích của khu vực giữa các dầm nhà ≥ 9 m², các đầu báo cháy phải được lắp đặt trong các khu vực giữa các dầm nhà.", "CHÚ DẪN: h - Chiều cao trần (m); d - Độ sâu của dầm (m)", "Hình 4 - Yêu cầu thiết kế cho các đầu báo cháy khói kiểu điểm và các hệ thống đầu báo cháy khói kiểu hút trong các cấu trúc nhà có dầm"]}, {"n": "5.9.1.1.7", "t": "Khoảng cách yêu cầu giữa các đầu báo cháy trong không gian bị che kín", "p": ["Khi các đầu báo cháy được yêu cầu phù hợp với 5.8.2.4, khoảng cách và vị trí phải phù hợp với 5.9.1.1.2 đến 5.9.1.1.6, tùy thuộc vào các điều kiện sau:", "a) Đối với trần phẳng có chiều cao tính tới mặt trên của trần vượt quá 2 m, các đầu báo cháy phải được lắp đặt phù hợp quy định 5.9.1.1.2 và 5.9.1.1.4.", "b) Đối với trần phẳng có chiều cao tính tới mặt trên của trần nhỏ hơn 2 m và có các cấu kiện bên dưới như dầm, đường ống có chiều sâu không vượt quá 0,3 m tính từ mặt trên của trần phẳng thì khoảng cách giữa các đầu báo cháy không vượt quá 15 m và khoảng cách từ tường hoặc vách ngăn đến đầu báo cháy gần nhất không được vượt quá 10,2 m.", "Khi các cấu kiện bên dưới có chiều sâu tính từ mặt trên của trần phẳng lớn hơn 0,3 m thì khoảng cách giữa đầu báo cháy lắp đặt theo 5.9.1.1.6 b.", "c) Với các nhà mái đỉnh, đầu báo cháy thấp nhất phải được lắp đặt ở vị trí không lớn hơn 10,2 m được đo theo phương nằm ngang về phía đỉnh (mái) tính từ vị trí chiều cao giữa các bề mặt phía trên và phía dưới của không gian là 0,8 m (xem Hình 3)."]}, {"n": "5.9.1.2", "t": "Đầu báo cháy khói kiểu hút", "p": []}, {"n": "5.9.1.2.1", "t": "", "p": ["Diện tích bảo vệ của một đầu báo cháy khói kiểu hút không lớn hơn một vùng phát hiện cháy (xem 5.7).", "a) Đầu báo cháy khói kiểu hút làm việc phụ thuộc vào độ nhạy của đầu báo và được chia thành ba loại:", "- Loại A - siêu nhạy (độ che mờ do khói dưới 0,8 %/m);", "- Loại B - độ nhạy cao (độ che mờ do khói từ 0,8 đến dưới 2,0 %/m);", "- Loại C - độ nhạy tiêu chuẩn (độ che mờ do khói từ 2,0 đến 4,5 %/m).", "b) Thời gian lấy mẫu không khí từ lỗ hút xa nhất đến đầu báo cháy, tùy thuộc vào độ nhạy của đầu báo cháy kiểu hút, không được vượt quá:", "- 60 s đối với loại A;", "- 90 s đối với loại B;", "- 120 s đối với loại C."]}, {"n": "5.9.1.2.2", "t": "", "p": ["Vị trí của các lỗ lấy mẫu phải phù hợp với các yêu cầu về khoảng cách cho các đầu báo cháy kiểu điểm", "Bảng 2 - Quy định lắp đặt đầu báo cháy khói kiểu hút (giá trị: xem bảng tại mục Đầu báo › Kiểu hút).", "Cho phép sử dụng đầu báo cháy khói kiểu hút để bảo vệ trong các phòng có chiều cao đến 40 m; Trong trường hợp này, các lỗ lấy mẫu phải được bố trí theo hai lớp bảo vệ:", "- Lớp bảo vệ thứ nhất: Lỗ lấy mẫu không thấp hơn loại B ở độ cao không quá 30 m (dưới các tầng giá đỡ);", "- Lớp bảo vệ thứ hai: Lỗ lấy mẫu loại A ở độ cao không quá 40 m (dưới trần nhà)."]}, {"n": "5.9.1.3", "t": "Đầu báo cháy khói kiểu tia chiếu", "p": []}, {"n": "5.9.1.3.1", "t": "", "p": ["Đầu báo cháy khói tia chiếu được lắp đặt cho khu vực có chiều cao trần đến 40 m.", "Khoảng cách lắp đặt đầu báo nằm trong khoảng từ 0,025 m đến 0,6 m bến dưới trần hoặc mái."]}, {"n": "5.9.1.3.2", "t": "", "p": ["Khoảng cách giữa các tia chiếu không được vượt quá 14,4 m (xem Hình 5).", "Khoảng cách tia chiếu đến tường, vách ngăn không được vượt quá 7,2 m."]}, {"n": "5.9.1.3.3", "t": "", "p": ["Do đặc điểm kiến trúc kết cấu mà không thể lắp đặt đầu báo cháy đảm bảo theo quy định tại 5.9.1.3.1, thì đầu báo cháy có thể được lắp đặt khoảng cách lớn hơn 0,6 m tính từ trần nhưng cần đảm bảo khoảng cách giữa các tia chiếu được giảm xuống còn 25 % chiều cao lắp đặt."]}, {"n": "5.9.1.3.4", "t": "", "p": ["Trường hợp khói không đối lưu lên tới trần hoặc mái, yêu cầu lắp đặt bổ sung đầu báo cháy tia chiếu ở khu vực vực chiều cao trung gian. Khoảng cách giữa các đầu báo cháy được lắp ở các chiều cao trung gian giảm còn 25 % chiều cao lắp đặt.", "CHÚ THÍCH: Các đầu báo cháy khói tia chiếu bổ sung thường được lắp đặt trong các không gian thẳng đứng ở các mức thấp hơn, ví dụ, đại sảnh của tòa nhà.", "Hình 5 - Ví dụ về các vị trí của đầu báo cháy khói tia chiếu"]}, {"n": "5.9.1.4", "t": "Vị trí của các đầu báo cháy gần trần hoặc các đỉnh bề mặt mái", "p": ["Phải lắp đặt đầu báo cháy gần đỉnh của mái dốc, mái hoặc một bề mặt phẳng để tránh vùng không khí chết (xem Hình 6).", "Hình 6 - Ví dụ về các vị trí của đầu báo cháy khói kiểu điểm, tia chiếu và đầu báo cháy khói kiểu hút tại trần, mái hoặc các đỉnh của bề mặt", "X: 10,2 m đối với các đầu báo cháy khói kiểu điểm và các đầu báo cháy khói kiểu hút và 14,4 m đối với các đầu báo cháy khói tia chiếu.", "CHÚ THÍCH: Đối với hình (c), vị trí thay thế được hiển thị bằng biểu tượng có đường viền nét đứt.", "Hình 6 - Ví dụ về các vị trí của đầu báo cháy khói kiểu điểm, tia chiếu và đầu báo cháy khói kiểu hút tại trần, mái hoặc các đỉnh của bề mặt (kết thúc)"]}, {"n": "5.9.2", "t": "Đầu báo cháy nhiệt", "p": []}, {"n": "5.9.2.1", "t": "Đầu báo cháy nhiệt kiểu điểm", "p": []}, {"n": "5.9.2.1.1", "t": "Quy định chung", "p": ["Đầu báo cháy nhiệt kiểu điểm được lắp đặt đảm bảo khoảng cách từ bộ phận cảm biến đến trần hoặc mái nằm trong khoảng từ 0,015 m đến 0,1 m. Trường hợp cấu trúc của mái nhà làm ảnh hưởng đến khả năng đối lưu của nhiệt từ đám cháy tới đầu báo, thì các đầu báo cháy này được lắp đặt trên cấu trúc này và đảm bảo bộ phận cảm biến đến mái không lớn 0,35 m khoảng cách đến mái."]}, {"n": "5.9.2.1.2", "t": "Khoảng cách giữa các đầu báo cháy nhiệt trên bề mặt trần phẳng", "p": ["Đối với các bề mặt bằng phẳng, khoảng cách từ bất cứ điểm nào trên bề mặt bằng phẳng đến đầu báo cháy gần nhất cũng không được vượt quá 5,1 m và khoảng cách giữa các đầu báo cháy không được vượt quá 7,2 m (xem Hình 7).", "Hình 7 - Khoảng cách lớn nhất giữa các đầu báo cháy nhiệt trên bề mặt bằng phẳng"]}, {"n": "5.9.2.1.3", "t": "Khoảng cách giữa các đầu báo cháy nhiệt trên bề mặt dốc", "p": ["a) Các đầu báo cháy phải được lắp đặt cách đỉnh (mái) một khoảng giữa 0,5 m và 1,5 m và khoảng cách lớn nhất theo chiều dọc giữa các đầu báo cháy là 7,2 m. Các hàng thấp hơn của các đầu báo cháy nhiệt phải cách nhau không lớn hơn 7,2 m được đo theo phương nằm ngang từ các hàng liền kề, tường bên ngoài hoặc vách ngăn. Khoảng cách giữa các đầu báo cháy nhiệt trong các hàng thấp hơn có thể kéo dài tới 14,4 m với điều kiện là các đầu báo cháy được dịch chuyển như nhau giữa các đầu báo cháy trên các hàng liền kề (xem Hình 8).", "b) Khi trần có kết cấu dầm hoặc xà có chiều sâu nhỏ hơn 0,3 m, có thể lắp đặt đầu báo cháy trên mặt bên dưới của kết cấu này.", "CHÚ THÍCH 1: Các hàng xen kẽ được dịch chuyển", "CHÚ THÍCH 2: Xem 5.9.1.2.6", "CHÚ THÍCH 3: Về các yêu cầu của đầu báo cháy trên đỉnh mái, xem Hình 9", "Hình 8 - Ví dụ về các vị trí của đầu báo cháy nhiệt trên bề mặt dốc"]}, {"n": "5.9.2.1.4", "t": "Khoảng cách đến tường, vách ngăn hoặc lỗ mở cấp không khí", "p": ["a) Khoảng cách từ hàng đầu báo cháy gần nhất tới tường hoặc vách ngăn nằm trong khoảng từ 0,3 m đến 3,6 m (xem Hình 7).", "b) Khoảng cách từ đầu báo cháy đến lỗ mở cấp không khí không nhỏ hơn 0,6 m."]}, {"n": "5.9.2.1.5", "t": "Giảm khoảng cách giữa các đầu báo cháy", "p": ["Khi trần được phân chia bởi các kết cấu như dầm, xà hoặc đường ống có độ sâu theo phương thẳng đứng lớn hơn 0,3 m thì khoảng cách giữa các đầu báo cháy được giảm đi 30 %."]}, {"n": "5.9.2.1.6", "t": "Khoảng cách các đầu báo cháy nhiệt trong không gian được che kín", "p": ["Đối với các đầu báo cháy được yêu cầu lắp đặt theo Điều 5.8.2.4 thì khoảng cách và vị trí của các đầu báo cháy phải đảm bảo theo Điều 5.9.2.1.2 đến 5.9.2.1.5 tùy thuộc điều kiện sau:", "a) Chiều cao trần lớn hơn 2 m, khoảng cách giữa các đầu báo cháy phải phù hợp với 5.9.2.1.2 và 5.9.2.1.4.", "b) Chiều cao trần nhỏ hơn 2 m và có các phần nhô ra như các dầm, các ống gió không vượt quá 0,3 m tính từ trần thì khoảng cách giữa các đầu báo cháy không được vượt quá 10,4 m và khoảng cách từ đầu báo cháy bất kỳ đến tường, vách ngăn không được vượt quá 5,1 m.", "c) Khi các phần nhô ra có chiều sâu lớn hơn 0,3 m tính từ trần, khoảng cách của các đầu báo cháy phải đảm bảo với 5.9.2.1.2 và 5.9.2.1.4.", "d) Với nhà mái đỉnh, đầu báo cháy ở vị trí thấp nhất được lắp đặt ở vị trí không lớn hơn 7,2 m được tính từ độ cao 0,8 m (khoảng cách bề mặt trên và bề mặt dưới) hướng về phía đỉnh mái (xem Hình 8)."]}, {"n": "5.9.2.2", "t": "Đầu báo cháy nhiệt kiểu dây", "p": ["Lắp đặt đầu báo cháy nhiệt kiểu dây lắp đặt phải tuân theo các yêu cầu của 5.9.2.1.2 đến 5.9.2.1.5 và các yêu cầu sau:", "a. Diện tích bảo vệ lớn nhất của đầu báo cháy nhiệt kiểu dây phải phù hợp với giới hạn vùng phát hiện cháy được quy định trong 5.7.2.", "b. Các phần tử cảm biến của đầu báo cháy nhiệt kiểu dây phải được lắp đặt sao cho không bị hư hỏng cơ học.", "c. Các đầu báo cháy kiểu dây phải được bố trí trên khắp diện tích vùng phát hiện cháy sao cho khoảng cách giữa hai tuyến dây liền kề không lớn hơn 7,2 m và khoảng cách tới bất cứ tường hoặc vách ngăn bất kỳ không lớn hơn 3,6 m.", "d. Đầu báo cháy nhiệt kiểu dây phải được lắp đặt trong từng đỉnh của khoang mái kể cả trường hợp khoảng cách giữa các đỉnh này có thể cách nhau nhỏ hơn 7,2 m.", "e. Đầu báo cháy nhiệt kiểu dây cấu thành từ nhiều bộ phận khác nhau, khi xác định khoảng cách mỗi bộ phận này được coi là một đầu báo cháy kiểu điểm."]}, {"n": "5.9.2.3", "t": "Vị trí của các đầu báo cháy nhiệt gần mái hoặc đỉnh mái", "p": ["Phải lắp đặt đầu báo cháy gần đỉnh của mái dốc, mái hoặc một bề mặt phẳng để tránh vùng không khí chết (xem Hình 9).", "Hình 9 - Ví dụ về các vị trí của đầu báo cháy nhiệt kiểu dây tại trần, mái hoặc các đỉnh của bề mặt", "Hình 9 - Ví dụ về các vị trí của đầu báo cháy nhiệt kiểu dây tại trần, mái hoặc các đỉnh của bề mặt (kết thúc)"]}, {"n": "5.9.3", "t": "Đầu báo cháy lửa", "p": ["Các đầu báo cháy lửa phải được lắp đặt sao cho tầm nhìn của đầu báo cháy không bị hạn chế bởi các bộ phận cấu trúc của tòa nhà hoặc các vật thể khác.", "Các đầu báo cháy lửa [xem TCVN 7568-10 (ISO 7240-10)] phải được đặt cách nhau để bảo đảm cho các khu vực nguy hiểm được bảo vệ có các chỗ bị che khuất hoặc không phát hiện được là nhỏ nhất. Khi có nhiều khu vực không được bảo vệ do các đồ vật như máy bay, thiết bị hoặc các giá bảo quản thì phải lắp đặt các đầu báo cháy bổ sung để bao phủ các khu vực này.", "CHÚ THÍCH: Cần hiểu các nguyên lý hoạt động của các đầu báo cháy lửa (hồng ngoại hoặc tia cực tím) để có thể lựa chọn và định vị đúng một thiết bị riêng biệt thích hợp với mối nguy hiểm cháy và mức bảo vệ yêu cầu.", "Hướng dẫn lắp đặt của nhà sản xuất cung cấp thông tin quan trọng về kiểu đầu báo cháy được lựa chọn."]}, {"n": "5.9.4", "t": "Đầu báo cháy hỗn hợp (đa cảm biến)", "p": []}, {"n": "5.9.4.1", "t": "", "p": ["Khi lắp đặt các đầu báo cháy hỗn hợp [ví dụ, TCVN 7568-8 (ISO 7240-8) TCVN 7568-15 (ISO 7240-15) và ISO 7240-27] mà chỉ có cảm biến nhiệt hoạt động thì các đầu báo cháy lắp đặt đảm bảo theo yêu cầu đối với đầu báo nhiệt."]}, {"n": "5.9.4.2", "t": "", "p": ["Đối với các đầu báo cháy thay đổi được thông số kỹ thuật (ngưỡng tác động, thời gian tác động) thì các giá trị này đảm bảo trong giới hạn cho phép."]}, {"n": "5.10", "t": "Hộp nút ấn báo cháy", "p": []}, {"n": "5.10.1", "t": "", "p": ["Phải lắp đặt hộp nút ấn báo cháy ở vị trí có thể nhìn thấy rõ và tiếp cận được dễ dàng gần với khu vực lối ra của tầng, công trình tham khảo Phụ lục B."]}, {"n": "5.10.2", "t": "", "p": ["Cho phép lắp đặt nút ấn báo cháy chung với vùng phát hiện cháy khi các nút ấn này được lắp đặt ở bên ngoài."]}, {"n": "5.10.3", "t": "", "p": ["Khoảng cách giữa các hộp nút ấn báo cháy không được vượt quá 45 m.", "CHÚ THÍCH: Khi quãng đường di chuyển vượt quá 45 m cần lắp đặt một hộp nút ấn báo cháy bổ sung và không cần áp dụng yêu cầu về vị trí trong 5.10.1."]}, {"n": "5.10.4", "t": "", "p": ["Hộp nút ấn báo cháy phải được lắp đặt ở chiều cao (1,4 ± 0,2) m tính từ mặt đường đi lại và có một không gian trống dạng nửa hình cầu bán kính 0,6 m xung quanh mặt trước của hộp nút ấn báo cháy."]}, {"n": "5.11", "t": "Thiết bị báo cháy", "p": []}, {"n": "5.11.1", "t": "Quy định chung", "p": ["Các vùng báo cháy có thể bao gồm nhiều hơn một vùng phát hiện cháy."]}, {"n": "5.11.2", "t": "Thiết bị báo cháy bằng âm thanh", "p": []}, {"n": "5.11.2.1", "t": "", "p": ["Các thiết bị báo cháy bằng âm thanh phải bảo đảm các yêu cầu sau:", "- Tín hiệu báo cháy phải phân bố đồng thời trong khoang cháy / nhà và công trình", "- Các tín hiệu báo cháy, nghe thấy rõ ở tất cả các địa điểm trong khoang cháy / nhà và công trình.", "- Mức cường độ âm thanh được tính toán trung bình trong khoảng thời gian 60 s, mức cường độ âm ở tất cả các vị trí đảm bảo lớn hơn độ ồn của môi trường xung quanh ít nhất là 10 dBA, mức cường độ âm thanh không nhỏ hơn 65 dBA và không lớn hơn 105 dBA.", "Tín hiệu báo động bằng âm thanh đối với các khu vực ngủ phải lớn hơn độ ồn của môi trường xung quanh ít nhất 15 dBA (với điều kiện các cửa ra vào đều đóng) và không nhỏ hơn 75 dBA."]}, {"n": "5.11.2.2", "t": "", "p": ["Đối với các khu vực như bệnh viện nơi bệnh nhân không chịu được sự căng thẳng do các tiếng ồn lớn thì mức cường độ âm thanh và nội dung thông báo phải được bố trí để đưa ra báo cháy cho các nhân viên của bệnh viện và giảm tới mức tối thiểu sự khủng hoảng về tinh thần cho các bệnh nhân."]}, {"n": "5.11.3", "t": "Thiết bị báo cháy bằng ánh sáng", "p": []}, {"n": "5.11.3.1", "t": "", "p": ["Thiết bị chỉ thị trong nhà:"]}, {"n": "5.11.3.1.1", "t": "", "p": ["Vị trí lắp đặt thiết bị báo cháy bằng ánh sáng:", "- Được lắp đặt trên hành lang, lối ra thoát nạn;", "- Nơi người khiếm thính thường ở;", "- Nơi có tiếng ồn xung quanh vượt quá 95 dBA;", "- Khu vực yêu cầu hạn chế về âm thanh (ví dụ khu vực phòng mổ trong bệnh viện)."]}, {"n": "5.11.3.1.2", "t": "", "p": ["Thiết bị báo cháy bằng ánh sáng được lắp đặt cho nhà và công trình bảo đảm các yêu cầu sau:", "- Phải lắp đặt trên trần hoặc tường với số lượng thích hợp sao cho có thể nhìn thấy ở tất cả các vị trí trong khu vực quy định tại Điều 5.11.3.1.1;", "- Khi lắp đặt trên tường chiều cao từ chân tường đến đèn tối thiểu 2 m; khoảng cách giữa các thiết bị không quá 45 m.", "- Thiết bị báo cháy bằng ánh sáng phải là loại chớp nháy và tín hiệu báo cháy bằng ánh sáng cần bảo đảm tính đồng bộ khi chớp nháy;", "- Sự cố của thiết bị báo cháy bằng ánh sáng trong khu vực bất kỳ không làm ảnh hưởng đến hoạt động của các thiết bị báo cháy bằng ánh sáng trong khu vực khác."]}, {"n": "5.11.3.2", "t": "", "p": ["Thiết bị chỉ thị bên ngoài nhà và công trình."]}, {"n": "5.11.3.2.1", "t": "", "p": ["Thiết bị chỉ thị được đặt bên ngoài gian phòng được nhìn thấy rõ ràng từ các lối đi chính, gần các cửa ra vào. Khi được lắp đặt trên tường, chiều cao tối đa không quá 2,4 m tính từ mặt đường đi lại."]}, {"n": "5.11.3.2.2", "t": "", "p": ["Từ “FIRE” phải được tích hợp hoặc đặt cạnh đèn chỉ thị đảm bảo chiều cao bằng chữ không nhỏ hơn 0,025 m trên nền tương phản, chữ viết phải đứng thẳng và đọc được một cách rõ ràng."]}, {"n": "5.11.3.2.3", "t": "", "p": ["Thiết bị chỉ thị phải được kết nối với tín hiệu ra giám sát của tủ trung tâm báo cháy."]}, {"n": "5.12", "t": "Trung tâm báo cháy và thiết bị chỉ thị", "p": []}, {"n": "5.12.1", "t": "", "p": ["Trung tâm báo cháy phải có chức năng tự động kiểm tra tín hiệu từ các đầu báo cháy, kênh báo cháy và các thiết bị báo cháy khác truyền về để loại trừ các tín hiệu báo cháy giả.", "Không được dùng các trung tâm không có chức năng báo cháy làm trung tâm báo cháy. Trung tâm báo cháy có khả năng giám sát tình trạng hoạt động của các thiết bị trong hệ thống."]}, {"n": "5.12.2", "t": "", "p": ["Trung tâm báo cháy phải đặt ở những nơi thường xuyên có người trực suốt ngày đêm. Trong trường hợp không có người trực suốt ngày đêm, trung tâm báo cháy phải có chức năng truyền các tín hiệu báo cháy và báo sự cố đến nơi trực cháy hay nơi có người thường trực suốt ngày đêm và phải có biện pháp phòng ngừa người không có nhiệm vụ tiếp xúc với trung tâm báo cháy.", "Trung tâm báo cháy phải có chức năng tự động truyền tin báo cháy đến đơn vị Cảnh sát Phòng cháy, chữa cháy và cứu nạn, cứu hộ.", "Nơi đặt các trung tâm báo cháy phải có điện thoại liên lạc trực tiếp với đơn vị Cảnh sát Phòng cháy, chữa cháy và cứu nạn, cứu hộ hay nơi nhận tin báo cháy."]}, {"n": "5.12.3", "t": "", "p": ["Trung tâm báo cháy phải được lắp đặt trên tường, vách ngăn, trên bàn tại những nơi không nguy hiểm về cháy và nổ và có một không gian trống xung quanh mặt trước của tủ trung tâm báo cháy tối thiểu là 1,5 m (xem Hình 10).", "Hình 10 - Khoảng hở nhỏ nhất đến kết cấu bao che khu vực bảo vệ"]}, {"n": "5.12.4", "t": "", "p": ["Nếu trung tâm báo cháy được lắp trên các cấu kiện xây dựng bằng vật liệu cháy thì những cấu kiện này phải được bảo vệ bằng lá kim loại dầy từ 0,001 m trở lên hoặc bằng các vật liệu không cháy khác có độ dầy không dưới 0,01 m. Trong trường hợp này tấm bảo vệ phải có kích thước sao cho mỗi cạnh của tấm bảo vệ vượt ra ngoài cạnh của trung tâm tối thiểu 0,1 m về mọi phía."]}, {"n": "5.12.5", "t": "", "p": ["Khoảng cách giữa các trung tâm báo cháy và trần nhà bằng vật liệu cháy được không nhỏ hơn 1,0 m."]}, {"n": "5.12.6", "t": "", "p": ["Trong trường hợp lắp cạnh nhau, khoảng cách giữa các trung tâm báo cháy không được nhỏ hơn 0,05 m."]}, {"n": "5.12.7", "t": "", "p": ["Nếu trung tâm báo cháy lắp trên tường, cột nhà hoặc giá máy thì khoảng cách từ phần điều khiển của trung tâm báo cháy đến mặt sàn từ không nhỏ hơn 0,75 m và không lớn hơn 1,85 m."]}, {"n": "5.12.8", "t": "", "p": ["Nhiệt độ và độ ẩm tại nơi đặt trung tâm báo cháy phải phù hợp với tài liệu kỹ thuật và hướng dẫn sử dụng của trung tâm báo cháy."]}, {"n": "5.12.9", "t": "", "p": ["Tín hiệu âm thanh, ánh sáng khi báo cháy và báo sự cố phải khác nhau."]}, {"n": "5.12.10", "t": "", "p": ["Khi lắp các đầu báo cháy với trung tâm báo cháy phải chú ý đến sự phù hợp của hệ thống (điện áp cấp cho đầu báo cháy, dạng tín hiệu báo cháy, phương pháp phát hiện sự cố, bộ phận kiểm tra đường dây)."]}, {"n": "5.12.11", "t": "Tủ hiện thị phụ", "p": ["Tủ hiện thị phụ phải lắp đặt ở nơi không có nguồn gây cháy và không lưu trữ chất cháy."]}, {"n": "5.12.12", "t": "Nối mạng trung tâm báo cháy", "p": ["Khi các trung tâm báo cháy được nối mạng cần đảm bảo các yêu cầu: Khi đường truyền giữa một trung tâm bất kỳ gặp sự số không làm ảnh hưởng đến hoạt động của các trung tâm báo cháy khác."]}, {"n": "5.13", "t": "Cấp nguồn", "p": ["Trung tâm của hệ thống báo cháy phải có hai nguồn điện độc lập: Một nguồn 220 V xoay chiều và một nguồn là ắc quy dự phòng.", "Dung lượng của ắc quy dự phòng phải bảo đảm ít nhất 24 h cho thiết bị hoạt động ở chế độ thường trực và 30 min khi có cháy.", "Khi sử dụng ắc quy làm nguồn điện, ắc quy phải được nạp điện tự động (Phụ lục C đưa ra các tính toán dùng làm ví dụ về dung lượng của ác quy, dòng điện nạp và nguồn cấp điện khi tính toán công suất của nguồn cấp điện, công suất này phải bao gồm bất cứ các phụ tải phụ trợ vào được cấp điện bởi thiết bị cấp điện)."]}, {"n": "5.13.1", "t": "", "p": ["Các trung tâm báo cháy phải được tiếp đất bảo vệ. Việc tiếp đất bảo vệ phải thỏa mãn yêu cầu của quy phạm nối đất thiết bị điện hiện hành."]}, {"n": "5.13.2", "t": "Điều khiển hệ thống chữa cháy", "p": ["Trường hợp hệ thống báo cháy dùng để điều khiển kích hoạt hệ thống chữa cháy thì mỗi điểm trong khu vực bảo vệ phải được kiểm soát bằng 2 đầu báo cháy tự động thuộc 2 kênh hoặc 2 địa chỉ khác nhau."]}, {"n": "5.14", "t": "Đường truyền", "p": []}, {"n": "5.14.1", "t": "Đường truyền độc lập với hệ thống khác", "p": ["Dây tín hiệu của hệ thống báo cháy không đi chung với dây cấp nguồn của hệ thống chiếu sáng và hệ thống khác.", "Việc lựa chọn cáp và dây tín hiệu của hệ thống báo cháy phải thỏa mãn tiêu chuẩn, quy phạm lắp đặt thiết bị và dây dẫn điện hiện hành có liên quan phù hợp với yêu cầu kỹ thuật của tiêu chuẩn này và tài liệu kỹ thuật đối với từng loại thiết bị cụ thể."]}, {"n": "5.14.2", "t": "", "p": ["Phải có biện pháp bảo vệ cáp và dây tín hiệu của hệ thống báo cháy để chống chập hoặc đứt dây (luồn trong ống kim loại hoặc ống bảo vệ khác), chống chuột cắn, côn trùng hoặc các nguyên nhân cơ học khác làm hư hỏng cáp và dây tín hiệu. Các lỗ xuyên trần, tường sau khi thi công xong phải được chèn bịt hoặc xử lý thích hợp để không làm giảm các chỉ tiêu kỹ thuật về cháy theo yêu cầu của kết cấu."]}, {"n": "5.14.3", "t": "", "p": ["Các mạch tín hiệu của hệ thống báo cháy phải được kiểm tra tự động về tình trạng kỹ thuật theo suốt chiều dài của mạch tín hiệu."]}, {"n": "5.14.4", "t": "", "p": ["Các mạch tín hiệu của hệ thống báo cháy phải sử dụng dây dẫn riêng và cáp có lõi bằng đồng. Cho phép sử dụng cáp thông tin lõi đồng của mạng thông tin hỗn hợp nhưng phải tách riêng kênh liên lạc."]}, {"n": "5.14.5", "t": "", "p": ["Tiết diện lõi đồng của cáp và dây tín hiệu phải được xác định dựa trên độ sụt áp cho phép của hệ thống báo cháy nhưng không nhỏ hơn 0,75 mm2 (tương đương với lõi đồng có đường kính 1 mm) đối với đường cáp trục chính. Cho phép dùng nhiều dây dẫn tết lại nhưng tổng diện tích tiết diện của các lõi đồng được tết lại không được nhỏ hơn 0,75 mm2. Tiết diện từng lõi đồng của đường cáp trục chính phải không nhỏ hơn 0,5 mm2. Cho phép dùng cáp nhiều dây trong một lớp bọc bảo vệ chung nhưng đường kính lõi đồng của mỗi dây không được nhỏ hơn 0,5 mm.", "Tổng điện trở của đường dây tín hiệu trên mỗi kênh báo cháy không được lớn hơn 100 Ω và không được lớn hơn giá trị yêu cầu đối với từng loại trung tâm báo cháy."]}, {"n": "5.14.6", "t": "", "p": ["Cáp tín hiệu điều khiển thiết bị ngoại vi và dây tín hiệu nối từ các đầu báo cháy trong hệ thống báo cháy dùng để kích hoạt hệ thống chữa cháy tự động là loại chịu nhiệt cao (cáp, dây tín hiệu chống cháy có thời gian chịu lửa 30 min). Cho phép sử dụng cáp tín hiệu điều khiển thiết bị ngoại vi là loại cáp thường nhưng phải có biện pháp bảo vệ khỏi sự tác động của nhiệt ít nhất trong thời gian 30 min."]}, {"n": "5.14.7", "t": "", "p": ["Không cho phép lắp đặt chung dây tín hiệu của hệ thống báo cháy và dây tín hiệu điều khiển của hệ thống chữa cháy có điện áp nhỏ hơn 60 V với đường dây có điện áp khác trên 110 V trong cùng một đường ống, một hộp, một bó, một rãnh kín của cấu kiện xây dựng.", "Cho phép lắp đặt chung các mạch trên khi có vách ngăn dọc giữa chúng bằng vật liệu không cháy có giới hạn chịu lửa không dưới 15 min."]}, {"n": "5.14.8", "t": "", "p": ["Trong trường hợp mắc hở song song thì khoảng cách giữa dây dẫn của đường điện chiếu sáng và điện động lực với cáp, dây tín hiệu của hệ thống báo cháy không được nhỏ hơn 0,5 m. Nếu khoảng cách này nhỏ hơn 0,5 m phải có biện pháp chống nhiễu điện từ."]}, {"n": "5.14.9", "t": "", "p": ["Trường hợp trong công trình có nguồn phát nhiễu hoặc đối với hệ thống báo cháy địa chỉ thì bắt buộc phải sử dụng cáp và dây tín hiệu chống nhiễu. Nếu cáp và dây tín hiệu không chống nhiễu thì nhất thiết phải luồn trong ống hoặc hộp kim loại có tiếp đất.", "Đối với hệ thống báo cháy khuyến khích sử dụng cáp và dây tín hiệu chống nhiễu hoặc không chống nhiễu nhưng được luồn trong ống kim loại hoặc hộp kim loại có tiếp đất"]}, {"n": "5.14.10", "t": "Các mối nối và các đầu kẹp dây", "p": []}, {"n": "5.14.10.1", "t": "", "p": ["Các mối nối và các đầu kẹp dây phải được chế tạo thích hợp với hộp đầu dây kín được đánh dấu cho các đầu dây khi sử dụng các đầu kẹp dây cố định được tính toán không nhỏ hơn dây dẫn."]}, {"n": "5.14.10.2", "t": "", "p": ["Các mối nối và các đầu kẹp dây cho các dây dẫn lắp trong ống tường thẳng đứng phải được chế tạo phù hợp với ống dẫn dây.", "Đối với hệ thống báo cháy địa chỉ phần dây tín hiệu dùng kết nối thiết bị địa chỉ phải là dây chống nhiễu, chống cháy (cho phép chỉ sử dụng dây chống nhiễu khi thiết bị và trung tâm báo cháy được kết nối dưới dạng mạch vòng)."]}, {"n": "5.14.11", "t": "Liên kết vô tuyến", "p": ["Thiết kế có thể bao gồm sử dụng các liên kết vô tuyến (radio) xem TCVN 7568-25 để liên kết các thiết bị với tủ trung tâm báo cháy."]}]</script>
+<main><div class="wrap" id="main">
+
+<!-- HOME -->
+<section data-view="home">
+  <div class="group">
+    <h2>Số hay dùng nhất</h2>
+    <div class="kpis">
+      <button class="kpi" data-go="detect"><span class="n">10,2<small> m</small></span><span class="l">Giữa 2 đầu báo khói (trần phẳng)</span></button>
+      <button class="kpi" data-go="detect"><span class="n">7,2<small> m</small></span><span class="l">Giữa 2 đầu báo nhiệt (trần phẳng)</span></button>
+      <button class="kpi" data-go="zone"><span class="n">2000<small> m²</small></span><span class="l">Diện tích tối đa 1 vùng phát hiện cháy</span></button>
+      <button class="kpi" data-go="device"><span class="n">45<small> m</small></span><span class="l">Giữa các hộp nút ấn báo cháy</span></button>
+      <button class="kpi" data-go="device"><span class="n">65<small> dBA</small></span><span class="l">Mức âm còi tối thiểu (75 khu ngủ)</span></button>
+      <button class="kpi" data-go="power"><span class="n">24h<small>+30′</small></span><span class="l">Ắc quy dự phòng · có bảng tính nguồn</span></button>
+    </div>
+  </div>
+  <div class="group" id="results-wrap" hidden>
+    <h2 id="results-title">Kết quả</h2>
+    <div class="list" id="results"></div>
+  </div>
+  <div class="group">
+    <h2>Phạm vi</h2>
+    <div class="list">
+      <div class="row"><div class="k"><b>Áp dụng</b><small>Thiết kế, lắp đặt hệ thống báo cháy cho nhà và công trình</small></div></div>
+      <div class="row"><div class="k"><b>Thay thế</b><small>TCVN 7568-14:2015 và TCVN 5738:2021</small></div></div>
+      <div class="row"><div class="k"><b>Cơ sở biên soạn</b><small>ISO 7240-14:2013, TCVN 5738:2021</small></div></div>
+      <div class="row"><div class="k"><b>Không áp dụng</b><small>Công trình thiết kế theo quy định đặc biệt</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONE -->
+<section data-view="zone" hidden>
+  <div class="group">
+    <h2>Vùng phát hiện cháy · 5.7</h2>
+    <div class="list">
+      <div class="row"><div class="k"><b>Diện tích sàn</b><small>Liên tục hoặc không liên tục <span class="ref">5.7.2.1</span></small></div><div class="v">≤ 2000 m²</div></div>
+      <div class="row"><div class="k"><b>Kích thước lớn nhất</b><small>Trong phạm vi 1 tầng</small></div><div class="v">≤ 100 m</div></div>
+      <div class="row"><div class="k"><b>Lối vào 2 khu sàn liền kề</b><small>Sàn không liên tục, nhìn thấy nhau</small></div><div class="v">≤ 10 m</div></div>
+      <div class="row"><div class="k"><b>Gộp không gian che kín</b><small>Cùng sàn <span class="ref">5.7.2.3</span></small></div><div class="v">≤ 500 m²<br>≤ 40 đầu</div></div>
+      <div class="row"><div class="k"><b>Vùng phát hiện ↔ vùng báo động</b><small><span class="ref">5.7.2.5</span></small></div><div class="v">1 → 1</div></div>
+      <div class="row"><div class="k"><b>Tầng lửng</b><small>Tiếp cận từ sàn chung <span class="ref">5.7.2.2</span></small></div><div class="v">Chung vùng</div></div>
+    </div>
+  </div>
+<figure class="fig"><svg viewBox="0 0 340 196" role="img" aria-label="Ví dụ phân vùng phát hiện cháy">
+<rect class="paper" width="340" height="196"/>
+<path class="ext" d="M20 12V34M220 12V34"/><path class="dim" d="M21 20H219"/><text x="120" y="13" text-anchor="middle" class="n">≤ 100 m</text>
+<rect class="za" x="20" y="34" width="200" height="124" rx="3"/>
+<use href="#smk" x="50" y="54" width="16" height="16"/><use href="#smk" x="112" y="54" width="16" height="16"/><use href="#smk" x="174" y="54" width="16" height="16"/>
+<use href="#smk" x="50" y="126" width="16" height="16"/><use href="#smk" x="174" y="126" width="16" height="16"/>
+<circle class="badge a" cx="120" cy="96" r="11"/><text x="120" y="100" text-anchor="middle" class="bt">1</text>
+<text x="120" y="124" text-anchor="middle" class="b lb">≤ 2000 m² sàn</text>
+<rect class="zb" x="250" y="34" width="72" height="36" rx="3"/><rect class="zb" x="250" y="78" width="72" height="36" rx="3"/><rect class="zb" x="250" y="122" width="72" height="36" rx="3"/>
+<circle class="badge b" cx="286" cy="52" r="9"/><text x="286" y="55.5" text-anchor="middle" class="bt">2</text>
+<circle class="badge b" cx="286" cy="96" r="9"/><text x="286" y="99.5" text-anchor="middle" class="bt">2</text>
+<circle class="badge b" cx="286" cy="140" r="9"/><text x="286" y="143.5" text-anchor="middle" class="bt">2</text>
+<path d="M250 44v16M250 88v16M250 132v16" style="stroke:var(--paper);stroke-width:3"/>
+<circle class="acf" cx="242" cy="52" r="3.5"/><circle class="acf" cx="242" cy="96" r="3.5"/><circle class="acf" cx="242" cy="140" r="3.5"/>
+<path class="dim" d="M232 53V95"/><text x="232" y="178" text-anchor="middle" class="na lb">lối vào ≤ 10 m</text><path class="ext" d="M232 98V166"/>
+<text x="20" y="188" class="cap">MẶT BẰNG MỘT TẦNG</text>
+</svg><figcaption>Vùng <b>1</b>: sàn liên tục ≤ 2000 m², dài ≤ 100 m. Vùng <b>2</b>: các phòng có lối vào cách nhau <b>≤ 10 m</b>, nhìn thấy nhau, gộp chung 1 vùng. Chấm đỏ là đèn chỉ thị phòng (Hình 1).</figcaption></figure>
+  <div class="note"><b>Khu khó tiếp cận khi cháy</b> (phòng khoá, kỹ thuật thang máy, phòng lạnh, tủ điện, hầm): vùng riêng + đèn chỉ thị từ xa bên ngoài <span class="ref">5.8.2.8</span></div>
+  <div class="group">
+    <h2>Vị trí lắp đặt · 5.8.2</h2>
+<figure class="fig"><svg viewBox="0 0 340 196" role="img" aria-label="Khoảng trống quanh đầu báo và vách gần trần">
+<rect class="paper" width="340" height="196"/>
+<rect class="hatch" x="10" y="14" width="320" height="10"/><rect class="hatch" x="10" y="166" width="320" height="10"/>
+<rect class="cz" x="46" y="25" width="68" height="74" rx="8"/>
+<use href="#sdet" x="68" y="23" width="24" height="10"/>
+<path class="ext" d="M114 99H128"/><path class="dim" d="M124 25V99"/><text x="130" y="65" class="nb lb">0,6 m</text>
+<text x="80" y="117" text-anchor="middle" class="m">không vật cản</text><text x="80" y="135" text-anchor="middle" class="nb">R ≥ 0,1 m</text>
+<rect x="226" y="50" width="8" height="116" style="fill:var(--fg)"/>
+<path class="ext" d="M234 50H252"/><path class="dim" d="M248 25V50"/><text x="254" y="41" class="na lb">≤ 0,3 m</text>
+<use href="#sdet" x="178" y="23" width="24" height="10"/><use href="#sdet" x="278" y="23" width="24" height="10"/>
+<text x="190" y="112" text-anchor="middle" class="b">Phòng A</text><text x="290" y="112" text-anchor="middle" class="b">Phòng B</text>
+<text x="190" y="126" text-anchor="middle" class="m">có đầu báo</text><text x="290" y="126" text-anchor="middle" class="m">có đầu báo</text>
+<text x="14" y="190" class="cap">MẶT CẮT</text>
+</svg><figcaption>Trái: dưới đầu báo giữ khoảng trống <b>bán kính ≥ 0,1 m, sâu 0,6 m</b>. Phải: vách hoặc giá kệ cách trần <b>≤ 0,3 m</b> thì mỗi bên là phòng riêng, mỗi bên phải có đầu báo.</figcaption></figure>
+    <div class="list">
+      <div class="row"><div class="k"><b>Khoảng trống quanh đầu báo</b><small><span class="ref">5.8.2.1.1 d</span></small></div><div class="v">R ≥ 0,1 m<br>sâu 0,6 m</div></div>
+      <div class="row"><div class="k"><b>Vách/giá kệ cách trần ≤ 0,3 m</b><small>Coi là phòng riêng</small></div><div class="v">Đầu báo riêng</div></div>
+      <div class="row"><div class="k"><b>Lối vào bảo dưỡng không gian kín</b><small><span class="ref">5.8.2.4.1</span></small></div><div class="v">≥ 0,45×0,35 m</div></div>
+      <div class="row"><div class="k"><b>Thiết bị điện &gt; ELV trong không gian kín</b><small>Đầu báo cách thiết bị theo phương ngang</small></div><div class="v">≤ 1,5 m</div></div>
+      <div class="row"><div class="k"><b>Miễn trang bị không gian kín</b><small>Đèn ≤ 100 W; thiết bị khác &lt; 500 W</small></div><div class="v">Miễn</div></div>
+      <div class="row"><div class="k"><b>Tủ</b><small>&gt; 1 m³ nếu chứa thiết bị điện &gt; ELV <span class="ref">5.8.2.5</span></small></div><div class="v">&gt; 3 m³</div></div>
+      <div class="row"><div class="k"><b>Bề mặt trung gian (sàn thao tác, ống, kệ)</b><small>Rộng &gt; 3,5 m, cách sàn &gt; 0,8 m → lắp dưới</small></div><div class="v">&gt; 3,5 m</div></div>
+      <div class="row"><div class="k"><b>Trần lưới hở</b><small>Lỗ hở &gt; 2/3 trần → chỉ lắp phía trên</small></div><div class="v">&gt; 2/3</div></div>
+      <div class="row"><div class="k"><b>Căn hộ ngủ nhỏ</b><small>1 đầu khói/hỗn hợp ở phòng chính <span class="ref">5.8.2.9.2</span></small></div><div class="v">&lt; 50 m²</div></div>
+      <div class="row"><div class="k"><b>Gian phòng di động làm kho/VP</b><small><span class="ref">5.8.2.10</span></small></div><div class="v">&gt; 10 m³</div></div>
+    </div>
+  </div>
+  <div class="group">
+    <h2>Hệ thống xử lý không khí · 5.8.2.3</h2>
+    <figure class="fig"><svg viewBox="0 0 340 244" role="img" aria-label="Vị trí đầu báo trong hệ thống xử lý không khí">
+<rect class="paper" width="340" height="244"/>
+<rect class="hatch" x="10" y="14" width="320" height="7"/><rect class="hatch" x="10" y="112" width="320" height="7"/><rect class="hatch" x="10" y="208" width="320" height="7"/>
+<path class="wl" d="M10 21V208M330 21V208"/>
+<path d="M40 42H268M150 136H250V42" style="fill:none;stroke:var(--ink-soft);stroke-width:7;stroke-linejoin:round;opacity:.55"/>
+<path d="M70 46v5M130 46v5M190 46v5M175 140v5M225 140v5" style="stroke:var(--fg);stroke-width:5"/>
+<rect class="dev" x="268" y="30" width="52" height="34" rx="3"/><text x="294" y="51" text-anchor="middle" class="b">AHU</text>
+<path d="M294 64V180M294 100H262M294 180H262" style="fill:none;stroke:var(--ink-soft);stroke-width:7;opacity:.55"/>
+<circle cx="294" cy="84" r="9" class="dev"/><path d="M288 84h12M294 78v12" style="stroke:var(--fg);stroke-width:1.4"/>
+<path d="M266 100l-6-4v8zM266 180l-6-4v8z" class="acf" style="opacity:.6"/>
+<path d="M80 150V128H22" style="fill:none;stroke:var(--ink-soft);stroke-width:7;stroke-linejoin:round;opacity:.55"/>
+<path class="dev" d="M58 162L66 150H94L102 162Z"/><circle cx="22" cy="128" r="7" class="dev"/>
+<use href="#smk" x="242" y="32" width="16" height="16"/>
+<use href="#smk" x="268" y="76" width="16" height="16"/>
+<use href="#ht" x="72" y="134" width="16" height="16"/>
+<circle class="badge a" cx="236" cy="30" r="7"/><text x="236" y="33.5" text-anchor="middle" class="bt" style="font-size:9px">a</text>
+<circle class="badge a" cx="262" cy="70" r="7"/><text x="262" y="73.5" text-anchor="middle" class="bt" style="font-size:9px">b</text>
+<circle class="badge a" cx="98" cy="138" r="7"/><text x="98" y="141.5" text-anchor="middle" class="bt" style="font-size:9px">c</text>
+<text x="40" y="62" class="m" style="font-size:10px">miệng hút hồi các phòng</text>
+<text x="150" y="160" class="m" style="font-size:10px">ống hút hồi tầng 1</text>
+<text x="210" y="96" text-anchor="end" class="m" style="font-size:10px">cấp khí nhiều tầng</text>
+<text x="40" y="180" class="m" style="font-size:10px">chụp hút bếp → ống xả, quạt ở đầu ngoài</text>
+<text x="16" y="104" class="cap">TẦNG 2</text><text x="16" y="200" class="cap" style="opacity:0">.</text>
+<text x="10" y="236" class="cap">MẶT CẮT SƠ ĐỒ · a, b, c THEO 5.8.2.3.2</text>
+</svg><figcaption><b>a</b> Đầu khói liền kề cửa vào ống hút hồi (hoặc ở ống góp) khi các khu kín không có đầu khói riêng. <b>b</b> Quạt cấp khí cho nhiều tầng: đầu báo gần quạt, phát hiện khói ở lối vào. <b>c</b> Ống hút bếp: ít nhất 1 đầu báo ở điểm xa nhất của ống xả, nên dùng đầu nhiệt.</figcaption></figure>
+    <div class="list">
+      <div class="row"><div class="k"><b>Giám sát không khí trong ống dẫn</b><small>Đầu báo khói ống gió theo TCVN 7568-22 <span class="ref">5.8.2.3.1</span></small></div><div class="v">Đầu khói</div></div>
+      <div class="row"><div class="k"><b>Cấp khí tuần hoàn cho nhiều khu kín</b><small>Khu kín không có đầu khói → đầu khói liền kề cửa vào ống hút, hoặc đầu khói cho ống lấy mẫu chung; lắp từng miệng hút hoặc tại ống góp <span class="ref">5.8.2.3.2 a</span></small></div><div class="v">Cửa ống hút</div></div>
+      <div class="row"><div class="k"><b>Quạt cấp khí cho nhiều hơn 1 tầng</b><small>Đầu báo gần quạt, phát hiện khói ở lối vào quạt hút; tín hiệu dùng để ngắt thiết bị xử lý không khí <span class="ref">5.8.2.3.2 b</span></small></div><div class="v">Gần quạt</div></div>
+      <div class="row"><div class="k"><b>Ống hút bếp, hơi dễ cháy, vật liệu xơ</b><small>Tối thiểu 1 đầu báo ở điểm xa nhất của ống xả; nên chọn đầu nhiệt để giảm báo giả <span class="ref">5.8.2.3.2 c</span></small></div><div class="v">≥ 1 đầu</div></div>
+      <div class="row"><div class="k"><b>Đèn chỉ thị đầu báo trong ống</b><small>Phải nhìn thấy; không thấy thì lắp đèn chỉ thị từ xa <span class="ref">5.8.2.3.3</span></small></div><div class="v">Đèn từ xa</div></div>
+    </div>
+  </div>
+  <div class="group">
+    <h2>Đèn chỉ thị từ xa · 5.8.2.4.3</h2>
+    <figure class="fig"><svg viewBox="0 0 340 230" role="img" aria-label="Bố trí đèn chỉ thị từ xa">
+<rect class="paper" width="340" height="230"/>
+<rect class="room" x="20" y="20" width="130" height="104"/><rect x="170" y="20" width="150" height="104" style="fill:var(--paper2);stroke:var(--fg);stroke-width:1.6;stroke-dasharray:6 4"/>
+<path class="wl3" d="M20 124V20H150V124H112M86 124H20"/>
+<path d="M86 124q13 -22 26 0" style="fill:none;stroke:var(--fg);stroke-width:1.2"/>
+<path class="wl3" d="M20 188H320"/>
+<use href="#smk" x="52" y="48" width="16" height="16"/><use href="#smk" x="108" y="78" width="16" height="16"/>
+<use href="#smk" x="236" y="62" width="16" height="16"/>
+<path d="M60 64V146H122M116 86V146M244 78V146H286" style="fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:3 3;opacity:.7"/>
+<circle cx="128" cy="146" r="10" style="fill:var(--accent);fill-opacity:.15"/><circle cx="128" cy="146" r="5.5" class="acf"/>
+<circle cx="292" cy="146" r="10" style="fill:var(--accent);fill-opacity:.15"/><circle cx="292" cy="146" r="5.5" class="acf"/>
+<text x="85" y="40" text-anchor="middle" class="b">Phòng khoá</text>
+<text x="245" y="40" text-anchor="middle" class="b">Không gian kín</text><text x="245" y="54" text-anchor="middle" class="m" style="font-size:10px">trên trần / dưới sàn</text>
+<text x="128" y="164" text-anchor="middle" class="na">b · cạnh cửa</text><text x="128" y="177" text-anchor="middle" class="m" style="font-size:10px">d · 1 đèn cho cả phòng</text>
+<text x="328" y="164" text-anchor="end" class="na">c · tiếp cận được</text>
+<text x="170" y="204" text-anchor="middle" class="m" style="font-size:10px">hành lang thường xuyên có người (giữa phòng và vách này)</text>
+<text x="20" y="224" class="cap">MẶT BẰNG · ● ĐÈN CHỈ THỊ TỪ XA</text>
+</svg><figcaption>Đèn chỉ thị từ xa đặt <b>liền kề cửa</b> phòng, tủ (b) hoặc ở <b>nơi tiếp cận được</b> với không gian kín (c). Một đèn được dùng chung cho nhiều đầu báo trong cùng phòng, căn hộ (d).</figcaption></figure>
+    <div class="list">
+      <div class="row"><div class="k"><b>Khi nào cần</b><small>Đèn đầu báo không nhìn thấy được từ khu vực thường xuyên có người <span class="ref">5.8.2.4.3 a</span></small></div><div class="v">Bắt buộc</div></div>
+      <div class="row"><div class="k"><b>Phòng, tủ, khu tương tự</b><small>Lắp liền kề cửa ra vào để xác định vị trí đầu báo <span class="ref">5.8.2.4.3 b</span></small></div><div class="v">Cạnh cửa</div></div>
+      <div class="row"><div class="k"><b>Không gian kín</b><small>Lắp ở khu vực có thể tiếp cận được <span class="ref">5.8.2.4.3 c</span></small></div><div class="v">Tiếp cận được</div></div>
+      <div class="row"><div class="k"><b>Dùng chung một đèn</b><small>Cho nhiều đầu báo, hoặc nhiều miệng hút của 1 đầu ASD, trong cùng phòng / căn hộ <span class="ref">5.8.2.4.3 d</span></small></div><div class="v">Cho phép</div></div>
+      <div class="row"><div class="k"><b>Không yêu cầu khi</b><small>Vị trí đầu báo hiển thị tại tủ trung tâm; hoặc không gian kín cao &gt; 2 m người đi lại được, hay dưới sàn tháo rời được <span class="ref">5.8.2.4.3 e</span></small></div><div class="v">Miễn</div></div>
+      <div class="row"><div class="k"><b>Đầu báo không dây, độc lập</b><small>Ngoài đèn khi tác động, phải báo tình trạng nguồn cấp <span class="ref">5.8.2.4.3 f</span></small></div><div class="v">Báo nguồn</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DETECTORS -->
+<section data-view="detect" hidden>
+  <div class="seg" id="dseg" role="group" aria-label="Loại đầu báo">
+    <button type="button" data-d="smoke" aria-pressed="true">Khói / CO</button>
+    <button type="button" data-d="heat" aria-pressed="false">Nhiệt</button>
+    <button type="button" data-d="beam" aria-pressed="false">Tia chiếu</button>
+    <button type="button" data-d="asd" aria-pressed="false">Kiểu hút</button>
+    <button type="button" data-d="other" aria-pressed="false">Lửa · Dây</button>
+  </div>
+
+  <div data-dpanel="smoke" class="group">
+    <div class="list">
+      <div class="row"><div class="k"><b>Giữa các đầu báo</b><small>Trần phẳng <span class="ref">5.9.1.1.2</span></small></div><div class="v">≤ 10,2 m</div></div>
+      <div class="row"><div class="k"><b>Điểm bất kỳ → đầu báo gần nhất</b></div><div class="v">≤ 7,2 m</div></div>
+      <div class="row"><div class="k"><b>Đến tường / vách</b><small><span class="ref">5.9.1.1.4</span></small></div><div class="v">0,5 – 5,1 m</div></div>
+      <div class="row"><div class="k"><b>Đến miệng cấp khí / cánh quạt</b></div><div class="v">≥ 0,4 m</div></div>
+      <div class="row"><div class="k"><b>Cảm biến → trần (trần &lt; 4 m)</b><small><span class="ref">5.9.1.1.1</span></small></div><div class="v">0,025–0,3 m</div></div>
+      <div class="row"><div class="k"><b>Cảm biến → trần (trần 4–15 m)</b></div><div class="v">≤ 0,6 m</div></div>
+      <div class="row"><div class="k"><b>Mái dốc: cách đỉnh</b><small><span class="ref">5.9.1.1.3</span></small></div><div class="v">0,5 – 1,5 m</div></div>
+      <div class="row"><div class="k"><b>Mái dốc: hàng thấp xen kẽ</b></div><div class="v">≤ 20,4 m</div></div>
+    </div>
+    <figure class="fig" data-plan="smoke"></figure>
+<figure class="fig"><svg viewBox="0 0 340 200" role="img" aria-label="Đầu báo khói trên mái dốc">
+<rect class="paper" width="340" height="200"/>
+<polygon class="hatch" points="14,152 170,38 326,152 326,161 170,47 14,161"/>
+<text x="170" y="28" text-anchor="middle" class="cap">ĐỈNH MÁI</text>
+<path class="band" d="M153.9 58.8L121.6 82.4M186.1 58.8L218.4 82.4"/>
+<use href="#smk" x="134" y="68" width="16" height="16"/><use href="#smk" x="190" y="68" width="16" height="16"/>
+<use href="#smk" x="76" y="110" width="16" height="16"/><use href="#smk" x="248" y="110" width="16" height="16"/>
+<text x="112" y="64" text-anchor="end" class="na lb">0,5–1,5 m</text><text x="228" y="64" class="na lb">0,5–1,5 m</text>
+<path class="ext" d="M84 126V146M142 84V146M198 84V146M256 126V146"/>
+<path class="dim" d="M85 140H141M199 140H255"/>
+<text x="113" y="144" text-anchor="middle" class="n lb">X</text><text x="227" y="144" text-anchor="middle" class="n lb">X</text>
+<text x="170" y="172" text-anchor="middle" class="b">X ≤ 10,2 m (đo ngang)</text>
+<text x="14" y="193" class="cap">MẶT CẮT MÁI · ĐỘ DỐC &gt; 1/8</text>
+</svg><figcaption>Hàng đầu tiên cách đỉnh <b>0,5–1,5 m</b>. Các hàng tiếp theo cách nhau theo phương ngang <b>≤ 10,2 m</b>; hàng thấp bố trí so le được kéo tới <b>20,4 m</b>.</figcaption></figure>
+    <h3>Giảm theo bội số trao đổi khí · Bảng 1</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Lần/giờ</th><th>Giữa đầu</th><th>Đến tường</th></tr></thead>
+      <tbody>
+        <tr><td>15 – &lt;20</td><td class="num">7,2 m</td><td class="num">3,6 m</td></tr>
+        <tr><td>20 – &lt;30</td><td class="num">6,0 m</td><td class="num">3,0 m</td></tr>
+        <tr><td>30 – &lt;60</td><td class="num">4,8 m</td><td class="num">2,4 m</td></tr>
+        <tr><td>≥ 60</td><td class="num">3,6 m</td><td class="num">1,8 m</td></tr>
+      </tbody></table></div>
+    <h3>Trần có dầm · 5.9.1.1.6</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Điều kiện (h trần, d dầm)</th><th>Bố trí</th></tr></thead>
+      <tbody>
+        <tr><td>d ≤ 0,3 m · hoặc h &lt; 2 m</td><td>Như trần phẳng</td></tr>
+        <tr><td>2 ≤ h &lt; 4 m, d ≥ 0,3 m, ô &lt; 4 m²</td><td>Mặt dưới dầm</td></tr>
+        <tr><td>2 ≤ h &lt; 4 m, d ≥ 0,3 m, ô ≥ 4 m²</td><td>≥ 1 đầu/ô dầm</td></tr>
+        <tr><td>h ≥ 4 m, d ≥ 0,3 m, ô &lt; 9 m²</td><td>Mặt dưới dầm</td></tr>
+        <tr><td>h ≥ 4 m, d ≥ 0,3 m, ô ≥ 9 m²</td><td>Trong từng ô dầm</td></tr>
+      </tbody></table></div>
+<figure class="fig"><svg viewBox="0 0 340 206" role="img" aria-label="Biểu đồ bố trí đầu báo theo chiều cao trần và độ sâu dầm">
+<rect class="paper" width="340" height="206"/>
+<rect x="60" y="18" width="124" height="160" rx="8" style="fill:var(--surface);stroke:var(--line)"/>
+<rect x="188" y="150" width="132" height="28" rx="8" style="fill:var(--surface);stroke:var(--line)"/>
+<rect x="188" y="112" width="132" height="34" rx="8" style="fill:var(--amber-soft)"/>
+<rect x="188" y="18" width="132" height="90" rx="8" style="fill:var(--accent-soft)"/>
+<circle class="badge" cx="76" cy="34" r="9"/><text x="76" y="37.5" text-anchor="middle" class="bt">1</text>
+<text x="122" y="94" text-anchor="middle" class="b">d ≤ 0,3 m</text><text x="122" y="110" text-anchor="middle" class="m">như trần phẳng</text>
+<circle class="badge" cx="202" cy="164" r="8"/><text x="202" y="167.5" text-anchor="middle" class="bt">2</text><text x="264" y="168" text-anchor="middle" class="m">như trần phẳng</text>
+<circle class="badge b" cx="202" cy="129" r="8"/><text x="202" y="132.5" text-anchor="middle" class="bt">3</text>
+<text x="264" y="126" text-anchor="middle" style="font-size:10.5px">ô &lt; 4 m² → dưới dầm</text><text x="264" y="140" text-anchor="middle" style="font-size:10.5px">ô ≥ 4 m² → 1 đầu/ô</text>
+<circle class="badge a" cx="202" cy="32" r="9"/><text x="202" y="35.5" text-anchor="middle" class="bt">4</text>
+<text x="258" y="54" text-anchor="middle" class="b">ô &lt; 9 m²</text><text x="258" y="68" text-anchor="middle">→ mặt dưới dầm</text>
+<text x="258" y="86" text-anchor="middle" class="b">ô ≥ 9 m²</text><text x="258" y="100" text-anchor="middle">→ trong từng ô</text>
+<path class="wl" d="M56 14V182H324"/><path class="tick" d="M186 182v5M51 148h5M51 110h5"/>
+<text x="56" y="197" text-anchor="middle" class="n">0</text><text x="186" y="197" text-anchor="middle" class="n">300</text><text x="324" y="197" text-anchor="end" class="m">d dầm (mm)</text>
+<text x="47" y="152" text-anchor="end" class="n">2</text><text x="47" y="114" text-anchor="end" class="n">4</text><text x="47" y="22" text-anchor="end" class="m">h (m)</text>
+</svg><figcaption>Đầu báo khói trên trần có dầm (5.9.1.1.6, Hình 4). <b>h</b>: chiều cao trần; <b>d</b>: độ sâu dầm; <b>ô</b>: diện tích giữa các dầm. Đầu báo nhiệt có dầm &gt; 0,3 m: giảm khoảng cách 30 %.</figcaption></figure>
+    <div class="note"><b>Phòng ngủ:</b> khói quang điện/quang học hoặc CO. <b>Hành lang, lối thoát nạn:</b> khói quang điện hoặc tia chiếu. Trần &gt; 15 m: dùng tia chiếu hoặc kiểu hút.</div>
+  </div>
+
+  <div data-dpanel="heat" class="group" hidden>
+    <div class="list">
+      <div class="row"><div class="k"><b>Giữa các đầu báo</b><small>Trần phẳng <span class="ref">5.9.2.1.2</span></small></div><div class="v">≤ 7,2 m</div></div>
+      <div class="row"><div class="k"><b>Điểm bất kỳ → đầu báo gần nhất</b></div><div class="v">≤ 5,1 m</div></div>
+      <div class="row"><div class="k"><b>Đến tường / vách</b><small><span class="ref">5.9.2.1.4</span></small></div><div class="v">0,3 – 3,6 m</div></div>
+      <div class="row"><div class="k"><b>Đến lỗ mở cấp khí</b></div><div class="v">≥ 0,6 m</div></div>
+      <div class="row"><div class="k"><b>Cảm biến → trần</b><small>≤ 0,35 m nếu lắp trên kết cấu mái <span class="ref">5.9.2.1.1</span></small></div><div class="v">0,015–0,1 m</div></div>
+      <div class="row"><div class="k"><b>Mái dốc: cách đỉnh</b><small><span class="ref">5.9.2.1.3</span></small></div><div class="v">0,5 – 1,5 m</div></div>
+      <div class="row"><div class="k"><b>Mái dốc: hàng thấp xen kẽ</b></div><div class="v">≤ 14,4 m</div></div>
+      <div class="row"><div class="k"><b>Trần có dầm sâu &gt; 0,3 m</b><small><span class="ref">5.9.2.1.5</span></small></div><div class="v">Giảm 30 %</div></div>
+      <div class="row"><div class="k"><b>Không gian kín cao &lt; 2 m</b><small>Phần nhô ≤ 0,3 m; đến tường ≤ 5,1 m</small></div><div class="v">≤ 10,4 m</div></div>
+    </div>
+    <figure class="fig" data-plan="heat"></figure>
+<figure class="fig"><svg viewBox="0 0 340 200" role="img" aria-label="Đầu báo nhiệt trên mái dốc">
+<rect class="paper" width="340" height="200"/>
+<polygon class="hatch" points="14,152 170,38 326,152 326,161 170,47 14,161"/>
+<text x="170" y="28" text-anchor="middle" class="cap">ĐỈNH MÁI</text>
+<path class="band" d="M153.9 58.8L121.6 82.4M186.1 58.8L218.4 82.4"/>
+<use href="#ht" x="134" y="68" width="16" height="16"/><use href="#ht" x="190" y="68" width="16" height="16"/>
+<use href="#ht" x="76" y="110" width="16" height="16"/><use href="#ht" x="248" y="110" width="16" height="16"/>
+<text x="112" y="64" text-anchor="end" class="na lb">0,5–1,5 m</text><text x="228" y="64" class="na lb">0,5–1,5 m</text>
+<path class="ext" d="M84 126V146M142 84V146M198 84V146M256 126V146"/>
+<path class="dim" d="M85 140H141M199 140H255"/>
+<text x="113" y="144" text-anchor="middle" class="n lb">X</text><text x="227" y="144" text-anchor="middle" class="n lb">X</text>
+<text x="170" y="172" text-anchor="middle" class="b">X ≤ 7,2 m (đo ngang)</text>
+<text x="14" y="193" class="cap">MẶT CẮT MÁI · ĐỘ DỐC &gt; 1/8</text>
+</svg><figcaption>Hàng đầu tiên cách đỉnh <b>0,5–1,5 m</b>. Các hàng tiếp theo cách nhau theo phương ngang <b>≤ 7,2 m</b>; hàng thấp so le được kéo tới <b>14,4 m</b>.</figcaption></figure>
+    <div class="note"><b>Ngưỡng tác động</b> ≥ nhiệt độ môi trường tối đa + 20 °C. <b>Không dùng</b> đầu nhiệt gia tăng/kép nơi nhiệt độ dao động &gt; 5 °C/min <span class="ref">4.1.5.5–6</span></div>
+  </div>
+
+  <div data-dpanel="beam" class="group" hidden>
+    <div class="list">
+      <div class="row"><div class="k"><b>Chiều cao trần tối đa</b><small><span class="ref">5.9.1.3.1</span></small></div><div class="v">40 m</div></div>
+      <div class="row"><div class="k"><b>Đầu báo dưới trần</b></div><div class="v">0,025–0,6 m</div></div>
+      <div class="row"><div class="k"><b>Giữa các tia</b><small><span class="ref">5.9.1.3.2</span></small></div><div class="v">≤ 14,4 m</div></div>
+      <div class="row"><div class="k"><b>Tia → tường / vách</b></div><div class="v">≤ 7,2 m</div></div>
+      <div class="row"><div class="k"><b>Lắp thấp &gt; 0,6 m hoặc lớp trung gian</b><small>Khoảng cách tia giảm còn <span class="ref">5.9.1.3.3–4</span></small></div><div class="v">25 % H lắp</div></div>
+    </div>
+<figure class="fig"><svg viewBox="0 0 340 176" role="img" aria-label="Bố trí đầu báo khói tia chiếu">
+<rect class="paper" width="340" height="176"/>
+<rect class="room" x="40" y="20" width="256" height="110"/><rect class="wl3" x="40" y="20" width="256" height="110"/>
+<path class="glow" d="M54 38.3H282M54 75H282M54 111.7H282"/><path class="beam" d="M54 38.3H282M54 75H282M54 111.7H282"/>
+<rect class="acf" x="43" y="32.3" width="11" height="12" rx="2.5"/><rect class="acf" x="43" y="69" width="11" height="12" rx="2.5"/><rect class="acf" x="43" y="105.7" width="11" height="12" rx="2.5"/>
+<rect x="282" y="32.3" width="11" height="12" rx="2.5" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/><rect x="282" y="69" width="11" height="12" rx="2.5" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/><rect x="282" y="105.7" width="11" height="12" rx="2.5" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/>
+<path class="tick" d="M308 20V130M304 20h8M304 38.3h8M304 75h8M304 111.7h8M304 130h8"/>
+<text x="314" y="33" class="n">7,2</text><text x="314" y="60" class="na">14,4</text><text x="314" y="97" class="na">14,4</text><text x="314" y="125" class="n">7,2</text>
+<rect class="acf" x="40" y="146" width="10" height="11" rx="2.5"/><text x="56" y="155" class="m">phát</text>
+<rect x="92" y="146" width="10" height="11" rx="2.5" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/><text x="108" y="155" class="m">thu</text>
+<text x="296" y="155" text-anchor="end" class="m">kích thước tối đa, m</text>
+<text x="40" y="170" class="cap">MẶT BẰNG</text>
+</svg><figcaption>Tia cách nhau <b>≤ 14,4 m</b>, cách tường <b>≤ 7,2 m</b>; lắp <b>0,025–0,6 m</b> dưới trần, trần cao đến 40 m. Lắp thấp hơn hoặc thêm lớp trung gian thì khoảng cách tia còn 25 % chiều cao lắp.</figcaption></figure>
+  </div>
+
+  <div data-dpanel="asd" class="group" hidden>
+    <div class="scroll"><table>
+      <thead><tr><th>Loại</th><th>Độ che mờ</th><th>t mẫu max</th><th>H max</th><th>R/lỗ</th></tr></thead>
+      <tbody>
+        <tr><td><b>A</b> siêu nhạy</td><td>&lt; 0,8 %/m</td><td class="num">60 s</td><td class="num">30 m</td><td class="num">6,5 m</td></tr>
+        <tr><td><b>B</b> nhạy cao</td><td>0,8–2,0 %/m</td><td class="num">90 s</td><td class="num">18 m</td><td class="num">6,5 m</td></tr>
+        <tr><td><b>C</b> tiêu chuẩn</td><td>2,0–4,5 %/m</td><td class="num">120 s</td><td class="num">12 m</td><td class="num">6,5 m</td></tr>
+      </tbody></table></div>
+<figure class="fig"><svg viewBox="0 0 340 226" role="img" aria-label="Đầu báo khói kiểu hút hai lớp cho phòng cao 40 m">
+<rect class="paper" width="340" height="226"/>
+<rect class="hatch" x="14" y="10" width="312" height="9"/><rect class="hatch" x="14" y="198" width="312" height="9"/>
+<rect class="rack" x="34" y="78" width="100" height="120"/><rect class="rack" x="154" y="78" width="100" height="120"/>
+<path d="M34 108H134M34 138H134M34 168H134M154 108H254M154 138H254M154 168H254" style="stroke:var(--ink-soft);stroke-width:1.4"/>
+<rect class="box" x="40" y="92" width="22" height="16"/><rect class="box" x="66" y="96" width="18" height="12"/><rect class="box" x="100" y="122" width="26" height="16"/><rect class="box" x="44" y="152" width="20" height="16"/><rect class="box" x="160" y="90" width="26" height="18"/><rect class="box" x="210" y="124" width="20" height="14"/><rect class="box" x="168" y="152" width="18" height="16"/><rect class="box" x="222" y="182" width="24" height="16"/>
+<path d="M26 30H288V176M26 64H288" style="fill:none;stroke:var(--fg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>
+<g style="fill:var(--accent);fill-opacity:.1"><path d="M58 33l-9 18h18zM118 33l-9 18h18zM178 33l-9 18h18zM238 33l-9 18h18z"/></g>
+<g style="fill:var(--surface);stroke:var(--accent);stroke-width:2"><circle cx="58" cy="30" r="3.5"/><circle cx="118" cy="30" r="3.5"/><circle cx="178" cy="30" r="3.5"/><circle cx="238" cy="30" r="3.5"/></g>
+<g style="fill:var(--surface);stroke:var(--amber);stroke-width:2"><circle cx="58" cy="64" r="3.5"/><circle cx="118" cy="64" r="3.5"/><circle cx="178" cy="64" r="3.5"/><circle cx="238" cy="64" r="3.5"/></g>
+<rect x="276" y="174" width="24" height="24" rx="4" class="dev"/><circle class="okf" cx="282" cy="181" r="1.8"/><circle class="acf" cx="288" cy="181" r="1.8"/>
+<text x="148" y="47" text-anchor="middle" class="na lb">Lớp 2 · loại A · dưới trần</text>
+<text x="148" y="80" text-anchor="middle" class="nb lb">Lớp 1 · ≥ loại B</text>
+<text x="296" y="34" class="na">≤ 40 m</text><text x="296" y="68" class="nb">≤ 30 m</text>
+<text x="288" y="220" text-anchor="middle" class="b">ASD</text>
+<text x="14" y="220" class="cap">MẶT CẮT KHO CAO TẦNG</text>
+</svg><figcaption>Phòng cao đến 40 m bố trí 2 lớp ống hút: lớp 1 lỗ hút <b>≥ loại B</b> ở cao độ ≤ 30 m (trên giá kệ), lớp 2 lỗ hút <b>loại A</b> ở ≤ 40 m dưới trần. Mỗi lỗ hút bảo vệ bán kính 6,5 m.</figcaption></figure>
+    <div class="note"><b>Phòng cao đến 40 m:</b> 2 lớp — lớp 1 lỗ hút ≥ loại B ở ≤ 30 m (dưới tầng giá đỡ); lớp 2 lỗ hút loại A ở ≤ 40 m (dưới trần). Diện tích 1 ASD ≤ 1 vùng phát hiện cháy <span class="ref">5.9.1.2</span></div>
+  </div>
+
+  <div data-dpanel="other" class="group" hidden>
+    <h3>Nhiệt kiểu dây · 5.9.2.2</h3>
+    <div class="list">
+      <div class="row"><div class="k"><b>Giữa 2 tuyến dây</b></div><div class="v">≤ 7,2 m</div></div>
+      <div class="row"><div class="k"><b>Đến tường / vách</b></div><div class="v">≤ 3,6 m</div></div>
+      <div class="row"><div class="k"><b>Đỉnh khoang mái</b><small>Kể cả đỉnh cách nhau &lt; 7,2 m</small></div><div class="v">Từng đỉnh</div></div>
+    </div>
+    <figure class="fig"><svg viewBox="0 0 340 222" role="img" aria-label="Mặt bằng bố trí đầu báo nhiệt kiểu dây">
+<rect class="paper" width="340" height="222"/>
+<rect class="room" x="60" y="40" width="246" height="130"/><rect class="wl3" x="60" y="40" width="246" height="130"/>
+<path d="M101 196V54H183V156H265V54" style="fill:none;stroke:var(--accent);stroke-opacity:.15;stroke-width:9;stroke-linejoin:round"/>
+<path d="M101 196V54H183V156H265V54" style="fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round"/>
+<path d="M101 70v-6M101 90v-6M101 110v-6M101 130v-6M101 150v-6M183 70v-6M183 90v-6M183 110v-6M183 130v-6M183 150v-6M265 70v-6M265 90v-6M265 110v-6M265 130v-6M265 150v-6" style="stroke:var(--surface);stroke-width:2.6"/>
+<rect class="dev" x="90" y="186" width="22" height="16" rx="3"/><circle class="okf" cx="96" cy="194" r="1.8"/><circle class="acf" cx="102" cy="194" r="1.8"/>
+<circle cx="265" cy="54" r="4.5" style="fill:var(--surface);stroke:var(--fg);stroke-width:1.8"/>
+<path class="ext" d="M60 38V20M101 50V20M183 50V20M265 50V20M306 38V20"/>
+<path class="dim" d="M61 26H100"/><path class="dim" d="M102 26H182"/><path class="dim" d="M184 26H264"/><path class="dim" d="M266 26H305"/>
+<text x="80.5" y="29.5" text-anchor="middle" class="n lb">3,6</text><text x="142" y="29.5" text-anchor="middle" class="na lb">7,2</text><text x="224" y="29.5" text-anchor="middle" class="na lb">7,2</text><text x="285.5" y="29.5" text-anchor="middle" class="n lb">3,6</text>
+<text x="120" y="200" class="m">bộ điều khiển</text><text x="258" y="72" text-anchor="end" class="m lb">cuối tuyến</text>
+<text x="60" y="216" class="cap">MẶT BẰNG · ĐƠN VỊ m (TỐI ĐA)</text>
+</svg><figcaption>Cáp cảm biến nhiệt trải khắp vùng: <b>hai tuyến liền kề ≤ 7,2 m</b>, cách tường hoặc vách <b>≤ 3,6 m</b>. Diện tích một tuyến không vượt giới hạn vùng (≤ 2000 m²). Đi cáp tránh va đập cơ học.</figcaption></figure>
+    <figure class="fig"><svg viewBox="0 0 340 150" role="img" aria-label="Đầu báo nhiệt kiểu dây trên mái nhiều đỉnh">
+<rect class="paper" width="340" height="150"/>
+<polygon class="hatch" points="20,92 70,32 120,92 170,32 220,92 270,32 320,92 320,100 270,40 220,100 170,40 120,100 70,40 20,100"/>
+<g style="fill:var(--surface);stroke:var(--accent);stroke-width:2.6"><circle cx="70" cy="50" r="4.5"/><circle cx="170" cy="50" r="4.5"/><circle cx="270" cy="50" r="4.5"/></g>
+<g style="fill:var(--accent);fill-opacity:.12"><circle cx="70" cy="50" r="10"/><circle cx="170" cy="50" r="10"/><circle cx="270" cy="50" r="10"/></g>
+<path class="ext" d="M70 58V120M170 58V120M270 58V120"/>
+<path class="dim" d="M71 116H169"/><path class="dim" d="M171 116H269"/>
+<text x="120" y="128" text-anchor="middle" class="na">kể cả &lt; 7,2 m</text><text x="220" y="128" text-anchor="middle" class="na">kể cả &lt; 7,2 m</text>
+<text x="20" y="144" class="cap">MẶT CẮT MÁI · CÁP Ở MỌI ĐỈNH</text>
+</svg><figcaption>Mỗi đỉnh khoang mái đều phải có một tuyến cáp, <b>kể cả khi các đỉnh cách nhau &lt; 7,2 m</b> (Hình 9). Cáp gồm nhiều bộ phận rời: mỗi bộ phận tính như một đầu báo kiểu điểm.</figcaption></figure>
+    <h3>Đầu báo lửa · 5.9.3</h3>
+    <div class="list">
+      <div class="row"><div class="k"><b>Dùng khi</b><small>Ngọn lửa/bề mặt &gt; 600 °C ở giai đoạn đầu; phòng quá cao; cháy lan nhanh</small></div></div>
+      <div class="row"><div class="k"><b>Tầm nhìn</b><small>Không bị kết cấu, đồ vật che; bổ sung đầu cho vùng khuất</small></div></div>
+      <div class="row"><div class="k"><b>Môi trường bụi</b><small>Tấm chắn hoặc thiết bị tự làm sạch kính <span class="ref">5.8.2.11.2</span></small></div></div>
+    </div>
+    <figure class="fig"><svg viewBox="0 0 340 214" role="img" aria-label="Bố trí đầu báo lửa và vùng khuất do vật cản">
+<rect class="paper" width="340" height="214"/>
+<defs><clipPath id="flroom"><rect x="20" y="20" width="300" height="164"/></clipPath></defs>
+<rect class="room" x="20" y="20" width="300" height="164"/>
+<g clip-path="url(#flroom)">
+<polygon points="26,102 330,-202 330,406" style="fill:url(#cone)"/>
+<polygon points="314,26 18,64 303,326" style="fill:url(#cone2)"/>
+<polygon points="170,82 320,61.7 320,142.3 170,122" style="fill:url(#hatch);opacity:.9"/>
+<path d="M26 102L330 -202M26 102L330 406" style="stroke:var(--accent);stroke-width:1;stroke-dasharray:5 4;fill:none"/>
+<path d="M314 26L18 64M314 26L303 326" style="stroke:var(--amber);stroke-width:1;stroke-dasharray:5 4;fill:none"/>
+<path d="M26 102L170 82M26 102L170 122" style="stroke:var(--accent);stroke-opacity:.55;stroke-width:.8;fill:none"/>
+</g>
+<rect class="wl3" x="20" y="20" width="300" height="164"/>
+<rect x="170" y="82" width="40" height="40" rx="4" style="fill:var(--fg)"/>
+<text x="190" y="76" text-anchor="middle" class="b lb">vật cản</text>
+<text x="272" y="106" text-anchor="middle" class="b lb">vùng khuất</text>
+<use href="#fl" x="16" y="92" width="20" height="20"/><use href="#fl" x="304" y="16" width="20" height="20"/>
+<text x="36" y="132" class="na lb">Đầu báo lửa 1</text><text x="36" y="149" class="m lb">góc nhìn ~90°</text>
+<text x="300" y="54" text-anchor="end" class="nb lb">Đầu báo lửa 2 · bổ sung</text>
+<text x="20" y="206" class="cap">MẶT BẰNG</text>
+</svg><figcaption>Tầm nhìn của đầu báo lửa không được bị che. Khi vật cản (máy bay, thiết bị, giá bảo quản) tạo ra <b>vùng khuất</b>, phải lắp <b>đầu báo bổ sung</b> nhìn vào vùng đó (5.9.3). Góc nhìn và tầm xa lấy theo catalogue; môi trường bụi cần tấm chắn hoặc kính tự làm sạch.</figcaption></figure>
+    <h3>Hỗn hợp · 5.9.4</h3>
+    <div class="list">
+      <div class="row"><div class="k"><b>Chỉ cảm biến nhiệt hoạt động</b><small>Bố trí theo yêu cầu đầu báo nhiệt</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEVICES -->
+<section data-view="device" hidden>
+  <div class="group">
+    <h2>Hộp nút ấn · 5.10</h2>
+<figure class="fig"><svg viewBox="0 0 340 200" role="img" aria-label="Lắp nút ấn và đèn chớp">
+<rect class="paper" width="340" height="200"/>
+<rect class="hatch" x="30" y="12" width="10" height="164"/><rect class="hatch" x="30" y="176" width="130" height="8"/>
+<path class="cz" d="M52 74A27 27 0 0 1 52 128Z"/>
+<rect class="acf" x="40" y="93" width="13" height="16" rx="2"/><rect x="43.5" y="97" width="6" height="6" rx="1" style="fill:var(--surface)"/>
+<rect class="amf" x="40" y="46" width="11" height="12" rx="2"/><path d="M55 44l5-3M56 52h6M55 60l5 3" style="stroke:var(--amber);stroke-width:1.6;stroke-linecap:round"/>
+<path class="dim" d="M20 175V102"/><path class="dim" d="M10 175V53"/>
+<text x="76" y="50" class="b">Đèn chớp</text><text x="76" y="63" class="nb">≥ 2,0 m</text>
+<text x="86" y="95" class="b">Nút ấn</text><text x="86" y="108" class="na">1,4 ± 0,2 m</text><text x="86" y="122" class="m">trống R 0,6 m</text>
+<text x="30" y="196" class="cap">MẶT ĐỨNG</text>
+<rect class="room" x="172" y="66" width="154" height="46"/><path class="wl3" d="M172 66H326M172 112H326"/>
+<rect class="acf" x="179" y="60" width="11" height="11" rx="2"/><rect class="acf" x="306" y="60" width="11" height="11" rx="2"/>
+<rect class="amf" x="191" y="107" width="11" height="11" rx="2"/><rect class="amf" x="306" y="107" width="11" height="11" rx="2"/>
+<path class="ext" d="M184.5 58V42M311.5 58V42M196.5 120V138M311.5 120V138"/>
+<path class="dim" d="M185.5 46H310.5"/><text x="248" y="38" text-anchor="middle" class="na">≤ 45 m</text>
+<path class="dim" d="M197.5 134H310.5"/><text x="254" y="150" text-anchor="middle" class="nb">≤ 45 m</text>
+<text x="294" y="93" text-anchor="end" class="b" style="fill:var(--ok)">Lối ra →</text>
+<text x="172" y="196" class="cap">MẶT BẰNG HÀNH LANG</text>
+</svg><figcaption><b>Nút ấn</b> (đỏ) cao 1,4 ± 0,2 m, phía trước trống nửa hình cầu R 0,6 m, gần lối ra tầng, cách nhau ≤ 45 m. <b>Đèn chớp</b> (cam) trên tường cao ≥ 2 m, cách nhau ≤ 45 m.</figcaption></figure>
+    <div class="list">
+      <div class="row"><div class="k"><b>Khoảng cách giữa các nút</b><small>Đi lại &gt; 45 m thì thêm nút</small></div><div class="v">≤ 45 m</div></div>
+      <div class="row"><div class="k"><b>Chiều cao lắp</b><small>Từ mặt đường đi lại</small></div><div class="v">1,4 ± 0,2 m</div></div>
+      <div class="row"><div class="k"><b>Khoảng trống phía trước</b><small>Nửa hình cầu</small></div><div class="v">R 0,6 m</div></div>
+      <div class="row"><div class="k"><b>Vị trí</b><small>Dễ thấy, gần lối ra tầng; công nghiệp nhiều tầng thêm ở cầu thang; hầm cáp ở lối vào, ngã ba (Phụ lục B)</small></div></div>
+    </div>
+  </div>
+  <div class="group">
+    <h2>Còi / chuông · 5.11.2</h2>
+    <div class="scroll"><table>
+      <thead><tr><th></th><th>Thường</th><th>Khu ngủ</th></tr></thead>
+      <tbody>
+        <tr><td>Tối thiểu</td><td class="num">65 dBA</td><td class="num">75 dBA</td></tr>
+        <tr><td>Vượt ồn nền</td><td class="num">+10 dBA</td><td class="num">+15 dBA</td></tr>
+        <tr><td>Tối đa</td><td class="num">105 dBA</td><td>—</td></tr>
+      </tbody></table></div>
+    <div class="note">Trung bình trong <b>60 s</b>; phát đồng thời, nghe rõ toàn khoang cháy. Bệnh viện: thông báo hướng tới nhân viên, tránh hoảng loạn.</div>
+  </div>
+  <div class="group">
+    <h2>Đèn chớp · 5.11.3</h2>
+    <div class="list">
+      <div class="row"><div class="k"><b>Bắt buộc tại</b><small>Hành lang, lối thoát nạn; người khiếm thính; khu hạn chế âm thanh (phòng mổ)</small></div></div>
+      <div class="row"><div class="k"><b>Nơi ồn xung quanh</b></div><div class="v">&gt; 95 dBA</div></div>
+      <div class="row"><div class="k"><b>Chiều cao lắp tường</b></div><div class="v">≥ 2 m</div></div>
+      <div class="row"><div class="k"><b>Khoảng cách thiết bị</b><small>Chớp đồng bộ</small></div><div class="v">≤ 45 m</div></div>
+      <div class="row"><div class="k"><b>Chỉ thị ngoài phòng</b><small>Chữ “FIRE” cao ≥ 25 mm</small></div><div class="v">≤ 2,4 m</div></div>
+    </div>
+  </div>
+  <div class="group">
+    <h2>Trung tâm báo cháy · 5.12</h2>
+<figure class="fig"><svg viewBox="0 0 340 214" role="img" aria-label="Khoảng cách lắp tủ trung tâm báo cháy">
+<rect class="paper" width="340" height="214"/>
+<rect class="hatch" x="30" y="12" width="10" height="174"/><rect class="hatch" x="30" y="186" width="150" height="8"/>
+<rect x="40" y="14" width="140" height="8" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.2"/>
+<text x="186" y="22" class="nb">trần vật liệu cháy</text>
+<rect class="cz" x="66" y="82" width="75" height="104"/>
+<rect class="dev" x="40" y="82" width="26" height="70" rx="3"/><rect x="45" y="90" width="16" height="12" rx="1.5" style="fill:var(--chip);stroke:var(--fg);stroke-width:.8"/>
+<circle class="okf" cx="48" cy="110" r="2"/><circle class="acf" cx="54" cy="110" r="2"/><circle class="amf" cx="60" cy="110" r="2"/>
+<path d="M69 94V148" style="stroke:var(--accent);stroke-width:3;stroke-linecap:round"/>
+<path class="ext" d="M66 82H158"/><path class="dim" d="M152 23V81"/><text x="158" y="56" class="n lb">≥ 1,0 m</text>
+<path class="dim" d="M67 176H140"/><text x="104" y="169" text-anchor="middle" class="n">≥ 1,5 m</text>
+<text x="104" y="111" text-anchor="middle" class="na">điều khiển</text><text x="104" y="128" text-anchor="middle" class="na">0,75–1,85 m</text>
+<text x="30" y="208" class="cap">MẶT ĐỨNG</text>
+<rect class="dev" x="212" y="120" width="50" height="34" rx="3"/><rect class="dev" x="268" y="120" width="50" height="34" rx="3"/>
+<path class="ext" d="M262 116V100M268 116V100"/><text x="265" y="94" text-anchor="middle" class="na">≥ 0,05 m</text>
+<text x="212" y="208" class="cap">2 TỦ CẠNH NHAU</text>
+</svg><figcaption>Trước tủ trống <b>≥ 1,5 m</b>; bộ điều khiển cao <b>0,75–1,85 m</b>; cách trần vật liệu cháy <b>≥ 1,0 m</b>; hai tủ cạnh nhau cách <b>≥ 0,05 m</b>. Lắp trên cấu kiện cháy được: lót kim loại ≥ 1 mm hoặc vật liệu không cháy ≥ 10 mm, chờm ≥ 0,1 m.</figcaption></figure>
+    <div class="list">
+      <div class="row"><div class="k"><b>Không gian trống phía trước</b><small>Hình 10</small></div><div class="v">≥ 1,5 m</div></div>
+      <div class="row"><div class="k"><b>Bộ phận điều khiển → sàn</b><small><span class="ref">5.12.7</span></small></div><div class="v">0,75–1,85 m</div></div>
+      <div class="row"><div class="k"><b>Đến trần vật liệu cháy</b></div><div class="v">≥ 1,0 m</div></div>
+      <div class="row"><div class="k"><b>Giữa 2 tủ cạnh nhau</b></div><div class="v">≥ 0,05 m</div></div>
+      <div class="row"><div class="k"><b>Lắp trên vật liệu cháy</b><small>Kim loại ≥ 1 mm / không cháy ≥ 10 mm, chờm ≥ 0,1 m</small></div><div class="v">Lót bảo vệ</div></div>
+      <div class="row"><div class="k"><b>Vị trí</b><small>Người trực 24/24; điện thoại trực tiếp; tự động truyền tin về Cảnh sát PCCC&amp;CNCH</small></div></div>
+      <div class="row"><div class="k"><b>Kích hoạt chữa cháy tự động</b><small>Mỗi điểm: 2 đầu báo thuộc 2 kênh/2 địa chỉ <span class="ref">5.13.2</span></small></div><div class="v">2 đầu</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- POWER & CABLE -->
+<section data-view="power" hidden>
+  <div class="group">
+    <h2>Tính nguồn cấp &amp; ắc quy · Phụ lục C</h2>
+    <form class="calc" id="psu" novalidate>
+      <div class="devs" id="devs"></div>
+      <div class="addrow"><select id="addSel" aria-label="Chọn thiết bị để thêm"></select><button type="button" class="btn" id="addBtn">+ Thêm</button></div>
+      <div class="fields">
+        <label for="p-tq"><span>T<sub>Q</sub> thường trực (h)</span><input id="p-tq" type="text" inputmode="decimal" step="1" min="0" value="24"></label>
+        <label for="p-ta"><span>T<sub>A</sub> báo cháy (h)</span><input id="p-ta" type="text" inputmode="decimal" step="0.1" min="0" value="0.5"></label>
+        <label for="p-fc"><span>F<sub>c</sub> hệ số giảm dung lượng</span><input id="p-fc" type="text" inputmode="decimal" step="0.1" min="1" value="2"></label>
+        <label for="p-u"><span>Điện áp hệ thống</span><select id="p-u"><option value="24">24 V</option><option value="12">12 V</option></select></label>
+      </div>
+      <div class="out">
+        <div class="cell"><span>I<sub>Q</sub> dòng tĩnh</span><b id="o-iq">—</b></div>
+        <div class="cell"><span>I<sub>A</sub> dòng báo cháy</span><b id="o-ia">—</b></div>
+        <div class="cell hi"><span>C<sub>20</sub> dung lượng cần</span><b id="o-c">—</b></div>
+        <div class="cell"><span>I<sub>C</sub> dòng nạp tối thiểu</span><b id="o-ic">—</b></div>
+        <div class="cell"><span>I<sub>PSE</sub> = I<sub>Q</sub> + I<sub>C</sub></span><b id="o-pse">—</b></div>
+        <div class="cell"><span>Ắc quy đề xuất</span><b id="o-bat" style="font-size:15px">—</b></div>
+        <div class="cell wide"><span>Bộ nguồn phải cấp được</span><b id="o-psu" style="font-size:15px">—</b></div>
+      </div>
+      <div class="formula">C20 = 1,25 × [(IQ×TQ) + Fc×(IA×TA)]<br>IC = 1,25 × [(IQ×5) + (IA×0,5)] / 24 · IPSE = IQ + IC</div>
+      <button type="button" class="btn ghost" id="resetBtn">Khôi phục danh sách mẫu</button>
+      <small style="color:var(--muted)">Dòng điện điền sẵn chỉ là giá trị mẫu: nhập lại theo catalogue thiết bị của dự án (tên thiết bị cũng sửa được). <b>SL khi cháy</b>: số thiết bị chuyển sang dòng báo cháy (còi, đèn, module điều khiển thường là toàn bộ; đầu báo, nút ấn là số dự kiến cùng tác động). Các thiết bị còn lại tính theo dòng tĩnh. Ngoài 15–30 °C dùng thêm hệ số giảm của nhà sản xuất.</small>
+    </form>
+  </div>
+  <div class="group">
+    <h2>Cấp nguồn · 5.13</h2>
+    <div class="list">
+      <div class="row"><div class="k"><b>Nguồn độc lập</b><small>220 V AC + ắc quy tự nạp</small></div><div class="v">2 nguồn</div></div>
+      <div class="row"><div class="k"><b>Ắc quy dự phòng</b><small>Thường trực + báo cháy</small></div><div class="v">24 h + 30′</div></div>
+      <div class="row"><div class="k"><b>Tiếp đất bảo vệ TTBC</b><small><span class="ref">5.13.1</span></small></div><div class="v">Bắt buộc</div></div>
+    </div>
+  </div>
+  <div class="group">
+    <h2>Cáp &amp; đường truyền · 5.14</h2>
+    <div class="list">
+      <div class="row"><div class="k"><b>Tiết diện lõi đồng trục chính</b><small>≈ Ø 1 mm; tết nhiều dây tổng ≥ 0,75 <span class="ref">5.14.5</span></small></div><div class="v">≥ 0,75 mm²</div></div>
+      <div class="row"><div class="k"><b>Tiết diện từng lõi</b></div><div class="v">≥ 0,5 mm²</div></div>
+      <div class="row"><div class="k"><b>Điện trở mỗi kênh</b><small>Và ≤ giá trị TTBC yêu cầu</small></div><div class="v">≤ 100 Ω</div></div>
+      <div class="row"><div class="k"><b>Cáp kích hoạt chữa cháy</b><small>Chống cháy <span class="ref">5.14.6</span></small></div><div class="v">30 min</div></div>
+      <div class="row"><div class="k"><b>Song song cáp chiếu sáng/động lực</b><small>Nhỏ hơn phải chống nhiễu <span class="ref">5.14.8</span></small></div><div class="v">≥ 0,5 m</div></div>
+      <div class="row"><div class="k"><b>Chung ống với mạch &gt; 110 V</b><small>Trừ vách ngăn không cháy ≥ 15 min <span class="ref">5.14.7</span></small></div><div class="v">Cấm</div></div>
+      <div class="row"><div class="k"><b>HTBC địa chỉ / có nguồn nhiễu</b><small>Hoặc luồn ống/hộp kim loại tiếp đất <span class="ref">5.14.9</span></small></div><div class="v">Chống nhiễu</div></div>
+      <div class="row"><div class="k"><b>Dây tín hiệu thiết bị địa chỉ</b><small>Mạch vòng: được chỉ chống nhiễu <span class="ref">5.14.10.2</span></small></div><div class="v">Chống nhiễu + cháy</div></div>
+      <div class="row"><div class="k"><b>Đi chung cáp nguồn hệ khác</b><small><span class="ref">5.14.1</span></small></div><div class="v">Không</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section data-view="tools" hidden>
+  <div class="seg" id="tseg" role="group" aria-label="Công cụ">
+    <button type="button" data-t="lay" aria-pressed="true">Bố trí đầu báo</button>
+    <button type="button" data-t="cab" aria-pressed="false">Cáp · sụt áp</button>
+    <button type="button" data-t="snd" aria-pressed="false">Còi báo cháy</button>
+    <button type="button" data-t="zon" aria-pressed="false">Vùng · Loop</button>
+    <button type="button" data-t="ref" aria-pressed="false">Phụ lục A · Checklist</button>
+  </div>
+
+  <!-- 1. LAYOUT -->
+  <div data-tpanel="lay" class="group">
+    <h2>Bố trí đầu báo kiểu điểm · 5.9.1, 5.9.2</h2>
+    <form class="calc" id="lay" novalidate>
+      <div class="fields">
+        <label for="l-type"><span>Loại đầu báo</span><select id="l-type" data-keep><option value="smoke">Khói / CO</option><option value="heat">Nhiệt</option></select></label>
+        <label for="l-shape"><span>Hình dạng phòng</span><select id="l-shape" data-keep><option value="rect">Chữ nhật</option><option value="L">Chữ L</option></select></label>
+        <label for="l-A"><span>Dài A (m)</span><input id="l-A" data-keep type="text" inputmode="decimal" value="30"></label>
+        <label for="l-B"><span>Rộng B (m)</span><input id="l-B" data-keep type="text" inputmode="decimal" value="18"></label>
+        <label for="l-a" class="lonly"><span>Góc khuyết dài a (m)</span><input id="l-a" data-keep type="text" inputmode="decimal" value="12"></label>
+        <label for="l-b" class="lonly"><span>Góc khuyết rộng b (m)</span><input id="l-b" data-keep type="text" inputmode="decimal" value="8"></label>
+        <label for="l-h"><span>Chiều cao trần (m)</span><input id="l-h" data-keep type="text" inputmode="decimal" value="4,5"></label>
+        <label for="l-ach" class="sonly"><span>Thông gió (Bảng 1)</span><select id="l-ach" data-keep><option value="0">Thường</option><option value="1">15 – &lt;20 lần/h</option><option value="2">20 – &lt;30 lần/h</option><option value="3">30 – &lt;60 lần/h</option><option value="4">≥ 60 lần/h</option></select></label>
+        <label for="l-beam" class="chk wide"><input id="l-beam" data-keep type="checkbox"><span>Trần có dầm (5.9.1.1.6 · 5.9.2.1.5)</span></label>
+        <label for="l-d" class="bonly"><span>Độ sâu dầm d (m)</span><input id="l-d" data-keep type="text" inputmode="decimal" value="0,5"></label>
+        <label for="l-cell" class="bonly"><span>Diện tích 1 ô dầm (m²)</span><input id="l-cell" data-keep type="text" inputmode="decimal" value="24"></label>
+        <label for="l-nc" class="bonly wide"><span>Số ô dầm trong phòng (để kiểm tra mỗi ô có đầu báo)</span><input id="l-nc" data-keep type="text" inputmode="decimal" value="20"></label>
+      </div>
+      <div class="result"><div><div class="big" id="l-N">—</div><div class="desc" style="text-align:left" id="l-Nd">—</div></div><span class="verdict na" id="l-V">—</span></div>
+      <div class="fig planbox" id="l-plan"></div>
+      <div class="checks" id="l-checks"></div>
+      <ol class="steps" id="l-steps"></ol>
+      <small style="color:var(--muted)">Bố trí lưới đều theo từng khối chữ nhật (phòng chữ L chia làm 2 khối). Chưa xét vật cản, cửa cấp gió, đèn chiếu sáng; kiểm tra lại trên mặt bằng thực tế.</small>
+    </form>
+    <div class="list">
+      <div class="row"><div class="k"><b>Đầu báo khói trần phẳng</b><small>Giữa đầu ≤ 10,2 m; tường 0,5–5,1 m; mọi điểm ≤ 7,2 m <span class="ref">5.9.1.1.2</span></small></div><div class="v">10,2 / 7,2</div></div>
+      <div class="row"><div class="k"><b>Đầu báo nhiệt trần phẳng</b><small>Giữa đầu ≤ 7,2 m; tường 0,3–3,6 m; mọi điểm ≤ 5,1 m <span class="ref">5.9.2.1.2</span></small></div><div class="v">7,2 / 5,1</div></div>
+    </div>
+  </div>
+
+  <!-- 2. CABLE -->
+  <div data-tpanel="cab" class="group" hidden>
+    <h2>Chiều dài loop tín hiệu · 5.14.5</h2>
+    <form class="calc" id="cab1" novalidate>
+      <div class="fields">
+        <label for="c-S"><span>Tiết diện lõi (mm²)</span><select id="c-S" data-keep><option>0,5</option><option>0,75</option><option>1</option><option selected>1,5</option><option>2,5</option></select></label>
+        <label for="c-R"><span>Điện trở cho phép (Ω)</span><input id="c-R" data-keep type="text" inputmode="decimal" value="100"></label>
+        <label for="c-L" class="wide"><span>Chiều dài tuyến cáp loop thực tế (m)</span><input id="c-L" data-keep type="text" inputmode="decimal" value="1200"></label>
+      </div>
+      <div class="result"><div><div class="big" id="c-Lmax">—</div><div class="desc" style="text-align:left">Chiều dài loop tối đa</div></div><span class="verdict na" id="c-V">—</span></div>
+      <div class="checks" id="c-checks"></div>
+      <div class="formula">R = 2 × ρ × L ÷ S · L max = R cho phép × S ÷ (2 × ρ) · ρ đồng = 0,0175 Ω·mm²/m</div>
+      <div class="assume"><b>Giả định:</b> điện trở tính cho cả 2 dây của loop (đi và về), đồng ở 20 °C. TCVN quy định ≤ 100 Ω mỗi kênh <b>và</b> không lớn hơn giá trị của từng loại tủ: nhập giới hạn nhỏ hơn nếu catalogue tủ quy định.</div>
+    </form>
+    <h2>Sụt áp mạch nguồn chuông, đèn, module</h2>
+    <form class="calc" id="cab2" novalidate>
+      <div class="fields">
+        <label for="v-U"><span>Điện áp nguồn (V)</span><input id="v-U" data-keep type="text" inputmode="decimal" value="24"></label>
+        <label for="v-Um"><span>U tối thiểu của thiết bị (V)</span><input id="v-Um" data-keep type="text" inputmode="decimal" value="20"></label>
+        <label for="v-n"><span>Số thiết bị trên tuyến</span><input id="v-n" data-keep type="text" inputmode="decimal" value="10"></label>
+        <label for="v-i"><span>Dòng mỗi thiết bị khi báo (mA)</span><input id="v-i" data-keep type="text" inputmode="decimal" value="60"></label>
+        <label for="v-L"><span>Chiều dài tuyến (m)</span><input id="v-L" data-keep type="text" inputmode="decimal" value="150"></label>
+        <label for="v-S"><span>Tiết diện (mm²)</span><select id="v-S" data-keep><option>0,75</option><option>1</option><option selected>1,5</option><option>2,5</option><option>4</option></select></label>
+        <label for="v-k" class="wide"><span>Phân bố tải</span><select id="v-k" data-keep><option value="2">Tập trung cuối tuyến</option><option value="1">Phân bố đều</option></select></label>
+      </div>
+      <div class="result"><div><div class="big" id="v-dU">—</div><div class="desc" style="text-align:left" id="v-dUd">Sụt áp</div></div><span class="verdict na" id="v-V">—</span></div>
+      <ol class="steps" id="v-steps"></ol>
+      <div class="assume"><b>Lưu ý:</b> khi mất điện lưới, ắc quy 24 V xả về khoảng 21–22 V; nhập điện áp này cho trường hợp bất lợi. U tối thiểu lấy theo catalogue thiết bị.</div>
+    </form>
+    <div class="list">
+      <div class="row"><div class="k"><b>Tiết diện lõi đồng trục chính</b><small>Xác định theo độ sụt áp cho phép <span class="ref">5.14.5</span></small></div><div class="v">≥ 0,75 mm²</div></div>
+      <div class="row"><div class="k"><b>Điện trở đường dây mỗi kênh</b><small>Và không lớn hơn yêu cầu của tủ</small></div><div class="v">≤ 100 Ω</div></div>
+    </div>
+  </div>
+
+  <!-- 3. SOUNDER -->
+  <div data-tpanel="snd" class="group" hidden>
+    <h2>Số lượng còi báo cháy · 5.11.2</h2>
+    <form class="calc" id="snd" novalidate>
+      <div class="fields">
+        <label for="s-n"><span>Độ ồn nền (dBA)</span><input id="s-n" data-keep type="text" inputmode="decimal" value="60"></label>
+        <label for="s-L1"><span>Mức âm còi tại 1 m (dBA)</span><input id="s-L1" data-keep type="text" inputmode="decimal" value="95"></label>
+        <label for="s-A"><span>Dài khu vực (m)</span><input id="s-A" data-keep type="text" inputmode="decimal" value="40"></label>
+        <label for="s-B"><span>Rộng khu vực (m)</span><input id="s-B" data-keep type="text" inputmode="decimal" value="24"></label>
+        <label for="s-door"><span>Suy hao qua cửa/vách (dB)</span><input id="s-door" data-keep type="text" inputmode="decimal" value="0"></label>
+        <label for="s-sleep" class="chk"><input id="s-sleep" data-keep type="checkbox"><span>Khu vực ngủ</span></label>
+      </div>
+      <div class="result"><div><div class="big" id="s-N">—</div><div class="desc" style="text-align:left" id="s-Nd">—</div></div><span class="verdict na" id="s-V">—</span></div>
+      <div class="checks" id="s-checks"></div>
+      <ol class="steps" id="s-steps"></ol>
+      <div class="assume"><b>Giả định (không có trong TCVN):</b> âm giảm 6 dB mỗi lần khoảng cách tăng gấp đôi (trường tự do, L = L1 − 20·log r), chưa kể vật cản, hấp thụ. Còi bố trí theo lưới vuông cạnh r·√2. Mức âm còi tại 1 m lấy theo catalogue. Kết quả để khái toán; nên đo kiểm khi nghiệm thu.</div>
+    </form>
+    <div class="list">
+      <div class="row"><div class="k"><b>Mức âm tối thiểu</b><small>Và vượt độ ồn nền ≥ 10 dBA <span class="ref">5.11.2.1</span></small></div><div class="v">≥ 65 dBA</div></div>
+      <div class="row"><div class="k"><b>Khu vực ngủ</b><small>Vượt ồn nền ≥ 15 dBA, cửa đóng</small></div><div class="v">≥ 75 dBA</div></div>
+      <div class="row"><div class="k"><b>Mức âm tối đa</b></div><div class="v">≤ 105 dBA</div></div>
+      <div class="row"><div class="k"><b>Ồn nền &gt; 95 dBA</b><small>Bắt buộc thiết bị báo cháy bằng ánh sáng <span class="ref">5.11.3.1.1</span></small></div><div class="v">Đèn chớp</div></div>
+    </div>
+  </div>
+
+  <!-- 4. ZONES & LOOPS -->
+  <div data-tpanel="zon" class="group" hidden>
+    <h2>Kiểm tra vùng phát hiện cháy · 5.7.2</h2>
+    <div class="calc">
+      <div class="devs" id="zones"></div>
+      <div class="addrow"><button type="button" class="btn" id="z-add">+ Thêm vùng</button><button type="button" class="btn ghost" id="z-reset">Khôi phục mẫu</button></div>
+      <div class="result"><div><div class="big" id="z-sum">—</div><div class="desc" style="text-align:left">vùng đạt yêu cầu</div></div><span class="verdict na" id="z-V">—</span></div>
+      <small style="color:var(--muted)">Vùng thường: ≤ 2 000 m², kích thước lớn nhất ≤ 100 m, trong 1 tầng. Không gian che kín gộp vào vùng trên cùng sàn: tổng ≤ 500 m² và ≤ 40 đầu báo (5.7.2.3).</small>
+    </div>
+    <h2>Số thiết bị trên loop địa chỉ</h2>
+    <div class="calc">
+      <div class="fields">
+        <label for="p-cap"><span>Thiết bị tối đa / loop (theo tủ)</span><input id="p-cap" data-keep type="text" inputmode="decimal" value="125"></label>
+        <label for="p-res"><span>Dự phòng mong muốn (%)</span><input id="p-res" data-keep type="text" inputmode="decimal" value="20"></label>
+      </div>
+      <div class="devs" id="loops"></div>
+      <div class="addrow"><button type="button" class="btn" id="p-add">+ Thêm loop</button><button type="button" class="btn ghost" id="p-reset">Khôi phục mẫu</button></div>
+      <div class="result"><div><div class="big" id="p-need">—</div><div class="desc" style="text-align:left" id="p-needd">—</div></div><span class="verdict na" id="p-V">—</span></div>
+      <div class="assume"><b>Lưu ý:</b> sức chứa loop lấy theo catalogue tủ trung tâm; mức dự phòng là thông lệ thiết kế, TCVN 7568-14 không quy định.</div>
+    </div>
+  </div>
+
+  <!-- 5. REFERENCE -->
+  <div data-tpanel="ref" class="group" hidden>
+  <div class="group">
+    <h2>Chọn đầu báo theo công năng · Phụ lục A</h2>
+    <div class="list" id="annexA"></div>
+  </div>
+  <div class="group">
+    <h2>Checklist hồ sơ thiết kế</h2>
+    <div class="chkgrp" id="checklist"></div>
+    <div class="addrow"><button type="button" class="btn ghost" id="ck-clear">Bỏ tất cả dấu tích</button></div>
+    <small style="color:var(--muted)" id="ck-sum">Dấu tích chỉ lưu trên thiết bị này.</small>
+  </div>
+  </div>
+</section>
+
+<p class="foot">Tóm tắt TCVN 7568-14:2025 để tra nhanh · luôn đối chiếu bản gốc</p>
+</div></main>
+
+<nav class="tabs" aria-label="Mục">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" data-tab="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/></svg>Chính</button>
+    <button class="tab" role="tab" data-tab="zone" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M3 12h9"/></svg>Vùng</button>
+    <button class="tab" role="tab" data-tab="detect" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="1.6"/><path d="M8 19h8"/></svg>Đầu báo</button>
+    <button class="tab" role="tab" data-tab="device" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>Thiết bị</button>
+    <button class="tab" role="tab" data-tab="power" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M10 9l-2 3h4l-2 3"/></svg>Nguồn</button>
+    <button class="tab" role="tab" data-tab="tools" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 19h0"/></svg>Công cụ</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  const views=[...document.querySelectorAll('section[data-view]')];
+  const tabs=[...document.querySelectorAll('.tab')];
+  // "tools" is reachable from home; add a 6th entry via the home link below
+  function show(v){
+    if(!views.some(s=>s.dataset.view===v)) v='home';
+    views.forEach(s=>s.hidden=s.dataset.view!==v);
+    tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.tab===v)));
+    if(location.hash.slice(1)!==v){try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}}
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>{q.value='';runSearch();show(t.dataset.tab)}));
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+  window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+  // Tools entry card on home
+  const homeGroup=document.querySelector('section[data-view="home"] .group');
+  const toolsBtn=document.createElement('button');
+  toolsBtn.className='kpi tools';toolsBtn.style.gridColumn='1/-1';
+  toolsBtn.innerHTML='<span class="n" style="font-size:17px;font-family:var(--f-ui)">Công cụ →</span><span class="l">Bố trí đầu báo · cáp & sụt áp · còi · vùng & loop · Phụ lục A · checklist</span>';
+  toolsBtn.addEventListener('click',()=>show('tools'));
+  homeGroup.querySelector('.kpis').appendChild(toolsBtn);
+
+  // detector segmented control
+  const segs=[...document.querySelectorAll('#dseg button')];
+  function seg(d){segs.forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.d===d));if(b.dataset.d===d){const c=b.parentElement;c.scrollLeft=Math.max(0,b.offsetLeft-(c.clientWidth-b.offsetWidth)/2)}});document.querySelectorAll('[data-dpanel]').forEach(p=>p.hidden=p.dataset.dpanel!==d);store.set('tc-d',d)}
+  segs.forEach(b=>b.addEventListener('click',()=>seg(b.dataset.d)));
+  {const d0=store.get('tc-d');seg(segs.some(b=>b.dataset.d===d0)?d0:'smoke')}
+
+  // Annex A
+  const A=[
+    ['Văn phòng, hành chính, phòng ở, nhà ăn, bếp, kho hàng, phòng máy','Nhiệt, khói','C.3'],
+    ['Khách sạn, ký túc xá, thương mại, ăn uống, dịch vụ, phòng bệnh','Nhiệt, khói','C.4'],
+    ['Hội trường, giảng đường, hành lang, lưu trữ, sách, trên trần treo','Khói','C.1'],
+    ['Sân khấu, phòng chiếu phim, tủ quần áo, phòng tối, xưởng phục chế','Nhiệt, khói hoặc lửa','C.2'],
+    ['Bảo tàng, triển lãm, lưu trữ hiện vật','Nhiệt, khói hoặc lửa','C.5'],
+    ['Thông tầng, kho, logistic, TTTM, nhà ga, sân vận động','Khói','D.1'],
+    ['Phòng máy chủ, trung tâm dữ liệu, tổng đài, CSKH','Khói','D.2'],
+    ['Phòng cáp, máy biến thế, tủ phân phối, bảng điện','Nhiệt hoặc khói','B.1'],
+    ['Chất lỏng dễ cháy, thử động cơ, nạp khí cháy','Nhiệt hoặc lửa','B.2'],
+    ['Gara, xưởng sửa chữa ô tô','Nhiệt, khói hoặc lửa','B.3'],
+    ['SX/kho gỗ, dệt, may, da, giấy, bông, nhựa, cao su, phim','Nhiệt, khói, lửa','A.I.1'],
+    ['Sơn, vecni, dung môi, hoá chất, dầu bôi trơn, sản phẩm có cồn','Khói, lửa','A.I.2'],
+    ['Kim loại kiềm, bột kim loại','Lửa','A.I.3'],
+    ['Bột ngũ cốc, thức ăn tổng hợp, vật liệu toả bụi','Nhiệt, lửa','A.I.4'],
+    ['SX giấy, các tông, thức ăn gia súc','Nhiệt, khói hoặc lửa','A.II'],
+    ['Kho vật liệu không cháy trong bao bì cháy, chất rắn cháy','Nhiệt hoặc khói','A.III.1'],
+    ['Khu máy tính, radio, tổng đài (cơ sở SX)','Khói','A.III.2']
+  ];
+  const pillCls=w=>w.startsWith('Nhiệt')?'h':w.startsWith('Lửa')?'f':'';
+  function pills(s){return s.split(/(,\s*| hoặc )/).map(w=>{if(/^(,\s*| hoặc )$/.test(w))return '<span class="sep">'+(w.trim()===','?',':'hoặc')+'</span>';w=w.trim();w=w[0].toUpperCase()+w.slice(1);return '<span class="pill '+pillCls(w)+'">'+w+'</span>'}).join('')}
+  document.getElementById('annexA').innerHTML=A.map(r=>'<div class="row"><div class="k"><b>'+r[0]+'</b><div class="pills" style="margin-top:5px">'+pills(r[1])+'<span class="ref">'+r[2]+'</span></div></div></div>').join('');
+
+  // Checklist
+  const CK=[["Vùng và hệ thống", [["Vùng phát hiện ≤ 2000 m², ≤ 100 m, trong 1 tầng; 1 vùng phát hiện thuộc 1 vùng báo động", "5.7.2"], ["Không gian kín gộp vùng: tổng ≤ 500 m² và ≤ 40 đầu báo", "5.7.2.3"], ["Khu khó tiếp cận khi cháy: vùng riêng, đèn chỉ thị bên ngoài", "5.8.2.8"], ["Đã xét đủ các giới hạn thiết kế (vùng, số đầu báo, cáp, môi trường nổ…)", "5.6"], ["Thiết bị bổ sung hư hỏng không ảnh hưởng hệ thống báo cháy", "4.2"]]], ["Đầu báo", [["Loại đầu báo theo công năng (Phụ lục A); phòng ngủ khói quang/CO; hành lang khói quang/tia chiếu", "5.8.2.1.1"], ["Ngưỡng nhiệt ≥ T môi trường max + 20 °C; không dùng nhiệt gia tăng nơi dao động > 5 °C/min", "4.1.5.5–6"], ["Khói ≤ 10,2 m, tường 0,5–5,1 m; nhiệt ≤ 7,2 m, tường 0,3–3,6 m", "5.9.1.1.2"], ["Giảm khoảng cách theo Bảng 1 khi thông gió ≥ 15 lần/h", "5.9.1.1.5"], ["Trần có dầm theo 5.9.1.1.6; đầu nhiệt dầm > 0,3 m giảm 30 %", "5.9.1.1.6"], ["Mái dốc: hàng đầu báo cách đỉnh 0,5–1,5 m", "5.9.1.1.3"], ["Trần > 15 m: tia chiếu (≤ 40 m) hoặc kiểu hút đúng loại", "5.9.1.3"], ["Không gian kín có thiết bị điện > ELV; tủ > 3 m³", "5.8.2.4.2"], ["Hệ thống xử lý không khí: ống gió, quạt cấp nhiều tầng, ống hút bếp", "5.8.2.3"], ["Đường dẫn kín giữa các nhà không ngăn cháy có đầu báo", "5.8.2.2"], ["Đèn chỉ thị nhìn thấy từ lối đi; đèn chỉ thị từ xa cho đầu khuất, phòng khoá, không gian kín", "5.8.2.4.3"]]], ["Nút ấn và thiết bị báo động", [["Nút ấn ≤ 45 m, cao 1,4 ± 0,2 m, gần lối ra của tầng", "5.10"], ["Còi ≥ 65 dBA (ngủ ≥ 75), vượt ồn nền 10/15 dBA, ≤ 105 dBA", "5.11.2.1"], ["Đèn chớp: hành lang, lối thoát nạn, ồn > 95 dBA, người khiếm thính; cao ≥ 2 m, ≤ 45 m, đồng bộ", "5.11.3.1"], ["Chỉ thị ngoài phòng cao ≤ 2,4 m, chữ FIRE ≥ 25 mm", "5.11.3.2"]]], ["Tủ trung tâm và nguồn", [["Nơi trực 24/24; tự động truyền tin về Cảnh sát PCCC&CNCH; có điện thoại trực tiếp", "5.12.2"], ["Trống phía trước ≥ 1,5 m; điều khiển cao 0,75–1,85 m; cách trần vật liệu cháy ≥ 1 m", "5.12.3"], ["Tín hiệu báo cháy và báo sự cố khác nhau; thiết bị tương thích với tủ", "5.12.9"], ["Nối mạng: sự cố đường truyền 1 tủ không ảnh hưởng tủ khác", "5.12.12"], ["2 nguồn độc lập; ắc quy ≥ 24 h + 30 min, có bảng tính C20, IC (Phụ lục C)", "5.13"], ["Tủ trung tâm tiếp đất bảo vệ", "5.13.1"], ["Kích hoạt chữa cháy tự động: mỗi điểm 2 đầu báo thuộc 2 kênh/địa chỉ", "5.13.2"]]], ["Cáp và đường truyền", [["Cáp tín hiệu ≥ 0,75 mm² trục chính, ≤ 100 Ω mỗi kênh", "5.14.5"], ["Cáp kích hoạt chữa cháy chịu lửa 30 min", "5.14.6"], ["Không chung ống/hộp với mạch > 110 V; song song cách cáp điện ≥ 0,5 m", "5.14.7"], ["Hệ địa chỉ: cáp chống nhiễu hoặc luồn ống/hộp kim loại tiếp đất", "5.14.9"], ["Lỗ xuyên trần, tường được chèn bịt sau thi công", "5.14.2"]]]];
+  let done={};try{done=JSON.parse(store.get('tc-check2')||'{}')||{};if(typeof done!=='object')done={}}catch(e){done={}}
+  const cl=document.getElementById('checklist');let ci=0;
+  cl.innerHTML=CK.map((g,gi)=>'<h3>'+g[0]+'<span id="ckg'+gi+'"></span></h3><div class="list">'+g[1].map(it=>{const i=ci++;return '<label class="check" for="ck'+i+'"><input type="checkbox" id="ck'+i+'" data-g="'+gi+'" '+(done[i]?'checked':'')+'><span>'+it[0]+' <span class="ref">'+it[1]+'</span></span></label>'}).join('')+'</div>').join('');
+  function ckSum(){let all=0,tot=0;CK.forEach((g,gi)=>{const bx=[...cl.querySelectorAll('input[data-g="'+gi+'"]')],n=bx.filter(x=>x.checked).length;all+=n;tot+=bx.length;document.getElementById('ckg'+gi).textContent=n+' / '+bx.length});document.getElementById('ck-sum').textContent='Đã rà '+all+' / '+tot+' mục · dấu tích chỉ lưu trên thiết bị này.'}
+  cl.addEventListener('change',e=>{if(!e.target.id||e.target.id.slice(0,2)!=='ck')return;const i=e.target.id.slice(2);done[i]=e.target.checked;store.set('tc-check2',JSON.stringify(done));ckSum()});
+  document.getElementById('ck-clear').addEventListener('click',()=>{done={};store.set('tc-check2','{}');cl.querySelectorAll('input').forEach(x=>x.checked=false);ckSum()});
+  ckSum();
+
+  // calculators
+  const fmt=(n,d=1)=>n.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const num=id=>{const v=parseFloat(String(document.getElementById(id).value).replace(',','.'));return isFinite(v)&&v>=0?v:NaN};
+  // ---- PSU calculator ----
+  const PRE=[
+    ['Tủ trung tâm',1,1,120,250],
+    ['Đầu báo khói địa chỉ',40,2,0.3,5],
+    ['Đầu báo nhiệt địa chỉ',10,2,0.3,5],
+    ['Đầu báo khói thường',20,2,0.06,20],
+    ['Đầu báo nhiệt thường',10,2,0.05,20],
+    ['Nút ấn địa chỉ',6,1,0.3,5],
+    ['Nút ấn thường',6,1,0,20],
+    ['Chuông báo cháy 24 V',4,4,0,25],
+    ['Còi kèm đèn chớp',4,4,0,60],
+    ['Đèn chớp',4,4,0,40],
+    ['Module giám sát (input)',2,2,0.4,2],
+    ['Module điều khiển (relay)',3,3,0.4,8],
+    ['Module cách ly',2,0,0.1,0.1],
+    ['Đèn chỉ thị phòng',6,2,0,10],
+    ['Đầu báo khói tia chiếu',2,1,10,15],
+    ['Đầu báo khói kiểu hút (ASD)',1,1,300,350],
+    ['Tủ hiển thị phụ / bàn phím',1,1,40,60],
+    ['Phụ tải phụ trợ khác',1,1,0,0]
+  ];
+  const DEF=[0,1,2,5,7,8,10,11];
+  const mk=i=>({nm:PRE[i][0],n:PRE[i][1],na:PRE[i][2],iq:PRE[i][3],ia:PRE[i][4]});
+  let P;try{P=JSON.parse(store.get('tc-psu')||'null')}catch(e){P=null}
+  if(!P||!Array.isArray(P.rows)) P={rows:DEF.map(mk)};
+  {const D={tq:24,ta:0.5,fc:2,u:'24'};const okv=x=>(typeof x==='number'&&isFinite(x))||(typeof x==='string');
+   P.rows=P.rows.filter(r=>r&&typeof r==='object').map(r=>({nm:String(r.nm==null?'Thiết bị':r.nm),n:okv(r.n)?r.n:0,na:okv(r.na)?r.na:0,iq:okv(r.iq)?r.iq:0,ia:okv(r.ia)?r.ia:0}));
+   ['tq','ta','fc'].forEach(k=>{if(!okv(P[k]))P[k]=D[k]});if(P.u!=='12'&&P.u!=='24')P.u='24';}
+  const $=id=>document.getElementById(id);
+  const devs=$('devs');
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const val=x=>{const v=parseFloat(String(x).replace(',','.'));return isFinite(v)&&v>=0?v:0};
+  const rowCalc=r=>{const n=val(r.n),na=Math.min(val(r.na),n);return{q:n*val(r.iq),a:(n-na)*val(r.iq)+na*val(r.ia)}};
+  function renderDevs(){
+    devs.innerHTML=P.rows.map((r,i)=>{const c=rowCalc(r);return '<div class="dev" data-i="'+i+'"><div class="dev-h"><input id="dv'+i+'nm" data-k="nm" aria-label="Tên thiết bị" value="'+esc(r.nm)+'"><button type="button" class="rm" aria-label="Xoá '+esc(r.nm)+'">×</button></div><div class="dev-f">'+
+      [['n','SL','1'],['na','SL khi cháy','1'],['iq','I tĩnh mA','0.001'],['ia','I cháy mA','0.1']].map(f=>'<label for="dv'+i+f[0]+'">'+f[1]+'<input id="dv'+i+f[0]+'" data-k="'+f[0]+'" type="text" inputmode="decimal" min="0" step="'+f[2]+'" value="'+esc(r[f[0]])+'"></label>').join('')+
+      '</div><div class="dev-s" id="dv'+i+'s">Tĩnh <b>'+fmt(c.q,2)+'</b> mA · Cháy <b>'+fmt(c.a,1)+'</b> mA</div></div>'}).join('')||'<div class="empty">Chưa có thiết bị. Chọn bên dưới rồi bấm “+ Thêm”.</div>';
+  }
+  const bats=[7,12,17,18,24,26,33,38,40,55,65,75,100,120,150,200];
+  function psu(){
+    let q=0,a=0;P.rows.forEach(r=>{const c=rowCalc(r);q+=c.q;a+=c.a});
+    const IQ=q/1000,IA=a/1000,TQ=val(P.tq),TA=val(P.ta),FC=val(P.fc);
+    const blank=[P.tq,P.ta,P.fc].some(x=>String(x).trim()==='')||FC<1;
+    if(blank){['o-c','o-ic','o-pse','o-bat'].forEach(id=>$(id).textContent='—');$('o-iq').textContent=fmt(IQ,3)+' A';$('o-ia').textContent=fmt(IA,3)+' A';$('o-psu').textContent='Nhập đủ T_Q, T_A và F_c (≥ 1)';store.set('tc-psu',JSON.stringify(P));return}
+    const C=1.25*((IQ*TQ)+FC*(IA*TA)),IC=1.25*((IQ*5)+(IA*0.5))/24,PSE=IQ+IC;
+    $('o-iq').textContent=fmt(IQ,3)+' A';$('o-ia').textContent=fmt(IA,3)+' A';
+    $('o-c').textContent=fmt(C,1)+' Ah';$('o-ic').textContent=fmt(IC,3)+' A';$('o-pse').textContent=fmt(PSE,3)+' A';
+    const b=bats.find(x=>x>=C),k=P.u==='12'?1:2;
+    $('o-bat').textContent=C<=0?'—':b?k+' × 12 V – '+b+' Ah':'> 200 Ah: tách nguồn phụ';
+    $('o-psu').textContent='≥ '+fmt(Math.max(PSE,IA),2)+' A ở '+P.u+' V DC (lớn hơn của I_PSE và I_A)';
+    store.set('tc-psu',JSON.stringify(P));
+  }
+  devs.addEventListener('input',e=>{const d=e.target.closest('.dev');if(!d)return;const i=+d.dataset.i,k=e.target.dataset.k;P.rows[i][k]=e.target.value;const c=rowCalc(P.rows[i]);$('dv'+i+'s').innerHTML='Tĩnh <b>'+fmt(c.q,2)+'</b> mA · Cháy <b>'+fmt(c.a,1)+'</b> mA';psu()});
+  devs.addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;P.rows.splice(+b.closest('.dev').dataset.i,1);renderDevs();psu()});
+  $('addSel').innerHTML=PRE.map((p,i)=>'<option value="'+i+'">'+p[0]+'</option>').join('');
+  $('addBtn').addEventListener('click',()=>{P.rows.push(mk(+$('addSel').value));renderDevs();psu();const l=devs.lastElementChild;l&&l.scrollIntoView({block:'center',behavior:'smooth'})});
+  $('resetBtn').addEventListener('click',()=>{P={rows:DEF.map(mk),tq:24,ta:0.5,fc:2,u:'24'};syncP();renderDevs();psu()});
+  function syncP(){$('p-tq').value=P.tq;$('p-ta').value=P.ta;$('p-fc').value=P.fc;$('p-u').value=P.u}
+  [['p-tq','tq'],['p-ta','ta'],['p-fc','fc'],['p-u','u']].forEach(([id,k])=>$(id).addEventListener('input',e=>{P[k]=e.target.value;psu()}));
+  $('p-u').addEventListener('change',e=>{P.u=e.target.value;psu()});
+  $('psu').addEventListener('submit',e=>e.preventDefault());
+  syncP();renderDevs();psu();
+
+  // ---- generated plan figures ----
+  function plan(el,o){
+    const Wm=2*o.w+(o.c-1)*o.s,Hm=2*o.w+(o.r-1)*o.s,sc=246/Wm,ox=60,oy=44,W=Wm*sc,H=Hm*sc,id='cp'+o.key,VH=oy+H+54;
+    const f=v=>String(v).replace('.',',');
+    const xs=[...Array(o.c)].map((_,i)=>ox+(o.w+i*o.s)*sc),ys=[...Array(o.r)].map((_,i)=>oy+(o.w+i*o.s)*sc);
+    let g='<rect class="paper" width="340" height="'+VH+'"/><defs><clipPath id="'+id+'"><rect x="'+ox+'" y="'+oy+'" width="'+W+'" height="'+H+'"/></clipPath></defs>';
+    g+='<rect class="room" x="'+ox+'" y="'+oy+'" width="'+W+'" height="'+H+'"/><g clip-path="url(#'+id+')">';
+    xs.forEach(x=>ys.forEach(y=>{g+='<circle class="cov" cx="'+x+'" cy="'+y+'" r="'+(o.R*sc)+'"/>'}));
+    g+='</g><rect class="wl3" x="'+ox+'" y="'+oy+'" width="'+W+'" height="'+H+'"/>';
+    g+='<path d="M'+(ox+W)+' '+(oy+H*0.62)+'v'+(H*0.2)+'" style="stroke:var(--paper);stroke-width:6"/>';
+    const bx=[ox,...xs,ox+W],by=[oy,...ys,oy+H],dy=oy-16,dx=ox-18;
+    g+='<path class="ext" d="'+xs.map(x=>'M'+x+' '+(ys[0]-9)+'V'+(dy-5)).join('')+ys.map(y=>'M'+(xs[0]-9)+' '+y+'H'+(dx-5)).join('')+'M'+ox+' '+(oy-2)+'V'+(dy-5)+'M'+(ox+W)+' '+(oy-2)+'V'+(dy-5)+'M'+(ox-2)+' '+oy+'H'+(dx-5)+'M'+(ox-2)+' '+(oy+H)+'H'+(dx-5)+'"/>';
+    for(let i=0;i<bx.length-1;i++){const v=(i===0||i===bx.length-2)?o.w:o.s,cx=(bx[i]+bx[i+1])/2;g+='<path class="dim" d="M'+(bx[i]+1)+' '+dy+'H'+(bx[i+1]-1)+'"/><text x="'+cx+'" y="'+(dy+3.5)+'" text-anchor="middle" class="'+(v===o.s?'na':'n')+' lb">'+f(v)+'</text>'}
+    for(let i=0;i<by.length-1;i++){const v=(i===0||i===by.length-2)?o.w:o.s,cy=(by[i]+by[i+1])/2;g+='<path class="dim" d="M'+dx+' '+(by[i]+1)+'V'+(by[i+1]-1)+'"/><text x="'+dx+'" y="'+(cy+3.5)+'" text-anchor="middle" class="'+(v===o.s?'na':'n')+' lb" transform="rotate(-90 '+dx+' '+cy+')">'+f(v)+'</text>'}
+    g+='<path class="acl" d="M'+(xs[0]-5)+' '+(ys[0]-5)+'L'+(ox+2)+' '+(oy+2)+'"/><text x="'+(ox+(xs[0]-ox)/2+8)+'" y="'+(oy+(ys[0]-oy)/2-1)+'" class="na lb">R '+f(o.R)+'</text>';
+    xs.forEach(x=>ys.forEach(y=>{g+='<use href="#'+o.sym+'" x="'+(x-8)+'" y="'+(y-8)+'" width="16" height="16"/>'}));
+    const ly=oy+H+22;
+    g+='<use href="#'+o.sym+'" x="'+ox+'" y="'+(ly-8)+'" width="14" height="14"/><text x="'+(ox+20)+'" y="'+(ly+3)+'" class="m">'+o.name+'</text>';
+    g+='<circle class="cov" cx="'+(ox+130)+'" cy="'+(ly-1)+'" r="7"/><text x="'+(ox+142)+'" y="'+(ly+3)+'" class="m">phạm vi R '+f(o.R)+' m</text>';
+    g+='<text x="'+ox+'" y="'+(VH-6)+'" class="cap">MẶT BẰNG TRẦN PHẲNG · ĐƠN VỊ m</text>';
+    el.innerHTML='<svg viewBox="0 0 340 '+VH+'" role="img" aria-label="'+o.aria+'">'+g+'</svg><figcaption>'+o.cap+'</figcaption>';
+  }
+  document.querySelectorAll('[data-plan="smoke"]').forEach(el=>plan(el,{key:'s',sym:'smk',name:'đầu báo khói',s:10.2,w:5.1,R:7.2,c:3,r:2,aria:'Mặt bằng đầu báo khói trần phẳng',cap:'Đầu báo khói, trần phẳng (Hình 2): giữa các đầu <b>≤ 10,2 m</b>, đến tường <b>≤ 5,1 m</b>, mọi điểm trên trần cách đầu gần nhất <b>≤ 7,2 m</b> (vòng nét đứt).'}));
+  document.querySelectorAll('[data-plan="heat"]').forEach(el=>plan(el,{key:'h',sym:'ht',name:'đầu báo nhiệt',s:7.2,w:3.6,R:5.1,c:3,r:2,aria:'Mặt bằng đầu báo nhiệt trần phẳng',cap:'Đầu báo nhiệt, trần phẳng (Hình 7): giữa các đầu <b>≤ 7,2 m</b>, đến tường <b>≤ 3,6 m</b>, mọi điểm cách đầu gần nhất <b>≤ 5,1 m</b>.'}));
+
+  // ================= CÔNG CỤ =================
+  const vnum=id=>{const e=$(id);if(!e)return NaN;const t=String(e.value).trim().replace(',','.');if(t==='')return NaN;const v=parseFloat(t);return isFinite(v)?v:NaN};
+  const nf=(x,d=1)=>fmt(x,d);
+  const chip=(cls,t)=>'<span class="verdict '+cls+'">'+t+'</span>';
+  const ckRow=(label,sub,cls,t)=>'<div><div>'+label+(sub?'<small>'+sub+'</small>':'')+'</div>'+chip(cls,t)+'</div>';
+  function setV(id,cls,t){const e=$(id);e.className='verdict '+cls;e.textContent=t}
+  // sub-tabs
+  const tsegs=[...document.querySelectorAll('#tseg button')];
+  function tseg(t){tsegs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));document.querySelectorAll('[data-tpanel]').forEach(p=>p.hidden=p.dataset.tpanel!==t);store.set('tc-t',t)}
+  tsegs.forEach(b=>b.addEventListener('click',()=>tseg(b.dataset.t)));
+  {const t0=store.get('tc-t');tseg(tsegs.some(b=>b.dataset.t===t0)?t0:'lay')}
+  // persist simple fields
+  const keepEls=[...document.querySelectorAll('[data-tpanel] [data-keep]')];
+  {let k0;try{k0=JSON.parse(store.get('tc-tools')||'null')}catch(e){k0=null}
+   if(k0&&typeof k0==='object')keepEls.forEach(e=>{const v=k0[e.id];if(v==null)return;if(e.type==='checkbox')e.checked=!!v;else if(typeof v==='string'){if(e.tagName==='SELECT'){if([...e.options].some(o=>o.value===v))e.value=v}else e.value=v}})}
+  function saveKeep(){const o={};keepEls.forEach(e=>o[e.id]=e.type==='checkbox'?e.checked:e.value);store.set('tc-tools',JSON.stringify(o))}
+
+  // ---------- 1. Bố trí ----------
+  function layout(){
+    const type=$('l-type').value,shape=$('l-shape').value,beam=$('l-beam').checked;
+    document.querySelectorAll('#lay .lonly').forEach(e=>e.hidden=shape!=='L');
+    document.querySelectorAll('#lay .sonly').forEach(e=>e.hidden=type!=='smoke');
+    document.querySelectorAll('#lay .bonly').forEach(e=>e.hidden=!beam);
+    const A=vnum('l-A'),B=vnum('l-B'),a=vnum('l-a'),b=vnum('l-b'),h=vnum('l-h'),d=vnum('l-d'),cell=vnum('l-cell'),nc=vnum('l-nc');
+    const steps=[],checks=[];let bad=false,warn=false;
+    const fail=m=>{$('l-N').textContent='—';$('l-Nd').textContent=m;setV('l-V','na','—');$('l-plan').innerHTML='';$('l-checks').innerHTML='';$('l-steps').innerHTML=''};
+    if(!(A>0&&B>0))return fail('Nhập kích thước phòng');
+    if(shape==='L'&&!(a>0&&b>0&&a<A&&b<B))return fail('Góc khuyết phải nhỏ hơn A và B');
+    let P=type==='smoke'?{s:10.2,w:5.1,R:7.2,wmin:.5,name:'khói'}:{s:7.2,w:3.6,R:5.1,wmin:.3,name:'nhiệt'};
+    const ach=type==='smoke'?+$('l-ach').value:0;
+    if(ach){const T=[null,[7.2,3.6],[6.0,3.0],[4.8,2.4],[3.6,1.8]][ach];P={...P,s:T[0],w:T[1],R:null};steps.push('Thông gió cưỡng bức (Bảng 1): giữa đầu ≤ <b>'+nf(T[0])+' m</b>, đến tường ≤ <b>'+nf(T[1])+' m</b>')}
+    let beamNote='',perCell=false;
+    if(beam&&!(d>0)){checks.push(ckRow('Trần có dầm','Nhập độ sâu dầm d để áp dụng quy tắc dầm','warn','Thiếu số liệu'));warn=true}
+    if(beam&&d>0){
+      if(type==='heat'){if(d>0.3){P={...P,s:+(P.s*0.7).toFixed(2),w:+(P.w*0.7).toFixed(2),R:+(P.R*0.7).toFixed(2)};beamNote='Dầm sâu > 0,3 m: giảm khoảng cách 30 % (5.9.2.1.5) → giữa đầu ≤ '+nf(P.s,2)+' m; áp dụng cả khoảng cách đến tường ≤ '+nf(P.w,2)+' m và bán kính phủ ≤ '+nf(P.R,2)+' m (phía an toàn)'}else beamNote='Dầm sâu ≤ 0,3 m: bố trí như trần phẳng'}
+      else if(d>0.3&&!(h>0)){beamNote='cần chiều cao trần h để chọn quy tắc';checks.push(ckRow('Trần có dầm sâu &gt; 0,3 m','Nhập chiều cao trần h (5.9.1.1.6)','warn','Thiếu số liệu'));warn=true}
+      else if(d>0.3&&h>=2&&!(cell>0)){beamNote='cần diện tích ô dầm để chọn quy tắc';checks.push(ckRow('Trần có dầm sâu &gt; 0,3 m','Nhập diện tích 1 ô dầm (5.9.1.1.6)','warn','Thiếu số liệu'));warn=true}
+      else{
+        if(d<=0.3||h<2)beamNote='d ≤ 0,3 m hoặc h &lt; 2 m: như trần phẳng';
+        else if(h<4){if(cell<4)beamNote='2 ≤ h &lt; 4 m, ô dầm &lt; 4 m²: lắp ở mặt dưới dầm';else{beamNote='2 ≤ h &lt; 4 m, ô dầm ≥ 4 m²: mỗi ô dầm ≥ 1 đầu báo';perCell=true}}
+        else{if(cell<9)beamNote='h ≥ 4 m, ô dầm &lt; 9 m²: lắp ở mặt dưới dầm';else{beamNote='h ≥ 4 m, ô dầm ≥ 9 m²: lắp trong từng ô dầm';perCell=true}}
+      }
+      steps.push('Dầm: '+beamNote);
+    }
+    const rects=shape==='rect'?[{x:0,y:0,w:A,h:B}]:[{x:0,y:0,w:A-a,h:B},{x:A-a,y:b,w:a,h:B-b}];
+    let N=0,maxSp=0,minWall=1e9,maxWall=0,Rmax=0;const dets=[],desc=[];
+    rects.forEach(r=>{const nx=Math.max(1,Math.ceil(r.w/P.s-1e-9)),ny=Math.max(1,Math.ceil(r.h/P.s-1e-9)),sx=r.w/nx,sy=r.h/ny;
+      N+=nx*ny;desc.push(nx+' × '+ny);maxSp=Math.max(maxSp,(nx>1?sx:0),(ny>1?sy:0));minWall=Math.min(minWall,sx/2,sy/2);maxWall=Math.max(maxWall,sx/2,sy/2);Rmax=Math.max(Rmax,Math.hypot(sx,sy)/2);
+      r.nx=nx;r.ny=ny;r.sx=sx;r.sy=sy;if(nx*ny<=5000)for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)dets.push([r.x+sx*(i+.5),r.y+sy*(j+.5)])});
+    let note='';if(perCell&&nc>N){N=Math.ceil(nc);note=' (theo số ô dầm)'}
+    $('l-N').textContent=N.toLocaleString('vi-VN')+' đầu báo';$('l-Nd').textContent=(shape==='L'?'2 khối: ':'Lưới ')+desc.join(' + ')+note;
+    // checks
+    const okSp=maxSp<=P.s+1e-6;checks.push(ckRow('Khoảng cách giữa các đầu','lớn nhất '+nf(maxSp,2)+' m · cho phép ≤ '+nf(P.s,2)+' m',okSp?'ok':'bad',okSp?'Đạt':'Không đạt'));bad|=!okSp;
+    const okW=maxWall<=P.w+1e-6;checks.push(ckRow('Khoảng cách đến tường lớn nhất',nf(maxWall,2)+' m · cho phép ≤ '+nf(P.w,2)+' m',okW?'ok':'bad',okW?'Đạt':'Không đạt'));bad|=!okW;
+    const okWm=minWall>=P.wmin-1e-6;checks.push(ckRow('Khoảng cách đến tường nhỏ nhất',nf(minWall,2)+' m · yêu cầu ≥ '+nf(P.wmin,1)+' m',okWm?'ok':'bad',okWm?'Đạt':'Phòng quá hẹp'));bad|=!okWm;
+    if(P.R){const okR=Math.round(Rmax*10)/10<=P.R+1e-6;checks.push(ckRow('Điểm xa nhất đến đầu báo gần nhất',nf(Rmax,2)+' m · cho phép ≤ '+nf(P.R,1)+' m',okR?'ok':'bad',okR?'Đạt':'Không đạt'));bad|=!okR}
+    else checks.push(ckRow('Điểm xa nhất đến đầu báo','Bảng 1 không quy định bán kính; dùng khoảng cách giữa đầu và đến tường','na','—'));
+    if(h>0){if(type==='smoke'){if(h>15){checks.push(ckRow('Chiều cao trần '+nf(h,1)+' m','Đầu báo khói kiểu điểm áp dụng đến 15 m; trên 15 m dùng tia chiếu hoặc kiểu hút','bad','Vượt 15 m'));bad=true}
+        else checks.push(ckRow('Chiều cao trần '+nf(h,1)+' m','Cảm biến cách trần '+(h<4?'0,025–0,3 m':'≤ 0,6 m')+' (5.9.1.1.1)','ok','Đạt'))}
+      else checks.push(ckRow('Chiều cao trần '+nf(h,1)+' m','Cảm biến cách trần 0,015–0,1 m (5.9.2.1.1)','na','Lưu ý'))}
+    if(perCell){const okc=nc>0;checks.push(ckRow('Mỗi ô dầm có đầu báo',okc?nf(nc,0)+' ô → cần ≥ '+nf(nc,0)+' đầu':'Nhập số ô dầm',okc?'ok':'warn',okc?'Đã tính':'Thiếu số liệu'));warn|=!okc}
+    $('l-checks').innerHTML=checks.join('');
+    steps.unshift('Đầu báo '+P.name+': giữa đầu ≤ '+nf(P.s,2)+' m, đến tường ≤ '+nf(P.w,2)+' m'+(P.R?', bán kính phủ ≤ '+nf(P.R,1)+' m':''));
+    rects.forEach((r,k)=>steps.push((rects.length>1?'Khối '+(k+1)+' ('+nf(r.w,1)+' × '+nf(r.h,1)+' m): ':'Phòng '+nf(r.w,1)+' × '+nf(r.h,1)+' m: ')+'⌈'+nf(r.w,1)+' ÷ '+nf(P.s,2)+'⌉ × ⌈'+nf(r.h,1)+' ÷ '+nf(P.s,2)+'⌉ = '+r.nx+' × '+r.ny+', bước '+nf(r.sx,2)+' × '+nf(r.sy,2)+' m'));
+    $('l-steps').innerHTML=steps.map(x=>'<li>'+x+'</li>').join('');
+    setV('l-V',bad?'bad':warn?'warn':'ok',bad?'Không đạt':warn?'Kiểm tra':'Đạt');
+    // drawing
+    if(N>600){$('l-plan').innerHTML='<div class="empty">Không vẽ mặt bằng khi số đầu báo lớn hơn 600 ('+N.toLocaleString('vi-VN')+'). Nên chia phòng thành các khu nhỏ hơn.</div>';return}
+    const sc=Math.min(280/A,230/B),ox=44,oy=38,W=A*sc,H=B*sc,VH=oy+H+40;
+    const poly=shape==='rect'?[[0,0],[A,0],[A,B],[0,B]]:[[0,0],[A-a,0],[A-a,b],[A,b],[A,B],[0,B]];
+    const pts=poly.map(([x,y])=>(ox+x*sc).toFixed(1)+','+(oy+y*sc).toFixed(1)).join(' ');
+    const sym=type==='smoke'?'smk':'ht',rr=(P.R||P.s/Math.SQRT2)*sc,ds=Math.max(9,Math.min(16,P.s*sc*0.45));
+    let g='<rect class="paper" width="340" height="'+VH+'"/><defs><clipPath id="lclip"><polygon points="'+pts+'"/></clipPath></defs><polygon class="room" points="'+pts+'"/>';
+    if(dets.length<=200){g+='<g clip-path="url(#lclip)">';dets.forEach(([x,y])=>g+='<circle class="cov" cx="'+(ox+x*sc).toFixed(1)+'" cy="'+(oy+y*sc).toFixed(1)+'" r="'+rr.toFixed(1)+'"/>');g+='</g>'}
+    g+='<polygon class="wl3" points="'+pts+'"/>';
+    dets.forEach(([x,y])=>g+='<use href="#'+sym+'" x="'+(ox+x*sc-ds/2).toFixed(1)+'" y="'+(oy+y*sc-ds/2).toFixed(1)+'" width="'+ds.toFixed(1)+'" height="'+ds.toFixed(1)+'"/>');
+    g+='<path class="ext" d="M'+ox+' '+(oy-3)+'V'+(oy-18)+'M'+(ox+W)+' '+(oy+(shape==='L'?b*sc:0)-3)+'V'+(oy-18)+'"/><path class="dim" d="M'+(ox+1)+' '+(oy-12)+'H'+(ox+W-1)+'"/><text x="'+(ox+W/2)+'" y="'+(oy-17)+'" text-anchor="middle" class="n">A = '+nf(A,1)+' m</text>';
+    g+='<path class="ext" d="M'+(ox-3)+' '+oy+'H'+(ox-20)+'M'+(ox-3)+' '+(oy+H)+'H'+(ox-20)+'"/><path class="dim" d="M'+(ox-14)+' '+(oy+1)+'V'+(oy+H-1)+'"/><text x="'+(ox-19)+'" y="'+(oy+H/2)+'" text-anchor="middle" class="n" transform="rotate(-90 '+(ox-19)+' '+(oy+H/2)+')">B = '+nf(B,1)+' m</text>';
+    if(shape==='L')g+='<text x="'+(ox+(A-a/2)*sc)+'" y="'+(oy+b*sc/2+4)+'" text-anchor="middle" class="m" style="font-size:10px">khuyết '+nf(a,1)+' × '+nf(b,1)+'</text>';
+    g+='<text x="'+ox+'" y="'+(VH-8)+'" class="cap">MẶT BẰNG ĐỀ XUẤT · '+N+' ĐẦU BÁO '+P.name.toUpperCase()+'</text>';
+    $('l-plan').innerHTML='<svg viewBox="0 0 340 '+VH.toFixed(0)+'" role="img" aria-label="Mặt bằng bố trí đề xuất">'+g+'</svg>';
+  }
+
+  // ---------- 2. Cáp ----------
+  const RHO=0.0175;
+  function cable(){
+    const S=vnum('c-S'),Rl=vnum('c-R'),L=vnum('c-L'),ch=[];
+    if(!(S>0&&Rl>0)){$('c-Lmax').textContent='—';setV('c-V','na','—');$('c-checks').innerHTML='';}
+    else{const Lmax=Rl*S/(2*RHO);$('c-Lmax').textContent=nf(Math.floor(Lmax),0)+' m';
+      ch.push(ckRow('Tiết diện lõi '+nf(S,2)+' mm²',S>=0.75?'Trục chính ≥ 0,75 mm² (5.14.5)':'Chỉ cho phép ≥ 0,5 mm² với từng lõi của cáp nhiều dây; trục chính phải ≥ 0,75 mm²',S>=0.75?'ok':'warn',S>=0.75?'Đạt':'Lưu ý'));
+      if(Rl>100)ch.push(ckRow('Điện trở cho phép '+nf(Rl,0)+' Ω','TCVN giới hạn ≤ 100 Ω mỗi kênh','bad','> 100 Ω'));
+      if(L>=0){const R=2*RHO*L/S,ok=R<=Math.min(Rl,100)+1e-9;ch.push(ckRow('Điện trở loop thực tế','2 × 0,0175 × '+nf(L,0)+' ÷ '+nf(S,2)+' = '+nf(R,1)+' Ω',ok?'ok':'bad',ok?'Đạt':'Vượt'));setV('c-V',ok&&S>=0.75&&Rl<=100?'ok':'bad',ok&&S>=0.75&&Rl<=100?'Đạt':'Không đạt')}
+      else setV('c-V','na','Nhập L');
+      $('c-checks').innerHTML=ch.join('')}
+    // voltage drop
+    const U=vnum('v-U'),Um=vnum('v-Um'),n=vnum('v-n'),i=vnum('v-i'),Lv=vnum('v-L'),Sv=vnum('v-S'),k=+$('v-k').value,st=[];
+    if(!(U>0&&Um>0&&n>=0&&i>=0&&Lv>=0&&Sv>0)){$('v-dU').textContent='—';setV('v-V','na','—');$('v-steps').innerHTML='';}
+    else{const I=n*i/1000,dU=k*RHO*Lv*I/Sv,Ue=U-dU,ok=Ue>=Um;
+      $('v-dU').textContent=nf(dU,2)+' V';$('v-dUd').textContent='Sụt áp · cuối tuyến còn '+nf(Ue,2)+' V';setV('v-V',ok?'ok':'bad',ok?'Đạt':'Không đạt');
+      st.push('I = '+nf(n,0)+' × '+nf(i,0)+' mA = <b>'+nf(I,3)+' A</b>');
+      st.push('ΔU = '+(k===2?'2':'1')+' × 0,0175 × '+nf(Lv,0)+' × '+nf(I,3)+' ÷ '+nf(Sv,2)+' = <b>'+nf(dU,2)+' V</b>'+(k===1?' (tải phân bố đều)':' (tải tập trung cuối tuyến)'));
+      st.push('U cuối tuyến = '+nf(U,1)+' − '+nf(dU,2)+' = '+nf(Ue,2)+' V '+(ok?'≥':'&lt;')+' '+nf(Um,1)+' V');
+      if(U>Um&&I>0){const Smin=k*RHO*Lv*I/(U-Um),Lmx=(U-Um)*Sv/(k*RHO*I);st.push('Tiết diện tối thiểu cho tuyến này: <b>'+nf(Smin,2)+' mm²</b> · chiều dài tối đa với '+nf(Sv,2)+' mm²: <b>'+nf(Math.floor(Lmx),0)+' m</b>')}
+      $('v-steps').innerHTML=st.map(x=>'<li>'+x+'</li>').join('')}
+  }
+
+  // ---------- 3. Còi ----------
+  function sounder(){
+    const nb=vnum('s-n'),L1=vnum('s-L1'),A=vnum('s-A'),B=vnum('s-B'),dr=vnum('s-door'),door=isNaN(dr)?0:dr,sleep=$('s-sleep').checked,ch=[],st=[];
+    const reset=m=>{$('s-N').textContent='—';$('s-Nd').textContent=m||'—';setV('s-V','na','—');$('s-checks').innerHTML='';$('s-steps').innerHTML=''};
+    if(!(nb>=0&&nb<=140))return reset('Nhập độ ồn nền (0–140 dBA)');
+    if(!(L1>0&&L1<=140))return reset('Nhập mức âm còi tại 1 m (dBA)');
+    if(door<0)return reset('Suy hao qua cửa/vách phải ≥ 0 dB');
+    if((!isNaN(A)&&A<=0)||(!isNaN(B)&&B<=0))return reset('Kích thước khu vực phải > 0');
+    const T=sleep?Math.max(75,nb+15):Math.max(65,nb+10);
+    st.push('Mức âm yêu cầu: max('+(sleep?'75; '+nf(nb,0)+' + 15':'65; '+nf(nb,0)+' + 10')+') = <b>'+nf(T,0)+' dBA</b>');
+    let bad=false;
+    if(nb>95){ch.push(ckRow('Độ ồn nền '+nf(nb,0)+' dBA &gt; 95 dBA','Bắt buộc lắp thiết bị báo cháy bằng ánh sáng (5.11.3.1.1)','warn','Cần đèn chớp'))}
+    if(T>105){ch.push(ckRow('Mức âm yêu cầu '+nf(T,0)+' dBA','Vượt giới hạn 105 dBA: không đáp ứng được bằng âm thanh, dùng tín hiệu ánh sáng','bad','> 105 dBA'));$('s-checks').innerHTML=ch.join('');$('s-N').textContent='—';$('s-Nd').textContent='Không đạt bằng còi';setV('s-V','bad','Không đạt');$('s-steps').innerHTML=st.map(x=>'<li>'+x+'</li>').join('');return}
+    const r=Math.pow(10,(L1-door-T)/20);
+    st.push('Bán kính đạt yêu cầu: r = 10^(('+nf(L1,0)+(door?' − '+nf(door,0):'')+' − '+nf(T,0)+') ÷ 20) = <b>'+nf(r,1)+' m</b>');
+    if(r<1){ch.push(ckRow('Còi quá nhỏ','Tại 1 m chưa đạt '+nf(T,0)+' dBA; chọn còi mức âm lớn hơn','bad','Không đạt'));$('s-checks').innerHTML=ch.join('');$('s-N').textContent='—';$('s-Nd').textContent='Còi không đủ mức âm';setV('s-V','bad','Không đạt');$('s-steps').innerHTML=st.map(x=>'<li>'+x+'</li>').join('');return}
+    const c=r*Math.SQRT2;let N='—';
+    if(A>0&&B>0){const nx=Math.ceil(A/c-1e-9),ny=Math.ceil(B/c-1e-9);N=nx*ny;st.push('Lưới vuông cạnh r·√2 = '+nf(c,1)+' m → ⌈'+nf(A,1)+' ÷ '+nf(c,1)+'⌉ × ⌈'+nf(B,1)+' ÷ '+nf(c,1)+'⌉ = '+nx+' × '+ny+' = <b>'+N+' còi</b>')}
+    $('s-N').textContent=N==='—'?'—':N+' còi';$('s-Nd').textContent='Mỗi còi phủ bán kính '+nf(r,1)+' m';
+    ch.push(ckRow('Mức âm yêu cầu',nf(T,0)+' dBA '+(sleep?'(khu ngủ, cửa đóng)':''),'ok','Đã tính'));
+    if(L1-door>105){const rmin=Math.pow(10,(L1-door-105)/20);ch.push(ckRow('Không vượt 105 dBA','Người nghe phải cách còi ≥ '+nf(rmin,1)+' m','warn','Lưu ý'))}
+    else ch.push(ckRow('Không vượt 105 dBA','Mức còi tại 1 m ≤ 105 dBA','ok','Đạt'));
+    $('s-checks').innerHTML=ch.join('');$('s-steps').innerHTML=st.map(x=>'<li>'+x+'</li>').join('');setV('s-V',nb>95?'warn':'ok',nb>95?'Kèm đèn chớp':'Đạt');
+  }
+
+  // ---------- 4. Vùng & loop ----------
+  const ZDEF=[{nm:'Tầng 1 · xưởng',ar:'1800',len:'60',nd:'22',kind:'n',one:true},{nm:'Trần kỹ thuật tầng 1',ar:'420',len:'35',nd:'30',kind:'e',one:true},{nm:'Tầng 2 · kho',ar:'2400',len:'80',nd:'28',kind:'n',one:true}];
+  const PDEF=[{nm:'Loop 1',n:'98'},{nm:'Loop 2',n:'112'},{nm:'Loop 3',n:'60'}];
+  const loadArr=(k,d)=>{try{const v=JSON.parse(store.get(k)||'null');if(Array.isArray(v))return v.filter(r=>r&&typeof r==='object')}catch(e){}return JSON.parse(JSON.stringify(d))};
+  let Z=loadArr('tc-zones',ZDEF),PL=loadArr('tc-loops',PDEF);
+  const pv=x=>{const v=parseFloat(String(x==null?'':x).replace(',','.'));return isFinite(v)?v:NaN};
+  function zoneEval(z){const ar=pv(z.ar),len=pv(z.len),nd=pv(z.nd),c=[];let ok=true,inc=false;
+    const t=(v,lim,lab,miss)=>{if(isNaN(v)||v<0){inc=true;c.push(chip('na',miss));return}const o=v<=lim;ok=ok&&o;c.push(chip(o?'ok':'bad',lab))};
+    if(z.kind==='e'){t(ar,500,'≤ 500 m²','Nhập diện tích');t(nd,40,'≤ 40 đầu','Nhập số đầu báo')}
+    else{t(ar,2000,'≤ 2000 m²','Nhập diện tích');t(len,100,'≤ 100 m','Nhập chiều dài')}
+    c.push(chip(z.one?'ok':'bad',z.one?'1 tầng':'Nhiều tầng'));ok=ok&&z.one;return {ok:ok&&!inc,bad:!ok,inc:inc&&ok,html:c.join('')}}
+  function renderZones(){$('zones').innerHTML=Z.map((z,i)=>{const e=zoneEval(z);return '<div class="rowcard" data-i="'+i+'"><div class="dev-h"><input id="z'+i+'nm" data-k="nm" aria-label="Tên vùng" value="'+esc(z.nm)+'"><button type="button" class="rm" aria-label="Xoá vùng">×</button></div>'+
+    '<div class="dev-f"><label for="z'+i+'ar">Diện tích m²<input id="z'+i+'ar" data-k="ar" type="text" inputmode="decimal" value="'+esc(z.ar)+'"></label><label for="z'+i+'len">Dài nhất m<input id="z'+i+'len" data-k="len" type="text" inputmode="decimal" value="'+esc(z.len)+'"></label><label for="z'+i+'nd">Số đầu báo<input id="z'+i+'nd" data-k="nd" type="text" inputmode="decimal" value="'+esc(z.nd)+'"></label></div>'+
+    '<div class="fields" style="gap:8px"><label for="z'+i+'kind" class="wide" style="font-size:11px">Loại vùng<select id="z'+i+'kind" data-k="kind"><option value="n"'+(z.kind!=='e'?' selected':'')+'>Sàn thường</option><option value="e"'+(z.kind==='e'?' selected':'')+'>Không gian kín gộp</option></select></label><label for="z'+i+'one" class="chk wide"><input id="z'+i+'one" data-k="one" type="checkbox"'+(z.one?' checked':'')+'><span>Nằm trong 1 tầng</span></label></div>'+
+    '<div class="chips" id="z'+i+'c">'+e.html+'</div></div>'}).join('')||'<div class="empty">Chưa có vùng.</div>';zoneSum()}
+  function zoneSum(){const E=Z.map(zoneEval),n=E.filter(e=>e.ok).length,nb=E.filter(e=>e.bad).length,ni=E.filter(e=>e.inc).length;$('z-sum').textContent=Z.length?n+' / '+Z.length:'—';
+    setV('z-V',!Z.length?'na':nb?'bad':ni?'warn':'ok',!Z.length?'—':nb?nb+' vùng không đạt':ni?ni+' vùng thiếu số liệu':'Đạt');store.set('tc-zones',JSON.stringify(Z))}
+  $('zones').addEventListener('input',e=>{const c=e.target.closest('[data-i]');if(!c)return;const i=+c.dataset.i,k=e.target.dataset.k;if(!k)return;Z[i][k]=e.target.type==='checkbox'?e.target.checked:e.target.value;$('z'+i+'c').innerHTML=zoneEval(Z[i]).html;zoneSum()});
+  $('zones').addEventListener('change',e=>{const c=e.target.closest('[data-i]');if(!c)return;const i=+c.dataset.i,k=e.target.dataset.k;if(!k)return;Z[i][k]=e.target.type==='checkbox'?e.target.checked:e.target.value;$('z'+i+'c').innerHTML=zoneEval(Z[i]).html;zoneSum()});
+  $('zones').addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;Z.splice(+b.closest('[data-i]').dataset.i,1);renderZones()});
+  $('z-add').addEventListener('click',()=>{Z.push({nm:'Vùng '+(Z.length+1),ar:'',len:'',nd:'',kind:'n',one:true});renderZones()});
+  $('z-reset').addEventListener('click',()=>{Z=JSON.parse(JSON.stringify(ZDEF));renderZones()});
+  function loopLim(){const cap=pv($('p-cap').value),res=pv($('p-res').value);return {cap,res,lim:cap>0&&res>=0&&res<100?Math.floor(cap*(1-res/100)+1e-9):NaN}}
+  const loopChip=n=>{const {lim}=loopLim(),cap=pv($('p-cap').value);if(isNaN(n)||n<0)return chip('na','Nhập số ≥ 0');if(isNaN(lim))return chip('na','—');return chip(n<=lim?'ok':'bad',(n<=lim?'Đạt · ':(n>cap?'Vượt sức chứa · ':'Hết dự phòng · '))+Math.round(n/cap*100)+' % sức chứa')};
+  function renderLoops(){const {lim}=loopLim();$('loops').innerHTML=PL.map((l,i)=>{const n=pv(l.n),u=lim>0&&n>=0?n/pv($('p-cap').value):NaN;const ok=n<=lim;return '<div class="rowcard" data-i="'+i+'"><div class="dev-h"><input id="p'+i+'nm" data-k="nm" aria-label="Tên loop" value="'+esc(l.nm)+'"><button type="button" class="rm" aria-label="Xoá loop">×</button></div><div class="fields" style="gap:8px;align-items:end"><label for="p'+i+'n" style="font-size:11px">Số thiết bị địa chỉ<input id="p'+i+'n" data-k="n" type="text" inputmode="decimal" value="'+esc(l.n)+'"></label><div class="chips" id="p'+i+'c">'+loopChip(n)+'</div></div></div>'}).join('')||'<div class="empty">Chưa có loop.</div>';loopSum()}
+  function loopSum(){const {cap,res,lim}=loopLim();const tot=PL.reduce((t,l)=>t+Math.max(0,pv(l.n)||0),0);
+    if(!(lim>0)){$('p-need').textContent='—';$('p-needd').textContent='Nhập sức chứa loop và dự phòng';setV('p-V','na','—');return}
+    const need=Math.ceil(tot/lim-1e-9),over=PL.filter(l=>pv(l.n)>lim).length;
+    $('p-need').textContent=need+' loop';$('p-needd').textContent='Tổng '+tot+' thiết bị · mỗi loop ≤ '+lim+' (= '+nf(cap,0)+' × '+(100-res)+' %)';
+    setV('p-V',over?'bad':'ok',over?over+' loop vượt mức':'Đạt');store.set('tc-loops',JSON.stringify(PL))}
+  $('loops').addEventListener('input',e=>{const c=e.target.closest('[data-i]');if(!c)return;const i=+c.dataset.i,k=e.target.dataset.k;if(!k)return;PL[i][k]=e.target.value;if(k==='n')$('p'+i+'c').innerHTML=loopChip(pv(PL[i].n));loopSum()});
+  $('loops').addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;PL.splice(+b.closest('[data-i]').dataset.i,1);renderLoops()});
+  $('p-add').addEventListener('click',()=>{PL.push({nm:'Loop '+(PL.length+1),n:''});renderLoops()});
+  $('p-reset').addEventListener('click',()=>{PL=JSON.parse(JSON.stringify(PDEF));renderLoops()});
+  ['p-cap','p-res'].forEach(id=>$(id).addEventListener('input',()=>{renderLoops();saveKeep()}));
+
+  // wire up
+  [['lay',layout],['cab1',cable],['cab2',cable],['snd',sounder]].forEach(([id,fn])=>{const f=$(id);f.addEventListener('input',()=>{fn();saveKeep()});f.addEventListener('change',()=>{fn();saveKeep()});f.addEventListener('submit',e=>e.preventDefault())});
+  layout();cable();sounder();renderZones();renderLoops();
+
+  // ---- nguyên văn điều khoản ----
+  let TC=[];try{TC=JSON.parse(document.getElementById('tcdata').textContent)}catch(e){TC=[]}
+  const TCI={};TC.forEach((c,i)=>TCI[c.n]=i);
+  const escH=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const REFRE=/^(\d+(?:\.\d+)+)(?:\s*[–-]\s*(\d+))?(?:\s+([a-h]))?$/;
+  function parseRef(t){const m=String(t).trim().match(REFRE);if(!m)return null;const base=m[1];let list=[base];if(m[2]){const pre=base.split('.');pre.pop();const a=+base.split('.').pop(),b=+m[2];list=[];for(let k=a;k<=b&&k-a<10;k++)list.push(pre.concat(k).join('.'))}
+    list=list.map(n=>{let x=n;while(x&&TCI[x]==null&&x.includes('.'))x=x.slice(0,x.lastIndexOf('.'));return TCI[x]!=null?x:null}).filter(Boolean);return list.length?{list:[...new Set(list)],letter:m[3]||''}:null}
+  function markRefs(root){root.querySelectorAll('.ref').forEach(e=>{if(e.classList.contains('lk'))return;if(parseRef(e.textContent)){e.classList.add('lk');e.setAttribute('role','button');e.tabIndex=0;e.title='Xem nguyên văn điều '+e.textContent.trim()}});
+    root.querySelectorAll('h2').forEach(h=>{if(h.dataset.lk)return;h.dataset.lk=1;[...h.childNodes].forEach(nd=>{if(nd.nodeType!==3)return;const t=nd.textContent;if(!/\d+\.\d+/.test(t))return;const f=document.createDocumentFragment();let last=0;t.replace(/\b(\d+(?:\.\d+)+)\b/g,(m,g,off)=>{if(!parseRef(g))return m;f.appendChild(document.createTextNode(t.slice(last,off)));const sp=document.createElement('span');sp.className='ref lk';sp.textContent=g;sp.setAttribute('role','button');sp.tabIndex=0;sp.title='Xem nguyên văn điều '+g;f.appendChild(sp);last=off+m.length;return m});if(last){f.appendChild(document.createTextNode(t.slice(last)));nd.replaceWith(f)}})})}
+  const sheet=$('sheet');let lastFocus=null;
+  function openRef(txt){const r=parseRef(txt);if(!r)return;const out=[];
+    r.list.forEach(n=>{const i=TCI[n];const c=TC[i];const kids=[c];for(let k=i+1;k<TC.length&&TC[k].n.startsWith(n+'.');k++)kids.push(TC[k]);
+      kids.forEach((k,ix)=>{out.push('<div class="cl">'+k.n+(k.t?'<b>'+escH(k.t)+'</b>':'')+'</div>');k.p.forEach(par=>{const isL=r.letter&&k.n===n&&new RegExp('^'+r.letter+'[\\.\\)]\\s').test(par);const cls=/^(CHÚ THÍCH|Chú thích|Hình \d|Bảng \d)/.test(par)?'nt':'';out.push('<p class="'+cls+(isL?' hl':'')+'">'+escH(par)+'</p>')})})});
+    const n0=r.list[0],c0=TC[TCI[n0]];const crumbs=[];let x=n0;while(x.includes('.')){x=x.slice(0,x.lastIndexOf('.'));if(TCI[x]!=null&&TC[TCI[x]].t)crumbs.unshift(x+' '+TC[TCI[x]].t)}
+    $('sh-t').textContent='Điều '+(r.list.length>1?r.list.join(', '):n0)+(r.letter?' '+r.letter:'')+(c0.t&&r.list.length===1?' · '+c0.t:'');
+    $('sh-c').textContent=crumbs.join(' › ');
+    $('sh-b').innerHTML=out.join('')+'<p class="src">Trích nguyên văn từ TCVN 7568-14:2025. Hình vẽ và bảng số xem trong các mục tương ứng của app.</p>';
+    lastFocus=document.activeElement;sheet.hidden=false;document.body.style.overflow='hidden';$('sh-b').scrollTop=0;
+    const hl=$('sh-b').querySelector('.hl');(hl||$('sh-b')).scrollIntoView?requestAnimationFrame(()=>{if(hl)hl.scrollIntoView({block:'center'});sheet.querySelector('[data-close].rm').focus()}):0}
+  function closeRef(){if(sheet.hidden)return;sheet.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  sheet.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeRef()});
+  sheet.addEventListener('touchmove',e=>{if(!e.target.closest('#sh-b'))e.preventDefault()},{passive:false});
+  window.addEventListener('hashchange',()=>{if(!sheet.hidden){lastFocus=null;closeRef()}});
+  document.addEventListener('keydown',e=>{if(e.key==='Tab'&&!sheet.hidden){const f=[sheet.querySelector('[data-close].rm'),$('sh-b')];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i<0?0:(i+(e.shiftKey?-1:1)+f.length)%f.length)].focus();return}if(e.key==='Escape')closeRef();else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('lk')){e.preventDefault();openRef(e.target.textContent)}});
+  document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.ref.lk');if(!r||r.closest('#sheet'))return;e.preventDefault();e.stopPropagation();openRef(r.textContent)},true);
+  markRefs(document);
+  new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(nd=>{if(nd.nodeType===1)markRefs(nd.parentElement||nd)})}).observe($('main'),{childList:true,subtree:true});
+
+  // search across rows, table rows, notes and figure captions
+  const names={zone:'Vùng',detect:'Đầu báo',device:'Thiết bị',power:'Nguồn',tools:'Công cụ'};
+  const ALIAS={smoke:'smoke co',heat:'heat',beam:'beam tia chiếu',asd:'asd aspirating kiểu hút',other:'lửa flame dây linear'};
+  const idx=[];
+  const escT=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  views.forEach(sec=>{
+    const v=sec.dataset.view; if(v==='home')return;
+    const ctx=el=>{const pt=el.closest('[data-tpanel]');const pn=el.closest('[data-dpanel]');const d=pn?pn.dataset.dpanel:'';const seg=d?document.querySelector('#dseg [data-d="'+d+'"]').textContent+' '+(ALIAS[d]||''):'';const g=el.closest('.group');const h=g?[...g.querySelectorAll('h2,h3')].map(x=>x.textContent).join(' '):'';return {d,t2:pt?pt.dataset.tpanel:'',seg,h,t:(names[v]+' '+seg+' '+h+' ').toLowerCase()}};
+    const add=(el,html)=>{if(el.closest('#zones,#loops,.checks,.steps'))return;const c=ctx(el);idx.push({v,d:c.d,t2:c.t2,el,html,text:c.t+el.textContent.toLowerCase()})};
+    sec.querySelectorAll('.row').forEach(r=>{if(!r.closest('#devs'))add(r,r.innerHTML)});
+    sec.querySelectorAll('tbody tr').forEach(tr=>{
+      let prev=tr.closest('.scroll').previousElementSibling;const head=(prev&&/^H[23]$/.test(prev.tagName)?prev.textContent:'')||ctx(tr).seg.split(' ')[0];
+      const cells=[...tr.children].map(td=>td.textContent);
+      add(tr,'<div class="k"><b>'+escT(cells[0]||head)+'</b><small>'+escT(head)+'</small></div><div class="v">'+escT(cells.slice(1).filter(Boolean).join(' · '))+'</div>');
+    });
+    sec.querySelectorAll('.note').forEach(n=>add(n,'<div class="k"><b>Ghi chú</b><small>'+escT(n.textContent.slice(0,120))+'</small></div>'));
+    sec.querySelectorAll('figcaption').forEach(f=>add(f,'<div class="k"><b>Hình minh hoạ</b><small>'+escT(f.textContent.slice(0,120))+'</small></div>'));
+    sec.querySelectorAll('.check > span').forEach(c=>add(c,'<div class="k"><b>Checklist</b><small>'+escT(c.textContent)+'</small></div>'));
+  });
+  const q=document.getElementById('q'),clr=document.getElementById('clear');
+  const rw=document.getElementById('results-wrap'),rl=document.getElementById('results'),rt=document.getElementById('results-title');
+  const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+  idx.forEach(o=>o.plain=strip(o.text));
+  let hits=[];
+  function runSearch(){
+    const s=q.value.trim().toLowerCase(); clr.hidden=!s;
+    if(!s){rw.hidden=true;return}
+    if(views.find(x=>x.dataset.view==='home').hidden) show('home');
+    const terms=strip(s).split(/\s+/);
+    const all=idx.filter(o=>terms.every(t=>o.plain.includes(t)));hits=all.slice(0,40);
+    rw.hidden=false; rt.textContent=all.length>40?'40 / '+all.length+' kết quả · gõ thêm từ để thu hẹp':all.length+' kết quả';
+    rl.innerHTML=hits.length?hits.map((h,i)=>'<div class="row" data-i="'+i+'" role="button" tabindex="0" style="cursor:pointer">'+h.html.replace('</b>','</b><span class="ref">'+names[h.v]+'</span>')+'</div>').join(''):'<div class="empty">Không thấy “'+escT(q.value)+'”. Thử từ khác: khói, nhiệt, dBA, cáp…</div>';
+  }
+  q.addEventListener('input',runSearch);
+  clr.addEventListener('click',()=>{q.value='';runSearch();q.focus()});
+  function openHit(r){const h=hits[+r.dataset.i];if(!h)return;q.value='';runSearch();q.blur();show(h.v);if(h.d)seg(h.d);if(h.t2)tseg(h.t2);
+    const t=h.el.closest('.row,tr,.note,figure,.check')||h.el;requestAnimationFrame(()=>{t.scrollIntoView({block:'center'});t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1600)})}
+  rl.addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r)openHit(r)});
+  rl.addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('[data-i]');if(r)openHit(r)}});
+
+  const hdr=document.querySelector('header.top'),srch=hdr.querySelector('.search');
+  const fitHdr=()=>{const h=Math.max(0,srch.offsetTop-10);hdr.style.setProperty('--hdr-hide',h+'px')};
+  fitHdr();addEventListener('resize',fitHdr);document.fonts&&document.fonts.ready.then(fitHdr);
+  show(location.hash.slice(1)||'home');
+})();
+</script>
+
+</body></html>

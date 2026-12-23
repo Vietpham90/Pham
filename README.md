@@ -9,6 +9,7 @@ Sổ tay tra cứu các yêu cầu **kiến trúc – kết cấu** về an toà
 | `ios/` | Dự án Xcode ứng dụng iOS — xem `ios/README.md` |
 | `so-tay-pccc-mobile.html` | Một tệp HTML duy nhất, mở trực tiếp bằng trình duyệt điện thoại |
 | `tools/` | Mẫu giao diện và script tạo các bản trên từ `noi-dung/` |
+| `tcvn7568-14/` | Ứng dụng riêng tra cứu TCVN 7568-14:2025 (báo cháy) và bộ kiểm thử — xem `tcvn7568-14/README.md` |
 
 ## Dùng trên iPhone không cần Mac (PWA)
 

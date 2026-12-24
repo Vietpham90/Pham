@@ -12,7 +12,8 @@ const { chromium } = require('playwright');
       secs.forEach(s => s.items.forEach(x => {
         n++;
         if (!x.txt || badRe.test(x.txt)) bad.push({ kind, input, txt: (x.txt || "<rỗng>").slice(0, 160) });
-        if (!x.ref) bad.push({ kind, input, txt: "thiếu số điều: " + x.txt.slice(0, 80) });
+        // Cảnh báo nhập liệu (phần nhà hỗn hợp vượt số tầng / số hầm) là kiểm tra số liệu, không có số điều
+        if (!x.ref && !/^Phần .+ khai báo tới (tầng|hầm) \d+, vượt số tầng/.test(x.txt)) bad.push({ kind, input, txt: "thiếu số điều: " + x.txt.slice(0, 80) });
         refTokens(x.ref).forEach(t => { if (!refFound(resolveRef(t.q))) unresolved.add(t.q); });
       }));
     };
@@ -37,5 +38,6 @@ const { chromium } = require('playwright');
     return { items: n, kinds: Object.keys(groupsBad).length, sample: Object.entries(groupsBad).slice(0, 25).map(([k, v]) => ({ k, count: v.length, ex: JSON.stringify(v[0]).slice(0, 220) })), unresolved: [...unresolved] };
   }, +process.argv[3] || 2000);
   console.log(JSON.stringify({ errs, ...r }, null, 1));
+  console.log(errs.length || r.kinds || r.unresolved.length ? `LỖI: ${r.kinds} nhóm kết quả lỗi, ${r.unresolved.length} số điều không tìm thấy, ${errs.length} lỗi JS` : `${r.items} dòng kết quả: không lỗi, đủ số điều`);
   await b.close();
 })();

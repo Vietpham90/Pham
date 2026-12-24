@@ -1,7 +1,7 @@
 {
   "name": "Sổ tay PCCC",
   "short_name": "Sổ tay PCCC",
-  "description": "Thư viện sổ tay PCCC: QCVN 06:2022/BXD (kiến trúc – kết cấu), QCVN 10:2025/BCA (trang bị phương tiện PCCC, CNCH), TCVN 7568-14:2025 (báo cháy), TCVN 7336:2021 (chữa cháy tự động).",
+  "description": "Thư viện sổ tay PCCC: QCVN 06:2022/BXD (kiến trúc – kết cấu), QCVN 10:2025/BCA (trang bị phương tiện PCCC, CNCH), QCVN 02:2020/BCA (trạm bơm), TCVN 7568-14:2025 (báo cháy), TCVN 7336:2021 (chữa cháy tự động).",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",

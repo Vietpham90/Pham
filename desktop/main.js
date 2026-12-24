@@ -1,4 +1,4 @@
-// Ứng dụng desktop "Sổ tay PCCC": mở bản một tệp gồm ba sổ tay (QCVN 06, QCVN 10, TCVN 7568-14), chạy không cần mạng.
+// Ứng dụng desktop "Sổ tay PCCC": mở bản một tệp gồm năm sổ tay (QCVN 06, QCVN 10, QCVN 02, TCVN 7568-14, TCVN 7336), chạy không cần mạng.
 const { app, BrowserWindow, Menu, shell, dialog, screen } = require("electron");
 const path = require("path");
 const fs = require("fs");

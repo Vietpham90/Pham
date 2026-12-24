@@ -11,7 +11,7 @@ const { _electron: electron } = require('playwright');
   console.log('cửa sổ', JSON.stringify(info));
   await w.screenshot({ path: S + '/el-chon.png' });
   const res = [];
-  for (const id of ['qcvn06', 'qcvn10', 'tcvn7568-14']) {
+  for (const id of ['qcvn06', 'qcvn10', 'qcvn02', 'tcvn7568-14', 'tcvn7336']) {
     await w.click(`a.card[data-id="${id}"]`); await w.waitForSelector('.lib-btn');
     res.push(id + ': ' + (await w.textContent('#hdr')).slice(0, 30));
     if (id === 'qcvn06') { await w.evaluate(() => location.hash = 'cong-trinh'); await w.waitForTimeout(300); await w.screenshot({ path: S + '/el-q06.png' }); }

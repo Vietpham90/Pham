@@ -5,14 +5,16 @@ Khi mở, trang đầu cho chọn sổ tay; trong mỗi sổ tay có nút "Sổ 
 Cách dùng (từ thư mục gốc repo, sau khi đã dựng từng sổ tay):
     python3 tools/build.py noi-dung tools/template.html /tmp/q06.html
     python3 qcvn10/tools/build.py qcvn10/noi-dung /tmp/q10.html
+    python3 tools/build-so-tay.py qcvn02 /tmp/q02.html
     python3 tcvn7568-14/tools/build.py tcvn7568-14/noi-dung/so-tay.md /tmp/tc14.html
     python3 tools/build-7336.py /tmp/tc7336.html
-    python3 tools/thu-vien.py /tmp/q06.html /tmp/q10.html /tmp/tc14.html /tmp/tc7336.html
+    python3 tools/thu-vien.py /tmp/q06.html /tmp/q10.html /tmp/q02.html /tmp/tc14.html /tmp/tc7336.html
 
 Tạo ra:
     docs/index.html            trang chọn sổ tay (PWA, GitHub Pages)
     docs/qcvn06/index.html     sổ tay QCVN 06 trong PWA
     docs/qcvn10/index.html     sổ tay QCVN 10 trong PWA
+    docs/qcvn02/index.html     sổ tay QCVN 02 trong PWA
     docs/tcvn7568-14/index.html  sổ tay TCVN 7568-14 trong PWA
     docs/tcvn7336/index.html   sổ tay TCVN 7336 trong PWA
     so-tay-pccc.html           MỘT tệp HTML chứa tất cả sổ tay (mở trực tiếp trên điện thoại)
@@ -34,6 +36,10 @@ SO_TAY = [
      "can_cu": "QCVN 10:2025/BCA · kèm QCVN 13:2018/BXD (gara)",
      "mo_ta": "Báo cháy, chữa cháy tự động, họng nước trong nhà, cấp nước ngoài nhà, xe – bơm, phá dỡ, mặt nạ, loa. Tra theo công trình, dự án nhiều khối, gara ô tô, cơ sở – khu.",
      "nhan": "10"},
+    {"id": "qcvn02", "ten": "Sổ tay trạm bơm nước chữa cháy",
+     "can_cu": "QCVN 02:2020/BCA",
+     "mo_ta": "Vị trí, bố trí phòng bơm, chọn bơm, bơm dự phòng, bơm bù áp, động cơ điện, diesel, tủ điều khiển, đường ống, van, nghiệm thu, bảo dưỡng. Chọn bơm và cỡ ống, cài đặt áp lực, checklist hồ sơ.",
+     "nhan": "02"},
     {"id": "tcvn7568-14", "ten": "Sổ tay báo cháy — Thiết kế, lắp đặt",
      "can_cu": "TCVN 7568-14:2025",
      "mo_ta": "Vùng phát hiện cháy, chọn và bố trí đầu báo, khoảng cách đầu báo, nút ấn, còi, đèn, trung tâm báo cháy, cáp. Tính ắc quy dự phòng (Phụ lục C), checklist hồ sơ thiết kế.",

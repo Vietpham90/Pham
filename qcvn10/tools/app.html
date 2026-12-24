@@ -1346,6 +1346,8 @@ function ctReport() {
 <section class="rp-out"><h2>2. Kết quả tra cứu</h2>${body.innerHTML}</section>
 <footer class="rp-foot"><p>Phiếu lập tự động từ Sổ tay QCVN 10:2025/BCA (__VER__) lúc ${esc(day)}. Kết quả để tham khảo khi thiết kế; đối chiếu nguyên văn quy chuẩn trước khi dùng trong hồ sơ.</p><div class="rp-sign"><span>Người lập</span><span>Người kiểm tra</span></div></footer></div>`;
 }
+// Ứng dụng iOS (WKWebView): window.print và tải Blob không chạy — chuyển cho mã Swift qua messageHandlers.pccc
+const nativeBridge = () => { try { return window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.pccc || null; } catch (e) { return null; } };
 function setMsg(id, s) { const m = document.getElementById(id); if (m) m.textContent = s; }
 function ctPrint() {
   let host = document.getElementById("print-sheet");
@@ -1354,6 +1356,8 @@ function ctPrint() {
   document.body.classList.add("printing");
   const done = () => { document.body.classList.remove("printing"); host.innerHTML = ""; window.removeEventListener("afterprint", done); };
   window.addEventListener("afterprint", done);
+  const nb = nativeBridge();
+  if (nb) { window.ctPrintDone = done; try { nb.postMessage({ kind: "print", title: "Phiếu tra cứu PCCC — " + (ctV.ten || TI[ctV.id].n) }); } catch (e) { done(); setMsg("ctmsg", "Không mở được hộp thoại in."); } return; }
   setTimeout(() => { try { window.print(); } catch (e) { done(); setMsg("ctmsg", "Trình duyệt không cho in — dùng nút Tải phiếu (HTML)."); } }, 60);
 }
 function slugName(s) { return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[đĐ]/g, "d").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase().slice(0, 60); }
@@ -1367,6 +1371,8 @@ function ctReportFile() {
 }
 async function ctDownload() {
   const { html, filename } = ctReportFile();
+  const nb = nativeBridge();
+  if (nb) { try { nb.postMessage({ kind: "share", filename, html }); setMsg("ctmsg", "Chọn nơi lưu hoặc gửi phiếu " + filename); } catch (e) { setMsg("ctmsg", "Không chia sẻ được phiếu."); } return; }
   let dl = null;
   try { if (window.claude && window.claude.use) dl = await Promise.race([window.claude.use("downloads"), new Promise(r => setTimeout(() => r(null), 1500))]); } catch (e) { dl = null; }
   if (dl) {

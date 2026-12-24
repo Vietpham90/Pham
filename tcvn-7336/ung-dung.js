@@ -118,12 +118,14 @@ function traThongSo(o) {
   else if (o.a === 1) ghi.push("Bọt bội số nở thấp, trung bình chữa cháy theo diện tích: Bảng 1, CT1 nêu 15 min (phòng hạng A, B, C1) hoặc 10 min (hạng C2, C3). Kết quả ở đây dùng thời gian trong bảng.");
   if (o.g === "6" && o.a === 0) ghi.push("Kho cao su, nhựa: nước phải pha phụ gia thẩm thấu, hoặc dùng bọt bội số nở thấp (Bảng 2, CT2).");
   if (o.g === "1") ghi.push("Phòng kho trong nhà nhóm 1: tra theo nhóm 2 (Phụ lục A, CT3).");
-  if (o.h > 10) ghi.push("Phòng cao hơn 10 m: đầu phun phải có RTI nhỏ hơn 50 (m.s)⁰·⁵ (5.2.19).");
+  const rti = o.h > 10 ? "Phòng cao hơn 10 m" : o.g === "7" || o.g === "4.2" ? "Phòng có chất cháy chủ yếu là chất lỏng cháy, dễ cháy" : kho ? "Kho có tải trọng cháy từ 1400 MJ/m²" : "";
+  if (rti) ghi.push(rti + ": đầu phun phải có RTI nhỏ hơn 50 (m.s)⁰·⁵ (5.2.19).");
   const r = { i, q, s, st, t: b.t, lmax: b.l, src, ghi, v: q * b.t * 60 / 1000 };
   if (o.l != null) {
     if (o.l > b.l) r.canh = `Khoảng cách ${fmt(o.l, 2)} m vượt ${b.l} m cho phép của nhóm ${o.g} (Bảng 1).`;
     else if (o.l < 1.5) r.canh = `Khoảng cách ${fmt(o.l, 2)} m nhỏ hơn 1,5 m tối thiểu (5.2.22).`;
-    r.n = Math.ceil(st / (o.l * o.l) - 1e-9); r.qd = i * o.l * o.l;
+    r.n = Math.ceil(st / (o.l * o.l) - 1e-9); r.qd = i * o.l * o.l; r.qtb = q / r.n;
+    if (!r.canh && r.qtb > r.qd * (1 + 1e-9)) ghi.unshift(`Chỉ đủ cường độ thì chưa đủ lưu lượng: ${r.n} đầu phun × ${fmt(upTo(r.qd, 3), 3)} l/s = ${fmt(r.n * r.qd, 1)} l/s, nhỏ hơn ${fmt(upTo(q, 2), 2)} l/s tối thiểu. Phải tăng áp suất, hệ số K hoặc tính thêm đầu phun cùng phun để tổng lưu lượng đạt mức tối thiểu (B.1.9, B.3.1).`);
   }
   return r;
 }
@@ -178,7 +180,7 @@ function renderTS() {
       ${dong("Diện tích tính toán", fmt(r.s, 1) + " m²")}${dong("Thời gian phun", r.t + " min")}
       ${dong(+V("a") ? "Thể tích dung dịch bọt" : "Thể tích nước tối thiểu", fmt(upTo(r.v, 1), 1) + " m³")}
       ${dong("Khoảng cách đầu phun", "1,5 – " + r.lmax + " m")}${dong("Đến tường K0, K1", "≤ " + fmt(r.lmax / 2, 1) + " m")}${dong("Đến tường K2, K3", "≤ 1,2 m")}
-      ${r.n && !r.canh ? dong(`Số đầu phun tối thiểu trên ${fmt(r.st, 1)} m² (n ≥ S/L²)`, r.n) + dong("Lưu lượng cần tại một đầu phun (cường độ × L²)", fmt(upTo(r.qd, 3), 3) + " l/s") : ""}</dl>
+      ${r.n && !r.canh ? dong(`Số đầu phun tối thiểu trên ${fmt(r.st, 1)} m² (n ≥ S/L²)`, r.n) + dong("Lưu lượng một đầu phun để đủ cường độ (i × L²)", fmt(upTo(r.qd, 3), 3) + " l/s") + dong(`Bình quân mỗi đầu phun để đủ lưu lượng (${r.n} đầu phun)`, fmt(upTo(r.qtb, 3), 3) + " l/s") : ""}</dl>
       <p>Theo ${r.src}.</p>`) + (r.canh ? hop(" bad", `<p>${r.canh}</p>`) : "") + (r.ghi.length ? `<div class="lead ghi">${r.ghi.map(t => `<p>${t}</p>`).join("")}</div>` : "");
   });
 }
@@ -186,20 +188,21 @@ function renderTS() {
 /* ---------- Đầu phun, đường ống (Phụ lục B) ---------- */
 const KQD = 60 * 10 * Math.sqrt(.1); // K [l/min.bar^0,5] → K [l/(s.MPa^0,5)] của công thức q = 10K√P
 const KT = [["Thép dẫn khí và nước", [[15, 21.3, 2.5, .18], [20, 26.8, 2.5, .926], [25, 33.5, 2.8, 3.65], [32, 42.3, 2.8, 16.5], [40, 48, 3, 34.5], [50, 60, 3, 135], [65, 75.5, 3.2, 517], [80, 88.5, 3.5, 1262], [90, 101, 3.5, 2725], [100, 114, 4, 5205], [125, 140, 4, 16940], [150, 165, 4, 43000]]],
-  ["Thép hàn điện", [[15, 18, 2, .0755], [20, 25, 2, .75], [25, 32, 2.2, 3.44], [32, 40, 2.2, 13.97], [40, 45, 2.2, 28.7], [50, 57, 2.5, 110], [65, 76, 2.8, 572], [80, 89, 2.8, 1429], [100, 108, 2.8, 4322], [100, 114, 2.8, 5872], [125, 133, 3.2, 13530], [125, 140, 3.2, 18070], [150, 159, 3.2, 36920], [200, 219, 4, 209900], [250, 273, 4, 711300], [300, 325, 4, 1856000], [350, 377, 5, 4062000]]]];
-const ONG = []; KT.forEach(([t, a]) => a.forEach(p => ONG.push({ t, dn: p[0], od: p[1], e: p[2], k: p[3] })));
+  ["Thép hàn điện", [[15, 18, 2, .0755], [20, 25, 2, .75], [25, 32, 2.2, 3.44], [32, 40, 2.2, 13.97], [40, 45, 2.2, 28.7], [50, 57, 2.5, 110], [65, 76, 2.8, 572], [80, 89, 2.8, 1429], [100, 108, 2.8, 4322], [100, 108, 3, 4231], [100, 114, 2.8, 5872], [100, 114, 3, 5757], [125, 133, 3.2, 13530], [125, 133, 3.5, 13190], [125, 140, 3.2, 18070], [150, 152, 3.2, 28690], [150, 159, 3.2, 36920], [150, 159, 4, 34880], [200, 219, 4, 209900], [250, 273, 4, 711300], [300, 325, 4, 1856000], [350, 377, 5, 4062000]]]];
+const ONG = []; KT.forEach(([t, a]) => a.forEach(p => ONG.push({ t, dn: p[0], od: p[1], e: p[2], k: p[3], id: p[1] + "x" + p[2] + (t.includes("hàn") ? "h" : "") })));
 const dauPhun = (i, l, k, pmin) => { const K = k / KQD, qc = i * l * l, pc = (qc / (10 * K)) ** 2, p = Math.max(pc, pmin || 0); return { K, qc, pc, p, q: 10 * K * Math.sqrt(p) }; };
 const doanOng = (o, q, l) => { const d = o.od - 2 * o.e; return { d, v: 4 * q / 1000 / (Math.PI * (d / 1000) ** 2), dp: q * q * l / (100 * o.k) }; };
 
 function renderTL() {
   setHeader("Tính nhanh đầu phun, đường ống"); setNav("thuy-luc");
-  const v = Object.assign({ i: "0,12", ld: "3,5", kk: "80", pm: "", q: "30", o: "8", lo: "20", loai: "10" }, store.get("tl", {}));
+  const v = Object.assign({ i: "0,12", ld: "3,5", kk: "80", pm: "", q: "30", o: "114x4", lo: "20", loai: "10" }, store.get("tl", {}));
+  if (!ONG.some(x => x.id === v.o)) v.o = "114x4"; // bản 1.0 lưu số thứ tự
   view.innerHTML = `<h2 class="sec">Tính nhanh theo Phụ lục B</h2>
     <p class="label">Đầu phun chủ đạo</p>
     <div class="form">${fIn("i", "Cường độ phun yêu cầu", "l/s.m², Bảng 1, 2, 3", v.i)}${fIn("ld", "Khoảng cách đầu phun L", "m", v.ld)}${fIn("kk", "Hệ số K theo catalogue", "l/min.bar⁰·⁵: 80, 115, 160…", v.kk)}${fIn("pm", "Áp suất tối thiểu của hãng", "MPa, để trống nếu không xét", v.pm)}</div><div id="kq1"></div>
     <div class="ct" tabindex="0" role="group" aria-label="Công thức">q = 10·K·√P ; q ≥ i·L² ; K = K<sub>catalogue</sub> / 189,7</div>
     <p class="label">Một đoạn ống</p>
-    <div class="form">${fIn("q", "Lưu lượng Q", "l/s", v.q)}${fIn("lo", "Chiều dài đoạn ống", "m", v.lo)}${fSel("o", "Đường ống (Bảng B.2)", "DN, đường kính ngoài × độ dày", v.o, ONG.map((o, n) => [n, `DN ${o.dn} (${fmt(o.od, 1)} × ${fmt(o.e, 1)}) ${o.t.toLowerCase()}`]))}${fSel("loai", "Vị trí ống", "Giới hạn vận tốc B.1.9", v.loai, [["10", "Ống cấp, ống chính, ống nhánh (10 m/s)"], ["2.8", "Ống hút (2,8 m/s)"]])}</div><div id="kq2"></div>
+    <div class="form">${fIn("q", "Lưu lượng Q", "l/s", v.q)}${fIn("lo", "Chiều dài đoạn ống", "m", v.lo)}${fSel("o", "Đường ống (Bảng B.2)", "DN, đường kính ngoài × độ dày", v.o, ONG.map(o => [o.id, `DN ${o.dn} (${fmt(o.od, 1)} × ${fmt(o.e, 1)}) ${o.t.toLowerCase()}`]))}${fSel("loai", "Vị trí ống", "Giới hạn vận tốc B.1.9", v.loai, [["10", "Ống cấp, ống chính, ống nhánh (10 m/s)"], ["2.8", "Ống hút (2,8 m/s)"]])}</div><div id="kq2"></div>
     <div class="ct" tabindex="0" role="group" aria-label="Công thức">v = 4Q / (π·d²) ; ΔP = Q²·L / (100·K<sub>T</sub>)</div>
     <p class="disclaimer">Công cụ tính từng đầu phun, từng đoạn ống để kiểm tra nhanh. Tính cả mạng (nhiều nhánh, vòng, chọn bơm) phải làm đủ các bước của Phụ lục B.</p>`;
   const V = k => view.querySelector(`[data-k="${k}"]`).value;
@@ -209,11 +212,11 @@ function renderTL() {
     else {
       const r = dauPhun(a.i, a.ld, a.kk, a.pm);
       b1.innerHTML = hop(r.p > 1 ? " bad" : "", `<dl>${dong("Lưu lượng cần (i × L²)", fmt(upTo(r.qc, 3), 3) + " l/s")}${dong("Áp suất cần tại đầu phun", fmt(upTo(r.pc, 4), 4) + " MPa", 1)}${dong("Áp suất tính toán", fmt(upTo(r.p, 4), 4) + " MPa (" + fmt(upTo(r.p * 10, 2), 2) + " bar)")}${dong("Lưu lượng đầu phun q", fmt(upTo(r.q, 3), 3) + " l/s", 1)}${dong("K theo TCVN 7336", fmt(r.K, 4))}</dl>` +
-        (r.p > 1 ? "<p>Áp suất vượt 1 MPa cho phép tại đầu phun (5.1.4). Chọn K lớn hơn hoặc giảm khoảng cách.</p>" : "") + (a.ld > 4 ? "<p>Khoảng cách vượt 4 m, lớn nhất trong Bảng 1.</p>" : a.ld < 1.5 ? "<p>Khoảng cách nhỏ hơn 1,5 m tối thiểu (5.2.22).</p>" : ""));
+        (r.p > 1 ? "<p>Áp suất vượt 1 MPa cho phép tại đầu phun (5.1.4). Chọn K lớn hơn hoặc giảm khoảng cách.</p>" : "") + "<p>Đây là áp suất để đủ cường độ. Tổng lưu lượng các đầu phun trên diện tích tính toán còn phải đạt lưu lượng tối thiểu ở Bảng 1, 2, 3 (B.3.1).</p>" + (a.ld > 4 ? "<p>Khoảng cách vượt 4 m, lớn nhất trong Bảng 1.</p>" : a.ld < 1.5 ? "<p>Khoảng cách nhỏ hơn 1,5 m tối thiểu (5.2.22).</p>" : ""));
     }
     const c = docO([["q", "lưu lượng", 1], ["lo", "chiều dài", 1]]), b2 = document.getElementById("kq2");
     if (c.err) { b2.innerHTML = hop(" bad", `<p>${c.err}</p>`); return; }
-    const lim = +V("loai"), o = ONG[+V("o")] || ONG[0], r = doanOng(o, c.q, c.lo), ok = r.v <= lim;
+    const lim = +V("loai"), o = ONG.find(x => x.id === V("o")), r = doanOng(o, c.q, c.lo), ok = r.v <= lim;
     b2.innerHTML = hop(ok ? "" : " bad", `<dl>${dong("Đường kính trong", fmt(r.d, 1) + " mm")}${dong("Vận tốc", fmt(upTo(r.v, 2), 2) + " m/s", 1)}${dong("Tổn thất dọc đường", fmt(upTo(r.dp, 4), 4) + " MPa", 1)}${dong("Kèm 20 % tổn thất cục bộ (B.3.13)", fmt(upTo(r.dp * 1.2, 4), 4) + " MPa")}</dl><p>${ok ? `Đạt giới hạn ${fmt(lim, 1)} m/s.` : `Vượt giới hạn ${fmt(lim, 1)} m/s: tăng đường kính ống.`}</p>`);
   });
 }
@@ -237,9 +240,12 @@ function snippet(txt, words) {
   const a = Math.max(0, pos - 50), b = Math.min(txt.length, a + 170);
   return hl((a > 0 ? "…" : "") + txt.slice(a, b) + (b < txt.length ? "…" : ""), words);
 }
+// Từ thường gọi → từ dùng trong tiêu chuẩn; tách số và đơn vị viết liền ("20m" → "20 m").
+const GOI = [[/\b(bai|nha|ham|cho) (do|dau|de|giu) xe\b|\bham xe\b/g, "gara"], [/\b(nha|phan) xuong\b/g, "san xuat"], [/\bxuong (?=(may|go|det|in|nhua|giay|san xuat)\b)/g, "san xuat "], [/\bsan xuat san xuat\b/g, "san xuat"], [/(\d)(mm|mpa|min|m|l)\b/g, "$1 $2"]];
+const chuan = q => GOI.reduce((s, [a, b]) => s.replace(a, b), fold(q));
 function renderSearch(q) {
   setHeader(""); setNav("");
-  const words = fold(q).split(/\s+/).filter(Boolean), cum = words.join(" ");
+  const words = chuan(q).split(/\s+/).filter(Boolean), cum = words.join(" ");
   const res = IDX.map(e => {
     let sc = 0;
     for (const w of words) { const t = e.ft.includes(w), x = e.fx.includes(w); if (!t && !x) return null; sc += t ? 3 : 1; }
@@ -252,8 +258,10 @@ function renderSearch(q) {
 
 /* ---------- Điều hướng ---------- */
 function route() {
-  const id = decodeURIComponent(location.hash.slice(1));
-  if (qEl.value.trim() && !id) return renderSearch(qEl.value.trim());
+  let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  const cu = !id && history.state && history.state.q; // quay lại danh sách kết quả tìm
+  if (cu) { qEl.value = cu; clearQ.hidden = false; return renderSearch(cu); }
+  qEl.value = ""; clearQ.hidden = true;
   if (id === "tra-thong-so") renderTS();
   else if (id === "thuy-luc") renderTL();
   else if (SECS.find(s => s.id === id)) renderSec(SECS.find(s => s.id === id));
@@ -262,9 +270,11 @@ function route() {
   window.scrollTo(0, 0);
 }
 function go(id) {
+  const q = qEl.value.trim();
+  if (id !== "home" && !location.hash) history.replaceState(q ? { q } : null, "", location.pathname + location.search);
   qEl.value = ""; clearQ.hidden = true;
   const h = id === "home" ? "" : "#" + id;
-  if (location.hash === h) route();
+  if (h && location.hash === h) route();
   else if (!h) { history.pushState(null, "", location.pathname + location.search); route(); }
   else location.hash = h;
 }
@@ -275,8 +285,8 @@ window.addEventListener("beforeprint", () => document.querySelectorAll("details.
 window.addEventListener("popstate", route);
 qEl.addEventListener("input", () => {
   const q = qEl.value.trim(); clearQ.hidden = !qEl.value;
-  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  if (location.hash || history.state) history.replaceState(null, "", location.pathname + location.search);
   if (q) renderSearch(q); else renderHome();
 });
-clearQ.addEventListener("click", () => { qEl.value = ""; clearQ.hidden = true; renderHome(); qEl.focus(); });
+clearQ.addEventListener("click", () => { qEl.value = ""; clearQ.hidden = true; history.replaceState(null, "", location.pathname + location.search); renderHome(); qEl.focus(); });
 route();

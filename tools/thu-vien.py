@@ -181,7 +181,7 @@ def trang_chon(pwa, nhung=None):
   }"""
     sw = SW_REG.replace("%SW%", "sw.js") if pwa else ""
     # Bản một tệp (desktop, iOS, mở trực tiếp): mở trang hướng dẫn trên GitHub Pages bằng trình duyệt
-    hd_href = 'href="huong-dan/"' if pwa else 'href="https://vietpham90.github.io/Pham/huong-dan/" target="_blank" rel="noopener"'
+    hd_href = 'href="huong-dan/"' if pwa else 'href="https://vietpham90.github.io/Pham/docs/huong-dan/" target="_blank" rel="noopener"'
     return f"""<!doctype html>
 <html lang="vi">
 <head>

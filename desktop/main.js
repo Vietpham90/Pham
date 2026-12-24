@@ -4,7 +4,7 @@ const path = require("path");
 const fs = require("fs");
 
 const PAGE = path.join(__dirname, "app", "index.html");
-const WEB = "https://vietpham90.github.io/Pham/";
+const WEB = "https://vietpham90.github.io/Pham/docs/";
 const RELEASES = "https://github.com/Vietpham90/Pham/releases/tag/desktop-latest";
 
 if (!app.requestSingleInstanceLock()) app.quit();

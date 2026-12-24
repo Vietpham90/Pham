@@ -10,10 +10,12 @@ Repo gồm năm sổ tay, **gộp chung trong một ứng dụng**: khi mở, tr
 
 ## Ứng dụng chung
 
+**Địa chỉ ứng dụng (cài lên màn hình điện thoại):** https://vietpham90.github.io/Pham/docs/ — GitHub Pages đang đăng từ thư mục gốc repo, nên ứng dụng nằm dưới `docs/`; `index.html` ở thư mục gốc tự chuyển `…/Pham/` sang `…/Pham/docs/`. Hướng dẫn cài: https://vietpham90.github.io/Pham/docs/huong-dan/
+
 | Tệp / thư mục | Nội dung |
 | --- | --- |
 | `docs/index.html` | Trang chọn sổ tay (PWA, GitHub Pages). Sổ tay nằm ở `docs/qcvn06/`, `docs/qcvn10/`, `docs/qcvn02/`, `docs/tcvn7568-14/` và `docs/tcvn7336/`, dùng chung `docs/sw.js` và `docs/manifest.webmanifest` |
-| `docs/huong-dan/` | Hướng dẫn đưa sổ tay ra màn hình điện thoại iPhone, iPad, Android (có mã QR): https://vietpham90.github.io/Pham/huong-dan/ |
+| `docs/huong-dan/` | Hướng dẫn đưa sổ tay ra màn hình điện thoại iPhone, iPad, Android (có mã QR): https://vietpham90.github.io/Pham/docs/huong-dan/ |
 | `so-tay-pccc.html` | **Một tệp HTML chứa cả năm sổ tay**, mở trực tiếp bằng trình duyệt điện thoại |
 | `desktop/` | Ứng dụng desktop Windows, macOS, Linux — xem mục [Ứng dụng desktop](#ứng-dụng-desktop-windows-macos-linux) |
 | `ios/` | Ứng dụng iOS chung (đóng gói `so-tay-pccc.html`) — xem `ios/README.md` |

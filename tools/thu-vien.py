@@ -54,7 +54,7 @@ LIB_KEY = "sotay-thu-vien-gan-nhat"
 
 
 def _logo(n):
-    """Logo BTN (tools/logo/logo-btn.png, nền trong suốt) thu về n×n px, nhúng dạng data URI WebP."""
+    """Logo BTN (tools/logo/logo-btn.png: khiên trên đĩa trắng, tạo bằng tools/logo/tao-bieu-tuong.py) thu về n×n px, nhúng dạng data URI WebP."""
     import base64, io
     from PIL import Image
     im = Image.open(ROOT / "tools/logo/logo-btn.png").convert("RGBA").resize((n, n), Image.LANCZOS)
@@ -70,7 +70,7 @@ NUT = """<style>
 .lib-btn { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px; border-radius: 8px;
   border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.12); color: inherit; font: inherit; font-size: 13px; font-weight: 700;
   text-decoration: none; cursor: pointer; white-space: nowrap; }
-.lib-btn .lb-logo { width: 26px; height: 26px; flex: none; margin-left: -6px; border-radius: 50%; background: #111; box-shadow: 0 0 0 1.5px #fff; }
+.lib-btn .lb-logo { width: 26px; height: 26px; flex: none; margin-left: -6px; border-radius: 50%; }
 /* Màn hình hẹp: chỉ còn biểu tượng để tiêu đề không bị ép xuống nhiều dòng */
 @media (max-width: 400px) { .lib-btn { width: 40px; height: 40px; padding: 0; justify-content: center; border: 0; background: transparent; } .lib-btn .lb-logo { width: 36px; height: 36px; margin: 0; } .lib-btn .lb-t { display: none; } }
 @media print { .lib-btn { display: none !important; } }
@@ -215,7 +215,7 @@ body {{ font-family: var(--sans); font-size: 15px; line-height: 1.55; -webkit-te
 .wrap {{ max-width: 760px; margin: 0 auto; }}
 header {{ background: var(--fire); color: #fff; padding-top: calc(env(safe-area-inset-top, 0px) + 18px); padding-bottom: 20px; }}
 .dau {{ display: flex; align-items: center; gap: 12px; }}
-.logo {{ width: 64px; height: 64px; flex: none; border-radius: 50%; background: #111; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0,0,0,.35); }}
+.logo {{ width: 64px; height: 64px; flex: none; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,.3); }}
 header h1 {{ margin: 0; font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }}
 header p {{ margin: 6px 0 0; font-size: 13.5px; opacity: .9; }}
 main {{ padding-top: 18px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }}
@@ -247,7 +247,7 @@ ul {{ list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }}
 </head>
 <body>
 <header class="gutter"><div class="wrap">
-  <div class="dau"><img class="logo" src="{LOGO_LON}" alt="Logo BTN Design" width="64" height="64"><h1>Sổ tay PCCC</h1></div>
+  <div class="dau"><img class="logo" src="{LOGO_LON}" alt="Logo FIRE BTN – Bắc Trung Nam PCCC" width="64" height="64"><h1>Sổ tay PCCC</h1></div>
   <p>Chọn sổ tay để tra cứu. Trong mỗi sổ tay, bấm nút <b>Sổ tay</b> (logo BTN) ở góc phải thanh đầu để đổi sang sổ tay khác.</p>
 </div></header>
 <main class="gutter"><div class="wrap">

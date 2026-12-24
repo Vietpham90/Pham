@@ -38,12 +38,23 @@ const eq = (t, a, b) => { const x = JSON.stringify(a) === JSON.stringify(b); x ?
   eq("đầu phun", [tron(s[0].qc, 3), tron(s[0].p, 4), s[1].p], [1.47, .1216, .05]);
   eq("ống DN100", [tron(s[2].v, 2), tron(s[2].dp, 4)], [3.4, .0346]);
   eq("nhập số", await p.evaluate(() => ["1.200", "0,35", "0.350", "abc", "", "-3", "1.234,5"].map(x => { const v = num(x); return v !== v ? "NaN" : v; })), [1200, .35, .35, "NaN", null, "NaN", 1234.5]);
+  // đủ cường độ nhưng thiếu lưu lượng phải cảnh báo; RTI theo 5.2.19; đủ ống Bảng B.2
+  r = await T({ g: "2", a: 0, h: 4, tt: null, l: 4, tai: 0 }); eq("bình quân đầu phun", [r.n, tron(r.qd, 2), r.qtb, /15,4 l\/s, nhỏ hơn 30/.test(r.ghi[0])], [8, 1.92, 3.75, true]);
+  r = await T({ g: "3", a: 0, h: 4, tt: 9, l: 1.5, tai: 0 }); eq("bình quân khi giảm K", [r.n, r.q, tron(r.qtb, 3)], [4, 4.5, 1.125]);
+  const rti = async o => (await T(o)).ghi.filter(x => x.includes("RTI")).length;
+  eq("RTI", [await rti({ g: "7", a: 1, h: 6, hx: 1 }), await rti({ g: "4.2", a: 1, h: 6 }), await rti({ g: "5", a: 0, h: 6, hx: 1 }), await rti({ g: "2", a: 0, h: 11 }), await rti({ g: "2", a: 0, h: 10 })], [1, 1, 1, 1, 0]);
+  eq("ống B.2", await p.evaluate(() => [ONG.length, new Set(ONG.map(o => o.id)).size, SECS[7].subs.filter(x => x.t.includes("Bảng B.2")).reduce((n, x) => n + x.html.split("<tr>").length - 2, 0)]), [34, 34, 34]);
   // giao diện
   const rong = async t => eq("tràn ngang " + t, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   const ids = await p.evaluate(() => ["home", "tra-thong-so", "thuy-luc", ...SECS.map(s => s.id), ...SECS.flatMap(s => s.subs.map(x => x.id))]);
   for (const w of [320, 390, 1024]) { await p.setViewportSize({ width: w, height: 844 }); for (const id of ids) { await p.evaluate(i => go(i), id); await p.waitForTimeout(5); await rong(w + " " + id); } }
   await p.setViewportSize({ width: 390, height: 844 });
   for (const [q, m] of [["gara", "m2-"], ["cach tuong", "m4-"], ["may mac", "m2-"], ["REI 45", "m7-"], ["1200", "m4-"], ["K80", "m8-2"], ["zzz", ""]]) { await p.fill("#q", q); const g = await p.$$eval(".hit", a => a.map(x => x.dataset.go)); eq("tìm " + q, m ? g.some(x => x.startsWith(m)) : g.length === 0, true); }
+  for (const [q, m] of [["bãi đỗ xe", "m2-2"], ["xưởng may", "m2-"], ["20m", "m4-"], ["hướng xuống", "m4-"]]) { await p.fill("#q", q); eq("tìm " + q, (await p.$$eval(".hit", a => a.map(x => x.dataset.go))).some(x => x.startsWith(m)), true); }
+  await p.fill("#q", "gara"); await p.click(".hit"); await p.waitForSelector("h2.sec"); eq("mở kết quả thì xóa ô tìm", await p.inputValue("#q"), ""); await p.goBack(); await p.waitForSelector(".hit"); eq("quay lại kết quả tìm", await p.inputValue("#q"), "gara");
+  await p.click('[data-nav="home"]'); eq("về mục lục sau khi tìm", [await p.locator(".hit").count(), await p.locator(".toc").count(), await p.inputValue("#q")], [0, 1, ""]);
+  await p.evaluate(() => { location.hash = "%"; }); await p.waitForTimeout(50); eq("địa chỉ hỏng về mục lục", await p.locator(".toc").count(), 1);
+  await p.evaluate(() => { store.set("tl", { o: "8" }); go("thuy-luc"); }); eq("số liệu lưu từ bản 1.0", await p.inputValue("#f-o"), "114x4");
   await p.evaluate(() => go(CK_ID)); await p.check("input[data-ck]"); await p.reload(); eq("checklist lưu", await p.isChecked("input[data-ck]"), true);
   await p.evaluate(() => go("tra-thong-so")); await p.selectOption("#f-g", "5"); await p.fill("#f-h", "abc"); eq("báo lỗi", await p.isVisible(".res.bad"), true);
   await p.fill("#f-h", "12"); await p.reload(); eq("nhớ số liệu", await p.inputValue("#f-h"), "12");

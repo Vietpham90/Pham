@@ -2,7 +2,7 @@
 import html, json, pathlib, re, sys
 D = pathlib.Path(__file__).resolve().parent.parent / "tcvn-7336"
 out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else D / "so-tay-tcvn-7336.html"
-VER = {"so": "1.0", "ngay": "22/12/2026"}
+VER = {"so": "1.1", "ngay": "23/12/2026"}
 SVG = {f"@@{m[1]}@@": m[2].strip() for m in re.finditer(r"<!--(SVG\d)-->(.*?)(?=<!--SVG|\Z)", (D / "so-do.html").read_text(), re.S)}
 
 def inl(s):

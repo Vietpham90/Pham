@@ -1,4 +1,4 @@
-# Đóng gói ứng dụng desktop "Sổ tay PCCC" cho Windows, macOS, Linux và đăng lên Releases (thẻ desktop-latest).
+# Đóng gói ứng dụng desktop "Sổ tay PCCC" cho Windows, Linux và đăng lên Releases (thẻ desktop-latest).
 # Chạy khi so-tay-pccc.html hoặc thư mục desktop/ thay đổi, hoặc bấm "Run workflow" trong tab Actions.
 name: Ung dung desktop
 
@@ -25,8 +25,6 @@ jobs:
         include:
           - os: windows-latest
             target: --win
-          - os: macos-latest
-            target: --mac
           - os: ubuntu-latest
             target: --linux
     runs-on: ${{ matrix.os }}
@@ -53,13 +51,12 @@ jobs:
           if-no-files-found: error
           path: |
             desktop/dist/*.exe
-            desktop/dist/*.dmg
             desktop/dist/*.AppImage
 
   release:
     needs: build
-    # Chỉ đăng bản từ nhánh làm việc chính hoặc nhánh mặc định. Vẫn đăng khi một máy (thường là macOS, hay
-    # hết máy chạy) không xong: các tệp của lần trước cho máy đó được giữ lại trên Releases.
+    # Chỉ đăng bản từ nhánh làm việc chính hoặc nhánh mặc định. Vẫn đăng khi một máy (hết máy chạy)
+    # không xong: các tệp của lần trước cho máy đó được giữ lại trên Releases.
     if: ${{ !cancelled() && (github.ref_name == 'claude/loving-ramanujan-j119vx' || github.ref_name == github.event.repository.default_branch) }}
     runs-on: ubuntu-latest
     steps:
@@ -80,12 +77,9 @@ jobs:
           | --- | --- |
           | Windows (cài đặt, có biểu tượng ngoài màn hình desktop) | `SoTayPCCC-Setup-Windows.exe` |
           | Windows (không cần cài, chạy thẳng) | `SoTayPCCC-Portable-Windows.exe` |
-          | macOS chip Apple (M1 trở lên) | `SoTayPCCC-macOS-arm64.dmg` |
-          | macOS chip Intel | `SoTayPCCC-macOS-x64.dmg` |
           | Linux | `SoTayPCCC-Linux-x86_64.AppImage` |
 
           **Windows:** nếu hiện "Windows đã bảo vệ máy tính của bạn", bấm **Thông tin thêm → Vẫn chạy** (ứng dụng chưa ký số).
-          **macOS:** kéo ứng dụng vào Applications; lần đầu bấm chuột phải vào ứng dụng → **Mở** → **Mở**.
           NOTES
           if [ -z "$(ls -A out 2>/dev/null)" ]; then echo "Không có tệp nào được đóng gói"; exit 1; fi
           if gh release view desktop-latest --repo "$REPO" >/dev/null 2>&1; then

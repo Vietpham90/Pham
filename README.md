@@ -17,7 +17,7 @@ Repo gồm năm sổ tay, **gộp chung trong một ứng dụng**: khi mở, tr
 | `docs/index.html` | Trang chọn sổ tay (PWA, GitHub Pages). Sổ tay nằm ở `docs/qcvn06/`, `docs/qcvn10/`, `docs/qcvn02/`, `docs/tcvn7568-14/` và `docs/tcvn7336/`, dùng chung `docs/sw.js` và `docs/manifest.webmanifest` |
 | `docs/huong-dan/` | Hướng dẫn đưa sổ tay ra màn hình điện thoại iPhone, iPad, Android (có mã QR): https://vietpham90.github.io/Pham/docs/huong-dan/ |
 | `so-tay-pccc.html` | **Một tệp HTML chứa cả năm sổ tay**, mở trực tiếp bằng trình duyệt điện thoại |
-| `desktop/` | Ứng dụng desktop Windows, macOS, Linux — xem mục [Ứng dụng desktop](#ứng-dụng-desktop-windows-macos-linux) |
+| `desktop/` | Ứng dụng desktop Windows, Linux — xem mục [Ứng dụng desktop](#ứng-dụng-desktop-windows-linux) |
 | `ios/` | Ứng dụng iOS chung (đóng gói `so-tay-pccc.html`) — xem `ios/README.md` |
 | `tools/thu-vien.py` | Script gộp; muốn thêm sổ tay mới thì thêm một dòng vào danh sách `SO_TAY` |
 
@@ -55,7 +55,7 @@ Kiểm thử ứng dụng chung (trang chọn, năm sổ tay, nút Sổ tay, ch�
 node tools/test-thu-vien.js
 ```
 
-## Ứng dụng desktop (Windows, macOS, Linux)
+## Ứng dụng desktop (Windows, Linux)
 
 Ứng dụng **Sổ tay PCCC** chạy trên máy tính, có biểu tượng ngoài màn hình desktop, gồm cả năm sổ tay, chạy không cần mạng. Tải bản cài ở trang [Releases → desktop-latest](https://github.com/Vietpham90/Pham/releases/tag/desktop-latest):
 
@@ -63,12 +63,11 @@ node tools/test-thu-vien.js
 | --- | --- |
 | Windows, cài đặt (tạo biểu tượng ngoài desktop và trong Start) | `SoTayPCCC-Setup-Windows.exe` |
 | Windows, không cần cài | `SoTayPCCC-Portable-Windows.exe` |
-| macOS chip Apple / chip Intel | `SoTayPCCC-macOS-arm64.dmg` / `SoTayPCCC-macOS-x64.dmg` |
 | Linux | `SoTayPCCC-Linux-x86_64.AppImage` |
 
-Ứng dụng chưa ký số: Windows hiện “Windows đã bảo vệ máy tính của bạn” thì bấm **Thông tin thêm → Vẫn chạy**; macOS lần đầu bấm chuột phải vào ứng dụng → **Mở**.
+Ứng dụng chưa ký số: Windows hiện “Windows đã bảo vệ máy tính của bạn” thì bấm **Thông tin thêm → Vẫn chạy**. Không dựng bản macOS (máy Mac dùng bản web, xem đầu trang).
 
-Mã nguồn ở `desktop/` (Electron): `main.js` mở bản một tệp `so-tay-pccc.html`, menu tiếng Việt (In, phóng to chữ, về trang chọn sổ tay), nhớ kích thước cửa sổ, liên kết ngoài mở bằng trình duyệt. Mỗi lần đẩy thay đổi `so-tay-pccc.html` hoặc `desktop/`, GitHub Actions (`.github/workflows/desktop.yml`) tự đóng gói trên Windows, macOS, Linux và thay bản ở Releases. Chạy thử trên máy có Node.js:
+Mã nguồn ở `desktop/` (Electron): `main.js` mở bản một tệp `so-tay-pccc.html`, menu tiếng Việt (In, phóng to chữ, về trang chọn sổ tay), nhớ kích thước cửa sổ, liên kết ngoài mở bằng trình duyệt. Mỗi lần đẩy thay đổi `so-tay-pccc.html` hoặc `desktop/`, GitHub Actions (`.github/workflows/desktop.yml`) tự đóng gói trên Windows, Linux và thay bản ở Releases. Chạy thử trên máy có Node.js:
 
 ```bash
 cd desktop && npm ci && npm start

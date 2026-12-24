@@ -52,14 +52,27 @@ SO_TAY = [
 
 LIB_KEY = "sotay-thu-vien-gan-nhat"
 
+
+def _logo(n):
+    """Logo BTN (tools/logo/logo-btn.png, nền trong suốt) thu về n×n px, nhúng dạng data URI WebP."""
+    import base64, io
+    from PIL import Image
+    im = Image.open(ROOT / "tools/logo/logo-btn.png").convert("RGBA").resize((n, n), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, "WEBP", quality=86, method=6)
+    return "data:image/webp;base64," + base64.b64encode(b.getvalue()).decode()
+
+
+LOGO_NHO = _logo(96)    # nút Sổ tay trong từng sổ tay
+LOGO_LON = _logo(192)   # thanh đầu trang chọn
+
 # Nút "Sổ tay" chèn vào thanh đầu của từng sổ tay. MODE: "link" (PWA: về ../) hoặc "reload" (bản một tệp).
 NUT = """<style>
 .lib-btn { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px; border-radius: 8px;
   border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.12); color: inherit; font: inherit; font-size: 13px; font-weight: 700;
   text-decoration: none; cursor: pointer; white-space: nowrap; }
-.lib-btn svg { width: 16px; height: 16px; flex: none; }
+.lib-btn .lb-logo { width: 26px; height: 26px; flex: none; margin-left: -6px; border-radius: 50%; background: #111; box-shadow: 0 0 0 1.5px #fff; }
 /* Màn hình hẹp: chỉ còn biểu tượng để tiêu đề không bị ép xuống nhiều dòng */
-@media (max-width: 400px) { .lib-btn { width: 40px; height: 40px; padding: 0; justify-content: center; } .lib-btn svg { width: 20px; height: 20px; } .lib-btn .lb-t { display: none; } }
+@media (max-width: 400px) { .lib-btn { width: 40px; height: 40px; padding: 0; justify-content: center; border: 0; background: transparent; } .lib-btn .lb-logo { width: 36px; height: 36px; margin: 0; } .lib-btn .lb-t { display: none; } }
 @media print { .lib-btn { display: none !important; } }
 </style>
 <script>
@@ -73,7 +86,7 @@ NUT = """<style>
     a.className = "lib-btn";
     a.setAttribute("aria-label", "Sổ tay: chọn sổ tay khác");
     a.title = "Sổ tay: chọn sổ tay khác";
-    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h4v18H6a2 2 0 0 1-2-2z"/><path d="M14 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4z"/></svg><span class="lb-t">Sổ tay</span>';
+    a.innerHTML = '<img class="lb-logo" src="%LOGO%" alt="" width="26" height="26"><span class="lb-t">Sổ tay</span>';
     if (MODE === "link") a.href = "../";
     else { a.type = "button"; a.addEventListener("click", function () { try { sessionStorage.removeItem("%KEY%-mo"); } catch (e) {} location.hash = ""; location.reload(); }); }
     brand.appendChild(a);
@@ -114,7 +127,7 @@ def trang_so_tay(src, sid, mode, pwa):
         return trang_day_du(src, sid, mode, pwa)
     head_end = src.index("</style>") + len("</style>")
     head, body = src[:head_end], src[head_end:]
-    nut = NUT.replace("%MODE%", mode).replace("%ID%", sid).replace("%KEY%", LIB_KEY)
+    nut = NUT.replace("%MODE%", mode).replace("%ID%", sid).replace("%KEY%", LIB_KEY).replace("%LOGO%", LOGO_NHO)
     extra = (PWA_HEAD + "\n") if pwa else ""
     sw = SW_REG.replace("%SW%", "../sw.js") if pwa else ""
     return ("<!doctype html>\n<html lang=\"vi\">\n<head>\n" + BASE_META + "\n" + extra + head + "\n" + EXTRA_CSS +
@@ -125,7 +138,7 @@ def trang_day_du(src, sid, mode, pwa):
     """Sổ tay đã là một tài liệu HTML đầy đủ (vd TCVN 7336): bỏ nút thư viện có sẵn, chèn nút và PWA."""
     src = re.sub(r'<style>\n\.lib-btn .*?</script>\n', "", src, flags=re.S)
     assert "lib-btn" not in src, sid
-    nut = NUT.replace("%MODE%", mode).replace("%ID%", sid).replace("%KEY%", LIB_KEY)
+    nut = NUT.replace("%MODE%", mode).replace("%ID%", sid).replace("%KEY%", LIB_KEY).replace("%LOGO%", LOGO_NHO)
     if pwa:
         src = src.replace("</head>", PWA_HEAD + "\n</head>", 1)
     sw = SW_REG.replace("%SW%", "../sw.js") if pwa else ""
@@ -201,6 +214,8 @@ body {{ font-family: var(--sans); font-size: 15px; line-height: 1.55; -webkit-te
 .gutter {{ padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }}
 .wrap {{ max-width: 760px; margin: 0 auto; }}
 header {{ background: var(--fire); color: #fff; padding-top: calc(env(safe-area-inset-top, 0px) + 18px); padding-bottom: 20px; }}
+.dau {{ display: flex; align-items: center; gap: 12px; }}
+.logo {{ width: 64px; height: 64px; flex: none; border-radius: 50%; background: #111; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0,0,0,.35); }}
 header h1 {{ margin: 0; font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }}
 header p {{ margin: 6px 0 0; font-size: 13.5px; opacity: .9; }}
 main {{ padding-top: 18px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }}
@@ -232,8 +247,8 @@ ul {{ list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }}
 </head>
 <body>
 <header class="gutter"><div class="wrap">
-  <h1>Sổ tay PCCC</h1>
-  <p>Chọn sổ tay để tra cứu. Trong mỗi sổ tay, bấm nút <b>Sổ tay</b> (biểu tượng hai cuốn sách) ở góc phải thanh đầu để đổi sang sổ tay khác.</p>
+  <div class="dau"><img class="logo" src="{LOGO_LON}" alt="Logo BTN Design" width="64" height="64"><h1>Sổ tay PCCC</h1></div>
+  <p>Chọn sổ tay để tra cứu. Trong mỗi sổ tay, bấm nút <b>Sổ tay</b> (logo BTN) ở góc phải thanh đầu để đổi sang sổ tay khác.</p>
 </div></header>
 <main class="gutter"><div class="wrap">
   <p class="label">Thư viện sổ tay</p>

@@ -1,8 +1,8 @@
 {
   "name": "so-tay-pccc",
   "productName": "Sổ tay PCCC",
-  "version": "1.1.0",
-  "description": "Sổ tay PCCC: QCVN 06:2022/BXD, QCVN 10:2025/BCA, TCVN 7568-14:2025 — chạy không cần mạng",
+  "version": "1.2.0",
+  "description": "Sổ tay PCCC: QCVN 06:2022/BXD, QCVN 10:2025/BCA, QCVN 02:2020/BCA, TCVN 7568-14:2025, TCVN 7336:2021 — chạy không cần mạng",
   "author": "Sổ tay PCCC",
   "license": "UNLICENSED",
   "private": true,

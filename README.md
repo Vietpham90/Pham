@@ -1,9 +1,10 @@
-# Sổ tay PCCC — QCVN 06:2022/BXD, QCVN 10:2025/BCA, TCVN 7568-14:2025, TCVN 7336:2021
+# Sổ tay PCCC — QCVN 06:2022/BXD, QCVN 10:2025/BCA, QCVN 02:2020/BCA, TCVN 7568-14:2025, TCVN 7336:2021
 
-Repo gồm bốn sổ tay, **gộp chung trong một ứng dụng**: khi mở, trang đầu cho chọn sổ tay; trong mỗi sổ tay, nút **Sổ tay** ở góc phải thanh đầu đưa về trang chọn để đổi sang sổ tay khác. Sổ tay mở gần nhất được đánh dấu.
+Repo gồm năm sổ tay, **gộp chung trong một ứng dụng**: khi mở, trang đầu cho chọn sổ tay; trong mỗi sổ tay, nút **Sổ tay** ở góc phải thanh đầu đưa về trang chọn để đổi sang sổ tay khác. Sổ tay mở gần nhất được đánh dấu.
 
 - **QCVN 06:2022/BXD + SĐ1:2023** — yêu cầu kiến trúc – kết cấu về an toàn cháy.
 - **QCVN 10:2025/BCA** — trang bị, bố trí phương tiện PCCC và CNCH (Thông tư 103/2025/TT-BCA, hiệu lực 30/12/2025), kèm gara ô tô theo QCVN 13:2018/BXD. Xem mục [Sổ tay QCVN 10:2025/BCA](#sổ-tay-qcvn-102025bca) ở cuối.
+- **QCVN 02:2020/BCA** — trạm bơm nước chữa cháy: vị trí, bố trí phòng bơm, chọn bơm, bơm bù áp, động cơ, tủ điều khiển, đường ống, nghiệm thu, bảo dưỡng; công cụ chọn bơm và cỡ ống, cài đặt áp lực, động cơ. Xem mục [QCVN 02:2020/BCA](#sổ-tay-trạm-bơm--qcvn-022020bca) ở cuối.
 - **TCVN 7568-14:2025** — hệ thống báo cháy, thiết kế và lắp đặt: vùng phát hiện cháy, chọn và bố trí đầu báo, nút ấn, còi, đèn, trung tâm báo cháy, nguồn, cáp; công cụ tính ắc quy dự phòng (Phụ lục C) và checklist hồ sơ thiết kế. Nội dung ở `tcvn7568-14/noi-dung/so-tay.md` (một tệp Markdown, mỗi mục `##` là một trang), dựng bằng `tcvn7568-14/tools/build.py`.
 - **TCVN 7336:2021** — hệ thống chữa cháy tự động bằng nước, bọt (Sprinkler, Drencher): nhóm nguy cơ, cường độ phun, lưu lượng, bố trí đầu phun, màn nước, đường ống, trạm bơm; công cụ tra thông số và tính nhanh. Xem mục [TCVN 7336:2021](#sổ-tay-chữa-cháy-tự-động--tcvn-73362021) ở cuối.
 
@@ -11,8 +12,8 @@ Repo gồm bốn sổ tay, **gộp chung trong một ứng dụng**: khi mở, t
 
 | Tệp / thư mục | Nội dung |
 | --- | --- |
-| `docs/index.html` | Trang chọn sổ tay (PWA, GitHub Pages). Sổ tay nằm ở `docs/qcvn06/`, `docs/qcvn10/`, `docs/tcvn7568-14/` và `docs/tcvn7336/`, dùng chung `docs/sw.js` và `docs/manifest.webmanifest` |
-| `so-tay-pccc.html` | **Một tệp HTML chứa cả bốn sổ tay**, mở trực tiếp bằng trình duyệt điện thoại |
+| `docs/index.html` | Trang chọn sổ tay (PWA, GitHub Pages). Sổ tay nằm ở `docs/qcvn06/`, `docs/qcvn10/`, `docs/qcvn02/`, `docs/tcvn7568-14/` và `docs/tcvn7336/`, dùng chung `docs/sw.js` và `docs/manifest.webmanifest` |
+| `so-tay-pccc.html` | **Một tệp HTML chứa cả năm sổ tay**, mở trực tiếp bằng trình duyệt điện thoại |
 | `desktop/` | Ứng dụng desktop Windows, macOS, Linux — xem mục [Ứng dụng desktop](#ứng-dụng-desktop-windows-macos-linux) |
 | `ios/` | Ứng dụng iOS chung (đóng gói `so-tay-pccc.html`) — xem `ios/README.md` |
 | `tools/thu-vien.py` | Script gộp; muốn thêm sổ tay mới thì thêm một dòng vào danh sách `SO_TAY` |
@@ -28,6 +29,10 @@ python3 qcvn10/tools/build.py qcvn10/noi-dung /tmp/q10.html
 ```
 
 ```bash
+python3 tools/build-so-tay.py qcvn02 /tmp/q02.html
+```
+
+```bash
 python3 tcvn7568-14/tools/build.py tcvn7568-14/noi-dung/so-tay.md /tmp/tc14.html
 ```
 
@@ -36,12 +41,12 @@ python3 tools/build-7336.py /tmp/tc7336.html
 ```
 
 ```bash
-python3 tools/thu-vien.py /tmp/q06.html /tmp/q10.html /tmp/tc14.html /tmp/tc7336.html
+python3 tools/thu-vien.py /tmp/q06.html /tmp/q10.html /tmp/q02.html /tmp/tc14.html /tmp/tc7336.html
 ```
 
 Sau đó tăng `VERSION` trong `docs/sw.js` để máy đã cài nhận bản mới.
 
-Kiểm thử ứng dụng chung (trang chọn, ba sổ tay, nút Sổ tay, chạy offline, bản một tệp, công cụ TCVN 7568-14, thanh đầu ở 320 px, bản in, nhập sai vào máy tính ắc quy; 90 kiểm tra):
+Kiểm thử ứng dụng chung (trang chọn, năm sổ tay, nút Sổ tay, chạy offline, bản một tệp, công cụ TCVN 7568-14, thanh đầu ở 320 px, bản in, nhập sai vào máy tính ắc quy; 90 kiểm tra):
 
 ```bash
 node tools/test-thu-vien.js
@@ -49,7 +54,7 @@ node tools/test-thu-vien.js
 
 ## Ứng dụng desktop (Windows, macOS, Linux)
 
-Ứng dụng **Sổ tay PCCC** chạy trên máy tính, có biểu tượng ngoài màn hình desktop, gồm cả ba sổ tay, chạy không cần mạng. Tải bản cài ở trang [Releases → desktop-latest](https://github.com/Vietpham90/Pham/releases/tag/desktop-latest):
+Ứng dụng **Sổ tay PCCC** chạy trên máy tính, có biểu tượng ngoài màn hình desktop, gồm cả năm sổ tay, chạy không cần mạng. Tải bản cài ở trang [Releases → desktop-latest](https://github.com/Vietpham90/Pham/releases/tag/desktop-latest):
 
 | Máy | Tệp |
 | --- | --- |
@@ -81,7 +86,7 @@ Sổ tay tra cứu các yêu cầu **kiến trúc – kết cấu** về an toà
 
 1. Trên GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, chọn nhánh chứa sổ tay và thư mục **`/docs`**, bấm **Save**. (Tài khoản GitHub miễn phí yêu cầu repository công khai.)
 2. Sau 1–2 phút, mở địa chỉ Pages bằng **Safari** trên iPhone.
-3. Bấm **Chia sẻ → Thêm vào MH chính**. Ứng dụng có biểu tượng riêng, mở toàn màn hình và dùng được khi không có mạng (cả ba sổ tay được lưu sẵn).
+3. Bấm **Chia sẻ → Thêm vào MH chính**. Ứng dụng có biểu tượng riêng, mở toàn màn hình và dùng được khi không có mạng (cả năm sổ tay được lưu sẵn).
 
 > Sổ tay là tài liệu tóm tắt để tra cứu, không thay thế văn bản quy chuẩn. Mỗi giá trị kèm số điều, số bảng để đối chiếu nguyên văn.
 
@@ -270,4 +275,24 @@ Kiểm thử (bảng trong công cụ khớp bảng hiển thị, các phép tra
 
 ```bash
 node tools/test-7336.js tcvn-7336/so-tay-tcvn-7336.html
+```
+
+## Sổ tay trạm bơm — QCVN 02:2020/BCA
+
+Tóm tắt Quy chuẩn kỹ thuật quốc gia về trạm bơm nước chữa cháy (Thông tư 52/2020/TT-BCA), đối chiếu với `qcvn02/QCVN-02_2020_BCA.pdf`.
+
+| Tệp | Nội dung |
+| --- | --- |
+| `qcvn02/noi-dung.md` | Nội dung gốc (12 mục, mỗi `#` là một trang, mỗi `##` là một khối). **Sửa nội dung ở đây.** |
+| `qcvn02/so-do.html` | 4 sơ đồ SVG, chèn bằng dòng `@@SVG1@@` … `@@SVG4@@` |
+| `qcvn02/ung-dung.js`, `qcvn02/khuon.html` | Công cụ và khung giao diện |
+| `qcvn02/phien-ban.json` | Số phiên bản, ngày cập nhật |
+| `qcvn02/so-tay-qcvn-02.html` | Bản một tệp, mở trực tiếp bằng trình duyệt |
+
+```bash
+python3 tools/build-so-tay.py qcvn02 qcvn02/so-tay-qcvn-02.html
+```
+
+```bash
+node tools/test-qcvn02.js qcvn02/so-tay-qcvn-02.html
 ```

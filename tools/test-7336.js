@@ -62,7 +62,7 @@ const eq = (t, a, b) => { const x = JSON.stringify(a) === JSON.stringify(b); x ?
   if (lib) {
     const q = await (await br.newContext({ viewport: { width: 390, height: 844 } })).newPage(); q.on("pageerror", e => err.push("TV: " + e.message));
     await q.goto("file://" + path.resolve(lib)); if (anh) await q.screenshot({ path: anh + "/thu-vien.png", fullPage: true });
-    const the = await q.$$eval("a.card", a => a.map(x => x.dataset.id)); eq("4 thẻ", the, ["qcvn06", "qcvn10", "tcvn7568-14", "tcvn7336"]);
+    const the = await q.$$eval("a.card", a => a.map(x => x.dataset.id)); eq("5 thẻ", the, ["qcvn06", "qcvn10", "qcvn02", "tcvn7568-14", "tcvn7336"]);
     for (const id of the) {
       await q.click(`a.card[data-id="${id}"]`); await q.waitForSelector(".lib-btn"); eq("mở " + id, (await q.title()).length > 5 && await q.locator("#view").innerText().then(t => t.length > 200), true);
       if (id === "tcvn7336") { await q.click('[data-go="tra-thong-so"]'); eq("công cụ trong thư viện", await q.isVisible(".res dd.big"), true); }

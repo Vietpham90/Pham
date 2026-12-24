@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../icon-192.png">
 <title>Sổ tay PCCC QCVN 06</title>
+<meta name="claude:search" content="Sổ tay tra cứu yêu cầu phòng cháy chữa cháy về kiến trúc, kết cấu theo QCVN 06:2022/BXD và Sửa đổi 1:2023. Tra theo loại công trình, nhà hỗn hợp, gian phòng; tính thoát nạn nhà sản xuất theo Bảng G.3, G.4, G.7, G.8 và xuất Excel; 23 sơ đồ minh họa động. Giao diện ứng dụng điện thoại nền be, thanh đỏ, các khối gập mở.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#b42318">
 <style>
@@ -634,7 +635,8 @@ function setHeader(title) {
 }
 const starSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 
-const APP_VER = { so: "1.51", ngay: "15/12/2026", moi: [
+const APP_VER = { so: "1.52", ngay: "23/12/2026", moi: [
+  "Sửa lỗi công cụ Gian phòng: Bảng G.1 (nhà ở) và Bảng G.2a (từ cửa gian tới lối ra của tầng) lấy đúng dòng theo bậc chịu lửa đang chọn — trước đây luôn ghi giá trị bậc I – III (40 / 25 m; 60 / 50 / 40 / 35 / 20 m), lớn hơn cho phép với nhà bậc IV, V. Tra công trình: nhà bậc IV, V có tầng hầm ghi đúng yêu cầu sàn hầm ≥ REI 45, vật liệu ≥ Ch1 (Bảng 4 chú thích 1).",
   "App iPhone: nút Tải Excel mở bảng chia sẻ (lưu vào Tệp, gửi qua Zalo, email…), nút In mở hộp thoại in / lưu PDF của iOS (trước đây hai nút không hoạt động trong app). Sơ đồ hành lang bên chỉ gắn với mục liên quan, không gắn nhầm vào điều 3.2.1 về lối ra.",
   "Thêm 3 sơ đồ: phân khoang cháy bằng tường ngăn cháy, hành lang bên thông gió một phía, tầng hầm có gian hạng C1 – C3 (tổng 23 sơ đồ).",
   "Chương mới 10 — Ví dụ tính mẫu: chung cư 40 m, nhà hỗn hợp 60 m, hội trường, nhà xưởng 2 tầng; mỗi bài có nút nạp số liệu vào công cụ.",
@@ -1113,7 +1115,7 @@ function ctEvaluate(v) {
     if (minBac && BANG4[minBac]) add(s2, `GHCL tối thiểu bậc ${minBac} (Bảng 4): ${BANG4[minBac]}.`, "Bảng 4", "");
     if ((it.tag === "the-thao" || /Nhà hát|câu lạc bộ/.test(it.n)) && ["I", "II", "III"].includes(minBac || "I")) add(s2, "Kết cấu chịu lực mái (giàn, dầm và kết cấu đỡ mái) trên sân khấu và các gian phòng của nhà hát, câu lạc bộ, công trình thể thao: **≥ R 45**.", "H.2.6.4", "");
   }
-  if (nb >= 1) add(s2, "Sàn, trần tầng hầm bằng vật liệu không cháy, ≥ REI 90 (nhà bậc I – III).", "Bảng 4 CT1", "");
+  if (nb >= 1) add(s2, ["IV", "V", "Không quy định"].includes(minBac) ? `Nhà bậc ${minBac === "Không quy định" ? "IV, V" : minBac}: sàn tầng hầm ≥ **REI 45**, vật liệu ≥ Ch1 (nhà bậc I – III: sàn, trần hầm không cháy ≥ REI 90).` : "Sàn, trần tầng hầm bằng vật liệu không cháy, ≥ **REI 90** (nhà bậc I – III).", "Bảng 4 CT1", "");
   if (nb >= 2 && (isF13 || v.hh)) add(s2, "Nhà F1.3 / nhà hỗn hợp có 2 – 3 tầng hầm: kết cấu chịu lực tầng hầm ≥ R 120.", "Bảng 4 CT3", "warn");
   // đặc thù
   const tall = h > 28 || n > 9;
@@ -1650,6 +1652,10 @@ function g3Row(cls, bac, S) {
   if (S === "S0" || S === "S1") return bac === "V" ? { val: G3T.E_S23, label: "E – bậc V" } : { inf: true, label: "E – bậc I–IV – S0, S1" };
   return { val: G3T.E_S23, label: "E – bậc IV, V – S2, S3" };
 }
+/* Bảng G.1, G.2a theo bậc chịu lửa (G.2a gộp bậc I – III, khác G.2b) */
+const G1ROW = { I: "S0: **40 / 25 m**", II: "S0: **40 / 25 m**; S1: 30 / 20 m", III: "S0: **30 / 20 m**; S1: 25 / 15 m", IV: "S0: **25 / 15 m**; S1, S2: 20 / 10 m", V: "**20 / 10 m**" };
+function g2aTxt(bac) { const r = bac === "IV" ? ["40 / 35 / 30 / 25 / 15", "20 / 15 / 15 / 10 / 7"] : bac === "V" ? ["30 / 25 / 20 / 15 / 10", "15 / 10 / 10 / 5 / 5"] : ["60 / 50 / 40 / 35 / 20", "30 / 25 / 20 / 15 / 10"];
+  return `bậc ${["IV", "V"].includes(bac) ? bac : "I – III"}: giữa hai lối ra **${r[0]} m** theo mật độ ≤ 2 / 3 / 4 / 5 / > 5 người/m²; hành lang cụt hoặc sảnh chung **${r[1]} m**`; }
 function gpEvaluate(v) {
   v = Object.assign({}, v); if (!["A", "B", "C1", "C2", "C3", "C4", "D", "E", "C"].includes(v.f5h)) v.f5h = "C2"; if (!["S0", "S1", "S2", "S3"].includes(v.f5s)) v.f5s = "S0";
   if (typeof v.g !== "string" || !/^F[1-5]\.\d$/.test(v.g)) v.g = "F3.1";
@@ -1718,7 +1724,7 @@ function gpEvaluate(v) {
   if (!isF5 && G !== "F1") add(s2, `Lối ra từ hành lang vào buồng thang, bản thang: ≤ ${[165, 115, 80][bi]} người/m (bậc ${bac}).`, "G.2.1.1", "");
   // Khoảng cách
   const s3 = sec("Khoảng cách thoát nạn");
-  if (g === "F1.3" || (g === "F1.2" && ["khac", "xe"].includes(sp[2]))) add(s3, "Từ cửa căn hộ / phòng ở tới lối ra gần nhất theo Bảng G.1 (bậc I, II – S0: 40 m giữa hai lối ra, 25 m hành lang cụt).", "Bảng G.1", "");
+  if (g === "F1.3" || (g === "F1.2" && ["khac", "xe"].includes(sp[2]))) add(s3, `Từ cửa căn hộ / phòng ở tới lối ra gần nhất theo Bảng G.1 (giữa hai lối ra / hành lang cụt), bậc ${bac}: ${G1ROW[bac] || G1ROW.I}.`, "Bảng G.1", "");
   else if (isF5) {
     const cls = hangCls(v.f5h), S = v.f5s || "S0", den = +v.den || 1;
     const di = den <= 1 ? 1 : den <= 3 ? 2 : den <= 5 ? 3 : 0;
@@ -1747,16 +1753,16 @@ function gpEvaluate(v) {
       else { const t = G4T.mid[cls === "E" ? "D_" + sk : cls + "_" + sk]; add(s3, t ? `Gian ≤ 1 000 m², cửa **ở giữa hai lối ra**: từ cửa gian theo hành lang tới lối ra gần nhất **≤ ${t[g4i]} m** (hạng ${v.f5h}, cấp ${S}, mật độ ${["≤ 2", "> 2 – 3", "> 3 – 4", "> 4 – 5"][g4i]} người/m²).` : "Bảng G.4 không có dòng hạng A, B với cấp này.", "Bảng G.4", t ? "warn" : "bad"); }
     }
   } else {
-    if (["khac", "xe"].includes(sp[2])) { add(s3, "Gian thuộc loại này (văn phòng, phòng ngủ, kho, nhà để xe…) không thuộc Bảng G.2b: khoảng cách tính từ cửa gian tới lối ra của tầng theo Bảng G.2a (bậc I – III: giữa hai lối ra 60 / 50 / 40 / 35 / 20 m theo mật độ; hành lang cụt 30 / 25 / 20 / 15 / 10 m).", "Bảng G.2a", ""); }
+    if (["khac", "xe"].includes(sp[2])) { add(s3, `Gian thuộc loại này (văn phòng, phòng ngủ, kho, nhà để xe…) không thuộc Bảng G.2b: khoảng cách tính từ cửa gian tới lối ra của tầng theo Bảng G.2a (${g2aTxt(bac)}).`, "Bảng G.2a", ""); }
     else {
-    if (sp[2] === "g2" && !v.ad) { add(s3, "Phòng họp, hội thảo, phòng học không thuộc Bảng G.2b: khoảng cách tính từ cửa gian tới lối ra của tầng theo Bảng G.2a. Nếu là phòng ăn, phòng đọc có lối đi chính ≥ 0,2 m²/người — đánh dấu ô tương ứng.", "Bảng G.2a, G.2b", ""); }
+    if (sp[2] === "g2" && !v.ad) { add(s3, `Phòng họp, hội thảo, phòng học không thuộc Bảng G.2b: khoảng cách tính từ cửa gian tới lối ra của tầng theo Bảng G.2a (${g2aTxt(bac)}). Nếu là phòng ăn, phòng đọc có lối đi chính ≥ 0,2 m²/người — đánh dấu ô tương ứng.`, "Bảng G.2a, G.2b", ""); }
     else {
     const type = sp[2] === "tm" ? (v.lane ? 2 : 3) : sp[2] === "g2" ? 1 : 0;
     const T = [[[30, 45, 55], [20, 30, null], [15, null, null]], [[65, null, null], [45, null, null], [30, null, null]], [[50, 65, 80], [35, 45, null], [25, null, null]], [[25, 30, 35], [15, 20, null], [10, null, null]]];
     const vi = Vol <= 5 ? 0 : Vol <= 10 ? 1 : 2;
     const d = T[type][bi][vi];
     add(s3, d ? `Từ điểm bất kỳ trong gian tới lối ra gần nhất: **≤ ${d} m** (${["phòng chờ, triển lãm, khiêu vũ", "phòng ăn, phòng đọc", "thương mại, lối đi chính ≥ 25 %", "thương mại, lối đi chính < 25 %"][type]}; khối tích ${Vol <= 5 ? "≤ 5 000" : Vol <= 10 ? "5 000 – 10 000" : "> 10 000"} m³).` : "Ngoài Bảng G.2b — xác định theo luận chứng kỹ thuật.", "Bảng G.2b", d ? "warn" : "bad");
-    add(s3, "Từ cửa gian tới lối ra của tầng: Bảng G.2a theo mật độ dòng người trên hành lang.", "Bảng G.2a", "");
+    add(s3, `Từ cửa gian tới lối ra của tầng: Bảng G.2a, ${g2aTxt(bac)}.`, "Bảng G.2a", "");
     }
     }
   }

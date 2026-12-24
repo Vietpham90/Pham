@@ -1,7 +1,7 @@
 {
   "name": "Sổ tay PCCC",
   "short_name": "Sổ tay PCCC",
-  "description": "Thư viện sổ tay PCCC: QCVN 06:2022/BXD (kiến trúc – kết cấu) và QCVN 10:2025/BCA (trang bị phương tiện PCCC, CNCH).",
+  "description": "Thư viện sổ tay PCCC: QCVN 06:2022/BXD, QCVN 10:2025/BCA, QCVN 02:2020/BCA, TCVN 7568-14:2025, TCVN 7336:2021.",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",

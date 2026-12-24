@@ -74,7 +74,7 @@ jobs:
         run: |
           ls -la out
           cat > notes.md <<'NOTES'
-          Ứng dụng desktop **Sổ tay PCCC**: QCVN 06:2022/BXD + SĐ1:2023, QCVN 10:2025/BCA, TCVN 7568-14:2025. Chạy không cần mạng.
+          Ứng dụng desktop **Sổ tay PCCC**: QCVN 06:2022/BXD + SĐ1:2023, QCVN 10:2025/BCA, QCVN 02:2020/BCA, TCVN 7568-14:2025, TCVN 7336:2021. Chạy không cần mạng.
 
           | Máy | Tải tệp |
           | --- | --- |

@@ -1,10 +1,10 @@
-// Kiểm thử ứng dụng chung "Sổ tay PCCC": trang chọn, bốn sổ tay, nút "Sổ tay", offline, bản một tệp, công cụ TCVN 7568-14.
+// Kiểm thử ứng dụng chung "Sổ tay PCCC": trang chọn, năm sổ tay, nút "Sổ tay", offline, bản một tệp, công cụ TCVN 7568-14.
 // Chạy từ thư mục gốc repo sau khi đã chạy tools/thu-vien.py:  node tools/test-thu-vien.js
 const { chromium } = require("playwright");
 const http = require("http"), fs = require("fs"), path = require("path");
 
 const ROOT = path.resolve(__dirname, ".."), DOCS = path.join(ROOT, "docs");
-const IDS = ["qcvn06", "qcvn10", "tcvn7568-14", "tcvn7336"];
+const IDS = ["qcvn06", "qcvn10", "qcvn02", "tcvn7568-14", "tcvn7336"];
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png" };
 
 let ok = 0, fail = 0;
@@ -61,7 +61,7 @@ function serve() {
     check(links.length === 2 && links.every(h => !h.includes("/" + id + "/")), id + ": dùng manifest, biểu tượng chung ở thư mục gốc");
   }
 
-  // 2. Offline: service worker chung lưu sẵn cả ba sổ tay
+  // 2. Offline: service worker chung lưu sẵn cả năm sổ tay
   await p.goto(BASE);
   await p.evaluate(() => navigator.serviceWorker.ready);
   await p.waitForTimeout(800);
@@ -122,7 +122,7 @@ function serve() {
     check(w <= 320, "320 px không tràn ngang " + (h || "trang đầu") + " (" + w + ")");
   }
   // thanh đầu trang con không bị nút Sổ tay ép quá 2 dòng tiêu đề
-  for (const u of ["qcvn06/#gian-phong", "qcvn06/#cong-trinh", "tcvn7568-14/#m4", "tcvn7568-14/#m6-2", "qcvn10/"]) {
+  for (const u of ["qcvn06/#gian-phong", "qcvn06/#cong-trinh", "tcvn7568-14/#m4", "tcvn7568-14/#m6-2", "qcvn02/#m8-1", "qcvn02/#chon-bom", "qcvn10/"]) {
     await t.goto(BASE + u); await t.waitForTimeout(200);
     const h = await t.evaluate(() => Math.round(document.querySelector("#hdr").getBoundingClientRect().height));
     check(h <= 64, "320 px: tiêu đề thanh đầu " + u + " cao " + h + " px (≤ 64)");
@@ -145,9 +145,9 @@ function serve() {
     for (const id of IDS) {
       await q.click(`a.card[data-id="${id}"]`); await q.waitForSelector(".lib-btn");
       check(((await q.textContent("#view")) || "").trim().length > 200, f + " " + id + ": có nội dung");
-      await q.fill("#q", { "tcvn7568-14": "cáp", tcvn7336: "đầu phun" }[id] || "thang"); await q.waitForTimeout(300);
+      await q.fill("#q", { "tcvn7568-14": "cáp", tcvn7336: "đầu phun", qcvn02: "bơm dự phòng" }[id] || "thang"); await q.waitForTimeout(300);
       check(((await q.textContent("#view")) || "").length > 100, f + " " + id + ": tìm kiếm chạy");
-      if (id === IDS[0] || id === "tcvn7336") {
+      if (id === IDS[0] || id === "tcvn7336" || id === "qcvn02") {
         // Tải lại khi đang trong sổ tay: vẫn ở sổ tay đó, không lẫn trang chọn, tiêu đề đúng
         const tieuDe = await q.title();
         await q.reload(); await q.waitForSelector(".lib-btn"); await q.waitForTimeout(200);

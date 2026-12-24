@@ -174,6 +174,8 @@ def trang_chon(pwa, nhung=None):
     return;
   }"""
     sw = SW_REG.replace("%SW%", "sw.js") if pwa else ""
+    # Bản một tệp (desktop, iOS, mở trực tiếp): mở trang hướng dẫn trên GitHub Pages bằng trình duyệt
+    hd_href = 'href="huong-dan/"' if pwa else 'href="https://vietpham90.github.io/Pham/huong-dan/" target="_blank" rel="noopener"'
     return f"""<!doctype html>
 <html lang="vi">
 <head>
@@ -213,6 +215,12 @@ ul {{ list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }}
 .last {{ display: none; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--fire); }}
 .card.is-last .last {{ display: inline-block; }}
 .chev {{ width: 18px; height: 18px; color: var(--muted); }}
+.cai {{ display: flex; gap: 12px; align-items: center; margin-top: 14px; padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--fire);
+  color: var(--ink); text-decoration: none; background: transparent; }}
+.cai:active {{ background: var(--tint); }}
+.cai svg {{ width: 26px; height: 26px; flex: none; color: var(--fire); }}
+.cai b {{ display: block; font-size: 14.5px; color: var(--fire); }}
+.cai span span {{ display: block; font-size: 12.5px; color: var(--muted); }}
 .note {{ font-size: 12.5px; color: var(--muted); margin: 18px 0 0; }}
 </style>
 </head>
@@ -226,6 +234,7 @@ ul {{ list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }}
   <ul>
 {chr(10).join(the)}
   </ul>
+  <a class="cai" {hd_href}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span><b>Đưa sổ tay ra màn hình điện thoại</b><span>Hướng dẫn cài trên iPhone, iPad, Android: dùng không cần mạng</span></span></a>
   <p class="note">Sổ tay là tài liệu tóm tắt để tra cứu, không thay thế văn bản quy chuẩn. Mỗi giá trị kèm số điều, số bảng để đối chiếu nguyên văn.</p>
 </div></main>
 {data}

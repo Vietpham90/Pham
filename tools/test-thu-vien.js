@@ -61,15 +61,15 @@ function serve() {
     check(links.length === 2 && links.every(h => !h.includes("/" + id + "/")), id + ": dùng manifest, biểu tượng chung ở thư mục gốc");
   }
 
-  // 2. Offline: service worker chung lưu sẵn cả ba sổ tay
+  // 2. Offline: service worker chung lưu sẵn cả bốn sổ tay và trang hướng dẫn
   await p.goto(BASE);
   await p.evaluate(() => navigator.serviceWorker.ready);
   await p.waitForTimeout(800);
   await ctx.setOffline(true);
-  for (const u of ["", ...IDS.map(i => i + "/"), "tcvn7568-14/index.html"]) {
+  for (const u of ["", ...IDS.map(i => i + "/"), "tcvn7568-14/index.html", "huong-dan/"]) {
     try {
       await p.goto(BASE + u);
-      const ready = u === "" ? "a.card" : ".lib-btn";
+      const ready = u === "" ? "a.card" : u === "huong-dan/" ? "#tab-ios" : ".lib-btn";
       check(await p.locator(ready).count() > 0, "offline mở được /" + u);
     } catch (e) { check(false, "offline mở được /" + u + " (" + e.message.split("\n")[0] + ")"); }
   }
@@ -134,6 +134,27 @@ function serve() {
     await t.goto(BASE + u);
     const r = await t.evaluate(() => { const x = document.querySelector(".lib-btn, a.card"); const b = x.getBoundingClientRect(); return { w: document.documentElement.scrollWidth, right: b.right }; });
     check(r.w <= 320 && r.right <= 320, "320 px: /" + u + " không tràn, nút trong màn hình");
+  }
+
+  // 3b. Trang hướng dẫn cài lên điện thoại
+  {
+    await t.setViewportSize({ width: 390, height: 844 });
+    await t.goto(BASE); await t.click("a.cai"); await t.waitForSelector("#tab-ios");
+    check(new URL(t.url()).pathname === "/Pham/huong-dan/", "trang chọn → hướng dẫn cài");
+    check(await t.isVisible("#ios") && !(await t.isVisible("#and")), "hướng dẫn: máy tính mặc định thẻ iPhone");
+    await t.click("#tab-and");
+    check(await t.isVisible("#and") && !(await t.isVisible("#ios")) && await t.getAttribute("#tab-and", "aria-selected") === "true", "hướng dẫn: chuyển thẻ Android");
+    check(await t.locator("svg.qr path").count() === 1, "hướng dẫn: có mã QR");
+    await t.click(".back"); await t.waitForSelector("a.card");
+    check(new URL(t.url()).pathname === "/Pham/", "hướng dẫn: nút Sổ tay về trang chọn");
+    for (const [ua, tab] of [["Mozilla/5.0 (Linux; Android 14; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36", "#and"], ["Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1 Zalo iOS", "#ios"]]) {
+      const c2 = await b.newContext({ userAgent: ua, viewport: { width: 320, height: 640 } }); const u = await c2.newPage(); watch(u, "hd");
+      await u.goto(BASE + "huong-dan/"); await u.waitForSelector("#goiY");
+      check(await u.isVisible(tab), "hướng dẫn: tự chọn thẻ " + tab + " theo máy");
+      check(await u.evaluate(() => document.documentElement.scrollWidth <= 320), "hướng dẫn: 320 px không tràn ngang");
+      if (tab === "#ios") check(/Zalo|nhắn tin/.test(await u.textContent("#goiY")), "hướng dẫn: nhắc mở bằng Safari khi xem trong Zalo");
+      await c2.close();
+    }
   }
 
   // 4. Bản một tệp (so-tay-pccc.html và bản iOS)

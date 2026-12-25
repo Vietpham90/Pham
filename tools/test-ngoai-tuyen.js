@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
   await p.goto(U + '#cong-trinh'); await p.waitForTimeout(400);
   ok('Mất mạng: tra công trình hoạt động', await p.evaluate(() => typeof ctEvaluate === 'function' && document.querySelectorAll('#view input, #view select').length > 2));
   await p.goto(U + '#home'); await p.waitForTimeout(300); const ver = await p.evaluate(() => (document.querySelector('.ver') || {}).textContent || '');
-  ok('Cuối trang ghi phiên bản 1.52', /1\.52/.test(ver), ver.slice(0, 80));
+  ok('Cuối trang ghi phiên bản 1.53', /1\.53/.test(ver), ver.slice(0, 80));
   const ext = await p.evaluate(() => [...document.querySelectorAll('script[src], link[rel=stylesheet]')].map(x => x.src || x.href).filter(u => !u.startsWith(location.origin)));
   ok('Không tải tài nguyên ngoài (chạy hoàn toàn ngoại tuyến)', ext.length === 0, ext);
   ok('Không lỗi JS', errs.length === 0, errs);

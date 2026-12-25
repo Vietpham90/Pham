@@ -613,7 +613,8 @@ function setHeader(title) {
 }
 const starSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 
-const APP_VER = { so: "1.52", ngay: "23/12/2026", moi: [
+const APP_VER = { so: "1.53", ngay: "25/12/2026", moi: [
+  "Sổ tay chương 9 (Phụ lục A) cập nhật đủ mọi điều của A.2 và A.3: Bảng A.1 đủ 24 dòng, GHCL cửa ngăn cháy, vật liệu, báo cháy, cấp nước chữa cháy, chữa cháy tự động, hệ thống điện, thông gió và bảo vệ chống khói, thu gom rác, phòng phương tiện chữa cháy. Tra công trình: nhà thuộc Phụ lục A có thêm mục Hệ thống kỹ thuật bổ sung.",
   "Sửa lỗi công cụ Gian phòng: Bảng G.1 (nhà ở) và Bảng G.2a (từ cửa gian tới lối ra của tầng) lấy đúng dòng theo bậc chịu lửa đang chọn — trước đây luôn ghi giá trị bậc I – III (40 / 25 m; 60 / 50 / 40 / 35 / 20 m), lớn hơn cho phép với nhà bậc IV, V. Tra công trình: nhà bậc IV, V có tầng hầm ghi đúng yêu cầu sàn hầm ≥ REI 45, vật liệu ≥ Ch1 (Bảng 4 chú thích 1).",
   "App iPhone: nút Tải Excel mở bảng chia sẻ (lưu vào Tệp, gửi qua Zalo, email…), nút In mở hộp thoại in / lưu PDF của iOS (trước đây hai nút không hoạt động trong app). Sơ đồ hành lang bên chỉ gắn với mục liên quan, không gắn nhầm vào điều 3.2.1 về lối ra.",
   "Thêm 3 sơ đồ: phân khoang cháy bằng tường ngăn cháy, hành lang bên thông gió một phía, tầng hầm có gian hạng C1 – C3 (tổng 23 sơ đồ).",
@@ -695,7 +696,7 @@ function renderSection(id, openBlock) {
 function dgStrip(b) {
   if (!b._dg) {
     const ids = new Set();
-    (b.title.replace(/^\d+(\.\d+)*\s+/, "") + " " + b.raw).replace(/Bảng\s+[A-Z]?\.?\d+(?:\.\d+)*|(?<![\p{L}\d])[A-H]\.\d+(?:\.\d+)*|(?<![\p{L}\d,.])\d+\.\d+(?:\.\d+)*/gu, m => { const q = m.replace(/\s+/g, " "); DIAG_FOR.forEach(([re, id]) => { if (re.test(q)) ids.add(id); }); return m; });
+    (b.title.replace(/^\d+(\.\d+)*\s+/, "") + " " + b.lines.join(" ").replace(/\|\s*\d\.\d{1,2}\s+(?=\p{Lu})/gu, "| ").replace(/[|*`>#]/g, " ")).replace(/Bảng\s+[A-Z]?\.?\d+(?:\.\d+)*|(?<![\p{L}\d])[A-H]\.\d+(?:\.\d+)*|(?<![\p{L}\d,.])\d+\.\d+(?:\.\d+)*/gu, m => { const q = m.replace(/\s+/g, " "); DIAG_FOR.forEach(([re, id]) => { if (re.test(q)) ids.add(id); }); return m; });
     if (b.text.includes("hanh lang ben")) ids.add("hanh-lang-ben");
     b._dg = [...ids].filter(id => DIAGS[id]).slice(0, 5);
   }
@@ -1212,6 +1213,24 @@ function ctEvaluate(v) {
     add(s5, need ? "**Khu vực lánh nạn tạm thời**: tầng lánh nạn cách nhau ≤ 20 tầng, đầu tiên ≤ tầng 21, 0,3 m²/người, ngăn REI 150, thông gió tự nhiên ≥ 25 %; hoặc vùng an toàn loại 1 – 4 (loại 4 = buồng thang, chỉ F1.3) trên mọi tầng hoặc cách ≤ 5 tầng." : "Cao 100 – 120 m có báo cháy và chữa cháy tự động: chưa bắt buộc khu vực lánh nạn tạm thời.", "A.3.2", need ? "bad" : "ok");
   }
   if (h > 50 && !isF5 && !isF13) add(s5, "Gian đông người: 300 – 600 chỗ ≤ 15 m; 150 – 300 chỗ ≤ 40 m; 100 – 150 chỗ ≤ 50 m; trên 50 m ≤ 100 chỗ. Không bố trí gian hạng A, B. Kho dễ cháy > 50 m² không cao hơn 50 m.", "A.2.4, A.2.8, A.2.9", "");
+  // 6. Hệ thống kỹ thuật bổ sung cho nhà thuộc Phụ lục A (A.2.21 – A.2.30, A.3.1.12 – A.3.1.17)
+  if (highA) {
+    const s6 = sec("Hệ thống kỹ thuật bổ sung (Phụ lục A)"), a3 = isF13 && !v.hh;
+    if (!a3) {
+      add(s6, "Báo cháy tự động **theo địa chỉ**, đầu báo ở mọi khu vực (căn hộ, văn phòng, hành lang, sảnh thang máy, phòng chờ, phòng kỹ thuật thường có người); loa truyền thanh và điều khiển thoát nạn.", "A.2.26", "");
+      add(s6, "Cấp nước chữa cháy trong nhà **riêng biệt**, trạm bơm độc lập; mỗi khoang cháy **4 tia × ≥ 2,5 L/s**; 2 ống nối cho xe chữa cháy có van chặn, van một chiều; họng chờ **D 65** (ống khô) trong khoang đệm buồng thang không nhiễm khói.", "A.2.27.1 – A.2.27.4, A.2.27.8", "");
+      add(s6, "Chữa cháy tự động: cường độ **≥ 0,08 L/(s·m²)**, sprinkler **≥ 10 L/s**; đầu phun bảo vệ lỗ cửa sổ và cửa các phòng mở ra hành lang.", "A.2.27.5 – A.2.27.7", "");
+      add(s6, "Thông gió, chống khói: hệ độc lập cho từng nhóm công năng; miệng hút gió không dùng chung giữa các khoang (cách ≥ 3 m), cách miệng xả ≥ 10 m ngang hoặc ≥ 6 m đứng; ống ngoài khoang phục vụ **EI 180**; van ngăn cháy dẫn động từ xa và tự động (không dùng phần tử nhiệt), EI 90 / EI 60; ống hút khói EI 180 / EI 120; quạt hút khói trong gian vách ngăn cháy loại 1; độ tin cậy ≥ 0,999.", "A.2.29", "");
+      add(s6, "Vật liệu: lợp mái không cháy (lớp chống thấm cháy được phải phủ ≥ 50 mm không cháy); hoàn thiện đường thoát nạn, tầng kỹ thuật không cháy; trong gian phòng theo Bảng B.9; gian > 50 chỗ: ghế mềm, rèm không dùng BC3, ghế độc tính ≤ ĐT2.", "A.2.25", "");
+      add(s6, "Cửa, cửa nắp, tấm chèn trong cấu kiện EI 60: **≥ EI 30**; các trường hợp khác **≥ EI 60**; cửa sảnh thang máy, gian máy thang máy kín khí, khói.", "A.2.24.2, A.2.24.3", "");
+      add(s6, "Phòng phương tiện chữa cháy ban đầu ở tầng dưới mỗi khoang cháy; tầng 1 liền kề phòng trung tâm điều khiển chống cháy; khoang phía trên cách buồng thang không nhiễm khói hoặc thang máy chữa cháy **≤ 30 m**.", "A.2.22", "");
+    } else {
+      add(s6, "Sprinkler ở mọi phòng không phải căn hộ và ống đổ rác (trừ phòng kỹ thuật điện, điện tử dùng chữa cháy khí); sprinkler **trên cửa vào căn hộ** qua rơ le dòng; báo cháy địa chỉ từng căn hộ, đầu báo khói trong các phòng, hành lang, sảnh thang máy; loa truyền thanh trong mỗi căn hộ.", "A.3.1.16", "");
+      add(s6, "Cửa ngăn cháy ≥ EI 30 trong cấu kiện EI 60, ≥ EI 60 còn lại; cửa từ khoang đệm vào buồng thang, sảnh thang máy, phòng ống rác **loại 2**; cửa giếng thang máy vào sảnh kín khói. Hoàn thiện đường thoát nạn, sảnh, tầng kỹ thuật; cách âm, cách nhiệt ống không cháy.", "A.3.1.12 – A.3.1.15", "");
+    }
+    add(s6, "Điện cho thang máy chữa cháy, báo cháy, chữa cháy, chống khói, cứu nạn: **2 nguồn độc lập**, duy trì **≥ 3 giờ**; cáp cấp cho hệ thống PCCC là cáp chịu lửa (lớp khoáng hoặc ≥ 120 phút); cáp tới tủ đầu vào mỗi khoang cháy trong hộp riêng chịu lửa hoặc dùng cáp chịu lửa.", a3 ? "A.3.1.17, A.2.28" : "A.2.28", "");
+    add(s6, "Ống đổ rác không cháy; cửa nhận rác trong phòng riêng vách **≥ EI 120**, cửa **≥ EI 60** tự đóng, chèn kín.", a3 ? "A.3.1.15, A.2.30" : "A.2.30", "");
+  }
   out.forEach(s => s.items = s.items.filter(x => x.txt));
   return { it, out, minBac };
 }

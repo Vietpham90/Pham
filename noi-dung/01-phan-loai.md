@@ -107,7 +107,7 @@ GHCL **tối thiểu** của cấu kiện theo bậc chịu lửa (nhà có chi�
 - Buồng thang **N1**: bản thang, chiếu thang được dùng **R 15, K0**.
 - Khoang cháy ngăn bằng **tường/sàn ngăn cháy loại 1**; được ngăn theo phương đứng bằng **tầng kỹ thuật** có sàn ngăn cháy loại 2. Nhà bậc IV, V được ngăn bằng tường ngăn cháy loại 2.
 
-**Nhà cao trên 50 m — Bảng A.1 (Phụ lục A):**
+**Nhà cao trên 50 m — Bảng A.1 (Phụ lục A), các dòng chính.** Bảng đủ 24 dòng (mái, vách ngăn căn hộ, sảnh thang máy, kho, trạm biến áp…) và GHCL cửa: xem [Nhà cao tầng](09-nha-cao-tang.md) mục 9.2.
 
 | Cấu kiện | 50 – 100 m | 100 – 150 m |
 | --- | --- | --- |
